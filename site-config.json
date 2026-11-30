@@ -1377,10 +1377,11 @@
       "id": "ev-dec4-stillness",
       "time": "18:30",
       "endTime": "20:30",
-      "spots": 1,
+      "spots": 2,
       "booking": "https://EarthHarmony.as.me/?appointmentType=97625755",
       "capacity": 8,
-      "full": false
+      "full": false,
+      "spotsLocked": true
     },
     {
       "id": "ev-nov11-grief",
