@@ -1,5 +1,7 @@
 {
  "updated": "2026-12-01",
  "dishes": [],
- "guests": []
+ "guests": [
+  {"who": "Brianna", "status": "yes", "potluck": true}
+ ]
 }
