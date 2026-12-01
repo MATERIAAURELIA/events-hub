@@ -54,7 +54,11 @@ details.more summary{cursor:pointer;color:#c8a25c;font-size:12px;letter-spacing:
 
 <div class="board">
     <div class="shape" style="margin-top:6px">Who's Coming</div>
-    <div id="boardBody" class="boardBody"><span class="boardEmpty">Names appear here as friends RSVP.</span></div>
+    <div id="whoBody" class="boardBody"><span class="boardEmpty">Names appear here as friends RSVP.</span></div>
+  </div>
+  <div class="board">
+    <div class="shape" style="margin-top:6px">🍲 The Potluck Table · 6pm</div>
+    <div id="boardBody" class="boardBody"><span class="boardEmpty">Dishes appear here as friends let Marcus know what they're bringing.</span></div>
   </div>
 
   <div class="shape" style="margin-top:34px">RSVP</div>
@@ -75,7 +79,9 @@ details.more summary{cursor:pointer;color:#c8a25c;font-size:12px;letter-spacing:
     <select name="Potluck"><option>Yes</option><option>No</option><option>Not sure yet</option></select>
     <details class="more"><summary>+ Potluck dish · dietary · a song (optional)</summary>
     <label>What are you bringing?</label>
-    <input name="Dish" placeholder="main · side · dessert · drinks…">
+    <input name="Dish" placeholder="what are you bringing?">
+    <label>What kind of dish</label>
+    <select name="Category"><option>Main</option><option>Side / salad</option><option>Dessert</option><option>Drinks</option><option>Not sure yet</option></select>
     <label>Dietary needs</label>
     <input name="Dietary" placeholder="vegan · gluten-free · nut allergy…">
     <label>A song you'd love to share</label>
@@ -89,11 +95,71 @@ details.more summary{cursor:pointer;color:#c8a25c;font-size:12px;letter-spacing:
 </div>
 <script>
 fetch('rsvps.json?cb='+Date.now()).then(r=>r.json()).then(d=>{
-  const g=d.guests||[]; if(!g.length) return;
-  const yes=g.filter(x=>x.status!=='maybe'), mb=g.filter(x=>x.status==='maybe');
-  const heads=yes.reduce((s,x)=>s+(x.count||1),0);
-  const row=x=>'<div class="dishRow"><span class="dishName">'+x.who+(x.count>1?' +'+(x.count-1):'')+'</span><span class="dishWho">'+(x.dish?'brings '+x.dish:(x.potluck?'potluck':''))+'</span></div>';
-  document.getElementById('boardBody').innerHTML='<div class="cat" style="margin-top:0">Coming · '+heads+'</div>'+yes.map(row).join('')+(mb.length?'<div class="cat">Maybe</div>'+mb.map(row).join(''):'');
+  const body=document.getElementById('boardBody');
+  const who=document.getElementById('whoBody');
+  const guests=(d.guests||[]).slice();
+  const norm=s=>(s||'').toLowerCase().replace(/[^a-z]/g,'');
+
+  // fold every dish into a guest row; add a row if the name is new
+  (d.dishes||[]).forEach(x=>{
+    const w=norm(x.who);
+    let hit=guests.find(g=>{
+      const full=norm(g.who), first=norm((g.who||'').split(/[&,]/)[0]);
+      return full===w || first===w || full.startsWith(w) || w.startsWith(first) || (w.length>3 && full.includes(w));
+    });
+    if(!hit){ hit={who:x.who, status:'yes'}; guests.push(hit); }
+    hit.dish = hit.dish ? hit.dish+' · '+x.dish : x.dish;
+    if(x.cat) hit.cat = x.cat;
+    if(x.diet) hit.diet = hit.diet ? hit.diet+' · '+x.diet : x.diet;
+  });
+
+  const all=guests.slice();
+  if(all.length){const Y=all.filter(g=>g.status!=='maybe'),M=all.filter(g=>g.status==='maybe');const n=Y.reduce((s,g)=>s+(g.count||1),0);who.innerHTML='<div class="cat" style="margin-top:0">Coming · '+n+'</div><div style="font-size:16px;line-height:1.9">'+Y.map(g=>g.who+(g.count>1?' +'+(g.count-1):'')).join(' · ')+'</div>'+(M.length?'<div class="cat">Maybe</div><div style="font-size:15px;color:#b9a98c">'+M.map(g=>g.who).join(' · ')+'</div>':'');}
+  const yes=guests.filter(g=>g.status!=='maybe' && (g.potluck||g.dish));
+  const mb =guests.filter(g=>g.status==='maybe' && (g.potluck||g.dish));
+  const heads=yes.reduce((s,g)=>s+(g.count||1),0);
+
+  const cell=(t,c,i)=>'<td style="padding:7px 8px;border-top:1px dashed rgba(210,164,78,.13);'+
+    'color:'+c+';font-size:14px;'+(i?'font-style:italic;font-family:\'Cormorant Garamond\',serif;':'')+'">'+(t||'')+'</td>';
+  const row=g=>'<tr>'+
+    cell(g.who,'#efe6d6')+
+    cell(g.diet||'','#c8a25c')+
+    cell(g.cat||'','#a8956f')+
+    cell(g.dish||'—','#dec9a1',true)+'</tr>';
+
+  const head='<tr><th style="text-align:left;padding:0 8px 6px;font-size:10px;letter-spacing:.2em;'+
+    'text-transform:uppercase;color:#8d7d61;font-weight:400">Name</th>'+
+    '<th style="text-align:left;padding:0 8px 6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8d7d61;font-weight:400">Dietary</th>'+
+    '<th style="text-align:left;padding:0 8px 6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8d7d61;font-weight:400">Type</th>'+
+    '<th style="text-align:left;padding:0 8px 6px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8d7d61;font-weight:400">Dish</th></tr>';
+
+    // what's still needed — computed from categories vs headcount
+  const cats={};
+  (d.dishes||[]).forEach(x=>{const c=(x.cat||'').toLowerCase();
+    if(c.includes('main'))cats.main=(cats.main||0)+1;
+    else if(c.includes('side')||c.includes('salad'))cats.side=(cats.side||0)+1;
+    else if(c.includes('dessert'))cats.dessert=(cats.dessert||0)+1;
+    else if(c.includes('drink'))cats.drink=(cats.drink||0)+1;});
+  let need=[];
+  if(!yes.length){return;}
+  if(Array.isArray(d.stillNeeded)){need=d.stillNeeded.slice();}
+  else{
+  const wantMains=Math.max(2,Math.ceil(heads/5));
+  if((cats.main||0)<wantMains) need.push((wantMains-(cats.main||0))+' more main'+((wantMains-(cats.main||0))>1?'s':'')+' 🥘');
+  if((cats.side||0)<Math.ceil(heads/6)) need.push('sides / salads 🥗');
+  if((cats.dessert||0)<Math.ceil(heads/8)) need.push('dessert 🍰');
+  if((cats.drink||0)<1) need.push('drinks 🥤');
+  }
+  const needHtml=need.length
+    ? '<div style="margin:0 0 16px;padding:12px 16px;border:1px dashed rgba(210,164,78,.45);border-radius:12px;font-size:14px;color:#dec9a1"><span style="font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c8a25c">The table could still use</span><br>'+need.join(' &nbsp;·&nbsp; ')+'</div>'
+    : '<div style="margin:0 0 16px;padding:12px 16px;border:1px dashed rgba(140,180,120,.4);border-radius:12px;font-size:14px;color:#cfe0c0">The table is beautifully covered 🌿</div>';
+
+  body.innerHTML=needHtml+'<div class="cat" style="margin-top:0">At the table &nbsp;·&nbsp; '+heads+'</div>'+
+    '<table style="width:100%;border-collapse:collapse;text-align:left">'+head+yes.map(row).join('')+'</table>'+
+    (mb.length?'<div class="cat">Maybe</div><table style="width:100%;border-collapse:collapse;text-align:left">'+mb.map(row).join('')+'</table>':'');
+
+  const dl=document.getElementById('dietLine');
+  if(dl) dl.innerHTML='';
 }).catch(()=>{});
 </script>
 <script data-goatcounter="https://earthharmony.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
