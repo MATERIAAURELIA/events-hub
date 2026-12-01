@@ -1,0 +1,102 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎶</text></svg>">
+<title>Song Circle · Sun Dec 6</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#171310;color:#efe6d6;font-family:'Jost',sans-serif;min-height:100vh;padding:48px 20px 80px;
+ background-image:radial-gradient(700px 460px at 50% 6%,rgba(210,164,78,.13),transparent 70%)}
+.wrap{max-width:560px;margin:0 auto;text-align:center}
+.kicker{font-size:13px;letter-spacing:.5em;text-transform:uppercase;color:#c8a25c}
+h1{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:500;letter-spacing:.05em;color:#f2e3c2;margin:14px 0 2px}
+.sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;color:#cdb488}
+.when{margin:26px 0 4px;font-size:19px;letter-spacing:.06em}
+.when b{color:#e9c87e}
+.where{color:#b9a98c;font-size:15px}
+.shape{margin:30px auto 6px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#c8a25c}
+.acts{font-size:15.5px;line-height:2;color:#e6d9c0}
+.bring{margin:26px auto;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:#dec9a1;max-width:440px;line-height:1.6}
+form{margin-top:34px;text-align:left;background:rgba(255,255,255,.028);border:1px solid rgba(210,164,78,.28);border-radius:16px;padding:26px 24px}
+label{display:block;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#c8a25c;margin:18px 0 7px}
+label:first-child{margin-top:0}
+input,textarea,select{width:100%;background:#211b15;border:1px solid #3c3226;border-radius:9px;color:#efe6d6;
+ font-family:'Jost',sans-serif;font-size:16px;padding:12px 13px;outline:none}
+input:focus,textarea:focus{border-color:#c8a25c}
+textarea{resize:vertical;min-height:64px}
+button{margin-top:26px;width:100%;background:#d2a44e;color:#171310;border:none;border-radius:999px;
+ padding:16px;font-family:'Jost',sans-serif;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.note{margin-top:14px;font-size:12.5px;color:#8d7d61;text-align:center;line-height:1.6}
+.board{margin-top:30px;background:rgba(255,255,255,.028);border:1px solid rgba(210,164,78,.22);border-radius:16px;padding:20px 22px 22px}
+.boardBody{margin-top:10px;text-align:left}
+.boardEmpty{display:block;text-align:center;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:18px;color:#8d7d61}
+.cat{margin:14px 0 4px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#c8a25c}
+.dishRow{display:flex;justify-content:space-between;gap:12px;font-size:15.5px;padding:5px 0;border-bottom:1px dashed rgba(210,164,78,.14)}
+.dishRow:last-child{border-bottom:none}
+.dishName{color:#efe6d6}
+.dishWho{color:#a8956f;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:16px;white-space:nowrap}
+.dietLine{margin-top:14px;font-size:13px;color:#b9a98c;line-height:1.7}
+.dietLine b{color:#e9c87e;font-weight:500}
+.badge{display:inline-block;border:1px solid rgba(210,164,78,.4);border-radius:999px;padding:2px 11px;margin:3px 3px;font-size:12px;color:#dec9a1}
+</style></head><body>
+<div class="wrap">
+  <div class="kicker">Earth Harmony · Song Circle</div>
+  <h1 style="font-size:56px">Song Circle</h1>
+  <div class="sub">simple chants &amp; sing-alongs from around the world</div>
+  <div class="sub" style="font-size:18px;margin-top:6px">rooted in peace, friendship, grief, wisdom and the earth</div>
+  <div class="when"><b>Sunday, December 6</b> · 4:00 – 6:00 pm</div>
+  <div class="where">Marcus's Home · Terwillegar · address comes with your RSVP</div>
+  <div class="shape">The Shape of the Afternoon</div>
+  <div class="acts">
+    <b style="color:#e9c87e">4:00</b> &nbsp;Arrive &amp; land<br>
+    <b style="color:#e9c87e">4:15</b> &nbsp;Sing together, led by Marcus<br>
+    <b style="color:#e9c87e">6:00</b> &nbsp;Optional potluck &amp; linger<br>
+  </div>
+  <div class="bring">Bring a song to share if you have one, or come learn some.<br>No experience needed.</div>
+  <div class="bring" style="font-size:17px;color:#a8956f">“Raise your words, not your voice. It is rain that grows flowers, not thunder.” — Rumi</div>
+
+  <div class="board">
+    <div class="shape" style="margin-top:6px">Who's Coming</div>
+    <div id="boardBody" class="boardBody"><span class="boardEmpty">Names appear here as friends RSVP.</span></div>
+  </div>
+
+  <div class="shape" style="margin-top:34px">RSVP</div>
+  <form action="https://formsubmit.co/68bf44fd6c680760a90740f0fc752510" method="POST">
+    <input type="hidden" name="_subject" value="🎶 Song Circle RSVP — Sun Dec 6">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_next" value="https://events.earthharmonysoundwellness.com/song-circle/thanks.html">
+    <label>Your name</label>
+    <input name="Name" required placeholder="your name">
+    <label>Phone or email</label>
+    <input name="Contact" required placeholder="so Marcus can send you the address">
+    <label>Are you coming?</label>
+    <select name="Coming"><option>Yes</option><option>Maybe</option><option>Can't make it, but keep me posted</option></select>
+    <label>How many of you</label>
+    <select name="Guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+    <label>Staying for the potluck at 6?</label>
+    <select name="Potluck"><option>Yes</option><option>No</option><option>Not sure yet</option></select>
+    <label>If yes, what are you bringing? (optional)</label>
+    <input name="Dish" placeholder="main · side · dessert · drinks…">
+    <label>Dietary needs (optional)</label>
+    <input name="Dietary" placeholder="vegan · gluten-free · nut allergy…">
+    <label>A song you'd love to share (optional)</label>
+    <input name="Song" placeholder="title, or where it's from">
+    <label>Anything else (optional)</label>
+    <textarea name="Note" placeholder="anything Marcus should know"></textarea>
+    <button type="submit">Count Me In</button>
+    <div class="note">This goes straight to Marcus. Only first names show on the list above.</div>
+  </form>
+</div>
+<script>
+fetch('rsvps.json?cb='+Date.now()).then(r=>r.json()).then(d=>{
+  const g=d.guests||[]; if(!g.length) return;
+  const yes=g.filter(x=>x.status!=='maybe'), mb=g.filter(x=>x.status==='maybe');
+  const heads=yes.reduce((s,x)=>s+(x.count||1),0);
+  const row=x=>'<div class="dishRow"><span class="dishName">'+x.who+(x.count>1?' +'+(x.count-1):'')+'</span><span class="dishWho">'+(x.dish?'brings '+x.dish:(x.potluck?'potluck':''))+'</span></div>';
+  document.getElementById('boardBody').innerHTML='<div class="cat" style="margin-top:0">Coming · '+heads+'</div>'+yes.map(row).join('')+(mb.length?'<div class="cat">Maybe</div>'+mb.map(row).join(''):'');
+}).catch(()=>{});
+</script>
+<script data-goatcounter="https://earthharmony.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
