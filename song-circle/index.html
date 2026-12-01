@@ -39,24 +39,20 @@ button:hover{filter:brightness(1.08)}
 .dietLine{margin-top:14px;font-size:13px;color:#b9a98c;line-height:1.7}
 .dietLine b{color:#e9c87e;font-weight:500}
 .badge{display:inline-block;border:1px solid rgba(210,164,78,.4);border-radius:999px;padding:2px 11px;margin:3px 3px;font-size:12px;color:#dec9a1}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips span{border:1px solid rgba(210,164,78,.45);border-radius:999px;padding:8px 14px;font-size:14.5px;color:#efe6d6;background:rgba(210,164,78,.07)}
+details.more{margin-top:16px}
+details.more summary{cursor:pointer;color:#c8a25c;font-size:12px;letter-spacing:.2em;text-transform:uppercase;list-style:none;text-align:center}
 </style></head><body>
 <div class="wrap">
-  <div class="kicker">Earth Harmony · Song Circle</div>
-  <h1 style="font-size:56px">Song Circle</h1>
-  <div class="sub">simple chants &amp; sing-alongs from around the world</div>
-  <div class="sub" style="font-size:18px;margin-top:6px">rooted in peace, friendship, grief, wisdom and the earth</div>
-  <div class="when"><b>Sunday, December 6</b> · 4:00 – 6:00 pm</div>
-  <div class="where">Marcus's Home · Terwillegar · address comes with your RSVP</div>
-  <div class="shape">The Shape of the Afternoon</div>
-  <div class="acts">
-    <b style="color:#e9c87e">4:00</b> &nbsp;Arrive &amp; land<br>
-    <b style="color:#e9c87e">4:15</b> &nbsp;Sing together, led by Marcus<br>
-    <b style="color:#e9c87e">6:00</b> &nbsp;Optional potluck &amp; linger<br>
+  <img src="poster.jpg" alt="Song Circle · Sunday Dec 6 · 4–6pm" style="width:100%;max-width:520px;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:block;margin:0 auto 26px" onerror="this.style.display='none'">
+  <div class="chips">
+    <span>🗓 Sun · Dec 6</span><span>🕓 4–6pm</span><span>🏡 Marcus's home</span><span>🍲 Potluck at 6</span>
   </div>
-  <div class="bring">Bring a song to share if you have one, or come learn some.<br>No experience needed.</div>
-  <div class="bring" style="font-size:17px;color:#a8956f">“Raise your words, not your voice. It is rain that grows flowers, not thunder.” — Rumi</div>
+  <div class="bring" style="margin:22px auto 6px">Bring a song, or come learn some.</div>
+  <div class="note" style="margin-top:0">No experience needed · address comes with your RSVP</div>
 
-  <div class="board">
+<div class="board">
     <div class="shape" style="margin-top:6px">Who's Coming</div>
     <div id="boardBody" class="boardBody"><span class="boardEmpty">Names appear here as friends RSVP.</span></div>
   </div>
@@ -77,14 +73,16 @@ button:hover{filter:brightness(1.08)}
     <select name="Guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
     <label>Staying for the potluck at 6?</label>
     <select name="Potluck"><option>Yes</option><option>No</option><option>Not sure yet</option></select>
-    <label>If yes, what are you bringing? (optional)</label>
+    <details class="more"><summary>+ Potluck dish · dietary · a song (optional)</summary>
+    <label>What are you bringing?</label>
     <input name="Dish" placeholder="main · side · dessert · drinks…">
-    <label>Dietary needs (optional)</label>
+    <label>Dietary needs</label>
     <input name="Dietary" placeholder="vegan · gluten-free · nut allergy…">
-    <label>A song you'd love to share (optional)</label>
+    <label>A song you'd love to share</label>
     <input name="Song" placeholder="title, or where it's from">
-    <label>Anything else (optional)</label>
+    <label>Anything else</label>
     <textarea name="Note" placeholder="anything Marcus should know"></textarea>
+    </details>
     <button type="submit">Count Me In</button>
     <div class="note">This goes straight to Marcus. Only first names show on the list above.</div>
   </form>
