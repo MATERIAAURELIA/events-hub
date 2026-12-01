@@ -42,7 +42,11 @@ button:hover{filter:brightness(1.08)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .chips span{border:1px solid rgba(210,164,78,.45);border-radius:999px;padding:8px 14px;font-size:14.5px;color:#efe6d6;background:rgba(210,164,78,.07)}
 details.more{margin-top:16px}
-details.more summary{cursor:pointer;color:#c8a25c;font-size:12px;letter-spacing:.2em;text-transform:uppercase;list-style:none;text-align:center}
+details.more{margin-top:22px}
+details.more summary{cursor:pointer;list-style:none;text-align:center;border:2px dashed rgba(210,164,78,.7);border-radius:14px;padding:16px 12px;font-size:19px;font-weight:500;color:#f2e3c2;background:rgba(210,164,78,.1)}
+details.more summary span{font-size:13.5px;font-weight:400;color:#c8a25c;letter-spacing:.04em}
+details.more summary::-webkit-details-marker{display:none}
+details.more[open] summary{border-style:solid;margin-bottom:6px}
 </style></head><body>
 <div class="wrap">
   <img src="poster.jpg" alt="Song Circle · Sunday Dec 6 · 4–6pm" style="width:100%;max-width:520px;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:block;margin:0 auto 26px" onerror="this.style.display='none'">
@@ -76,8 +80,8 @@ details.more summary{cursor:pointer;color:#c8a25c;font-size:12px;letter-spacing:
     <label>How many of you</label>
     <select name="Guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
     <label>Staying for the potluck at 6?</label>
-    <select name="Potluck"><option>Yes</option><option>No</option><option>Not sure yet</option></select>
-    <details class="more"><summary>+ Potluck dish · dietary · a song (optional)</summary>
+    <select name="Potluck" onchange="document.getElementById('more').open=(this.value==='Yes')"><option>Yes</option><option>No</option><option>Not sure yet</option></select>
+    <details class="more" id="more"><summary>🍲 Add your potluck dish<br><span>+ dietary needs · a song to share</span></summary>
     <label>What are you bringing?</label>
     <input name="Dish" placeholder="what are you bringing?">
     <label>What kind of dish</label>
