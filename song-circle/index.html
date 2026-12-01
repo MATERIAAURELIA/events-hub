@@ -91,6 +91,7 @@ details.more summary{cursor:pointer;color:#c8a25c;font-size:12px;letter-spacing:
     </details>
     <button type="submit" id="go">Count Me In</button>
     <div id="msg" class="note" style="font-size:15px;color:#e9c87e"></div>
+    <div class="note">Trouble with the form? Text Marcus: <a style="color:#e9c87e" href="sms:+17802576428">780-257-6428</a></div>
     <div class="note">This goes straight to Marcus. Only first names show on the list above.</div>
   </form>
 </div>
@@ -172,12 +173,15 @@ document.getElementById('rsvp').addEventListener('submit',async e=>{
   b.disabled=true;b.textContent='Sending…';
   const data={};new FormData(f).forEach((v,k)=>{if(!k.startsWith('_')||k==='_subject'||k==='_template')data[k]=v;});
   try{
-    const r=await fetch('https://formsubmit.co/ajax/68bf44fd6c680760a90740f0fc752510',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    if(!r.ok) throw 0;
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
+    const r=await fetch('https://formsubmit.co/ajax/68bf44fd6c680760a90740f0fc752510',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||String(j.success)!=='true') throw 0;
     f.innerHTML='<div style="text-align:center;padding:24px 6px"><div style="font-size:48px">🎶</div><div style="font-family:Cormorant Garamond,serif;font-size:32px;color:#f2e3c2;margin:8px 0">You\'re in the circle.</div><div style="color:#cdb488;font-style:italic;font-family:Cormorant Garamond,serif;font-size:19px">Marcus will send you the address.<br>Bring a song, or just your voice.</div></div>';
   }catch(_){
-    b.disabled=false;b.textContent='Count Me In';
-    m.innerHTML='Hmm, that didn\'t go through. Text Marcus instead: <a style="color:#e9c87e" href="sms:+17802576428">780-257-6428</a>';
+    // fall back to a normal form post
+    m.textContent='One moment…';
+    HTMLFormElement.prototype.submit.call(f);
   }
 });
 </script>
