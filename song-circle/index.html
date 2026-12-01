@@ -74,7 +74,7 @@ details.more[open] summary{border-style:solid;margin-bottom:6px}
     <label>Your name</label>
     <input name="Name" required placeholder="your name">
     <label>Phone or email</label>
-    <input name="Contact" required placeholder="so Marcus can send you the address">
+    <input name="Contact" placeholder="optional · if Marcus doesn't have it">
     <label>Are you coming?</label>
     <select name="Coming"><option>Yes</option><option>Maybe</option><option>Can't make it, but keep me posted</option></select>
     <label>How many of you</label>
@@ -96,11 +96,11 @@ details.more[open] summary{border-style:solid;margin-bottom:6px}
     <button type="submit" id="go">Count Me In</button>
     <div id="msg" class="note" style="font-size:15px;color:#e9c87e"></div>
     <div class="note">Trouble with the form? Text Marcus: <a style="color:#e9c87e" href="sms:+17802576428">780-257-6428</a></div>
-    <div class="note">This goes straight to Marcus. Only first names show on the list above.</div>
+    <div class="note">Only your first name shows on the list above.</div>
   </form>
 </div>
 <script>
-fetch('rsvps.json?cb='+Date.now()).then(r=>r.json()).then(d=>{
+window.renderBoard=d=>{
   const body=document.getElementById('boardBody');
   const who=document.getElementById('whoBody');
   const guests=(d.guests||[]).slice();
@@ -166,26 +166,36 @@ fetch('rsvps.json?cb='+Date.now()).then(r=>r.json()).then(d=>{
 
   const dl=document.getElementById('dietLine');
   if(dl) dl.innerHTML='';
-}).catch(()=>{});
+};
+const API='https://script.google.com/macros/s/AKfycbzzu1jXVtwDuHyBThe62Ipc10UzBJkDQDACGZfe5oEF9jXIUl3qtGjbJD2c3IW_q4EjKQ/exec';
+window.loadBoard=()=>fetch(API+'?key=song-circle-rsvps&cb='+Date.now()).then(r=>r.json()).then(d=>{window.__rs=d;renderBoard(d||{});}).catch(()=>{});
+loadBoard();
 </script>
 <script>
 // Send in place (works inside Facebook/Instagram/Messenger in-app browsers)
 document.getElementById('rsvp').addEventListener('submit',async e=>{
   e.preventDefault();
   const f=e.target,b=document.getElementById('go'),m=document.getElementById('msg');
-  if(!f.Name.value.trim()||!f.Contact.value.trim()){m.textContent='Please add your name and a phone or email 🙏';return;}
+  if(!f.Name.value.trim()){m.textContent='Please add your name 🙏';return;}
   b.disabled=true;b.textContent='Sending…';
   const data={};new FormData(f).forEach((v,k)=>{if(!k.startsWith('_')||k==='_subject'||k==='_template')data[k]=v;});
   try{
-    const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
-    const r=await fetch('https://formsubmit.co/ajax/68bf44fd6c680760a90740f0fc752510',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)!=='true') throw 0;
-    f.innerHTML='<div style="text-align:center;padding:24px 6px"><div style="font-size:48px">🎶</div><div style="font-family:Cormorant Garamond,serif;font-size:32px;color:#f2e3c2;margin:8px 0">You\'re in the circle.</div><div style="color:#cdb488;font-style:italic;font-family:Cormorant Garamond,serif;font-size:19px">Marcus will send you the address.<br>Bring a song, or just your voice.</div></div>';
+    const first=f.Name.value.trim().split(/\s+/)[0];
+    const cur=await fetch(API+'?key=song-circle-rsvps&cb='+Date.now()).then(r=>r.json()).catch(()=>({}))||{};
+    const guests=cur.guests||[], dishes=cur.dishes||[];
+    const n=parseInt(f.Guests.value)||1, pot=f.Potluck.value==='Yes';
+    guests.push({who:first,status:f.Coming.value==='Yes'?'yes':(f.Coming.value==='Maybe'?'maybe':'no'),count:n,potluck:pot,ts:Date.now()});
+    if(pot&&f.Dish.value.trim()) dishes.push({who:first,dish:f.Dish.value.trim(),cat:f.Category.value,diet:f.Dietary.value.trim()});
+    else if(pot&&f.Dietary.value.trim()) dishes.push({who:first,dish:'',cat:'',diet:f.Dietary.value.trim()});
+    await fetch(API,{method:'POST',body:JSON.stringify({key:'song-circle-rsvps',value:{guests:guests.filter(g=>g.status!=='no'),dishes,declined:(cur.declined||[]).concat(f.Coming.value.startsWith('Can')?[first]:[])}})});
+    // private details to Marcus's inbox (best effort, never blocks)
+    fetch('https://formsubmit.co/ajax/68bf44fd6c680760a90740f0fc752510',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
+    f.innerHTML='<div style="text-align:center;padding:24px 6px"><div style="font-size:48px">🎶</div><div style="font-family:Cormorant Garamond,serif;font-size:32px;color:#f2e3c2;margin:8px 0">You\'re in the circle.</div><div style="color:#cdb488;font-style:italic;font-family:Cormorant Garamond,serif;font-size:19px">Your name is on the list above.<br>Marcus will send you the address.</div></div>';
+    setTimeout(loadBoard,1500);
+    document.querySelector('.board').scrollIntoView({behavior:'smooth'});
   }catch(_){
-    // fall back to a normal form post
-    m.textContent='One moment…';
-    HTMLFormElement.prototype.submit.call(f);
+    b.disabled=false;b.textContent='Count Me In';
+    m.innerHTML='That didn\'t go through. Please text Marcus: <a style="color:#e9c87e" href="sms:+17802576428">780-257-6428</a>';
   }
 });
 </script>
