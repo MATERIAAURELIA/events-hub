@@ -58,11 +58,11 @@ details.more[open] summary{border-style:solid;margin-bottom:6px}
 
 <div class="board">
     <div class="shape" style="margin-top:6px">Who's Coming</div>
-    <div id="whoBody" class="boardBody"><span class="boardEmpty">Names appear here as friends RSVP.</span></div>
+    <div id="whoBody" class="boardBody"><span class="boardEmpty">Loading the list…</span></div>
   </div>
   <div class="board">
     <div class="shape" style="margin-top:6px">🍲 The Potluck Table · 6pm</div>
-    <div id="boardBody" class="boardBody"><span class="boardEmpty">Dishes appear here as friends let Marcus know what they're bringing.</span></div>
+    <div id="boardBody" class="boardBody"><span class="boardEmpty">Loading the potluck table…</span></div>
   </div>
 
   <div class="shape" style="margin-top:34px">RSVP</div>
@@ -103,7 +103,7 @@ details.more[open] summary{border-style:solid;margin-bottom:6px}
 window.renderBoard=d=>{
   const body=document.getElementById('boardBody');
   const who=document.getElementById('whoBody');
-  const guests=(d.guests||[]).slice();
+  const guests=(d.guests||[]).map(g=>({...g}));
   const norm=s=>(s||'').toLowerCase().replace(/[^a-z]/g,'');
 
   // fold every dish into a guest row; add a row if the name is new
@@ -120,6 +120,7 @@ window.renderBoard=d=>{
   });
 
   const all=guests.slice();
+  if(!all.length){who.innerHTML='<span class="boardEmpty">Names appear here as friends RSVP.</span>';body.innerHTML='<span class="boardEmpty">Dishes appear here as friends let Marcus know what they\'re bringing.</span>';return;}
   if(all.length){const Y=all.filter(g=>g.status!=='maybe'),M=all.filter(g=>g.status==='maybe');const n=Y.reduce((s,g)=>s+(g.count||1),0);who.innerHTML='<div class="cat" style="margin-top:0">Coming · '+n+'</div><div style="font-size:16px;line-height:1.9">'+Y.map(g=>g.who+(g.count>1?' +'+(g.count-1):'')).join(' · ')+'</div>'+(M.length?'<div class="cat">Maybe</div><div style="font-size:15px;color:#b9a98c">'+M.map(g=>g.who).join(' · ')+'</div>':'');}
   const yes=guests.filter(g=>g.status!=='maybe' && (g.potluck||g.dish));
   const mb =guests.filter(g=>g.status==='maybe' && (g.potluck||g.dish));
