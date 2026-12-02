@@ -1101,7 +1101,7 @@
       "repeatable": false,
       "capacity": 40,
       "timeLabel": "Doors 3:00 · Journey 3:30–4:30 PM",
-      "spots": 29
+      "spots": 28
     },
     {
       "id": "ev-dec19-back2basics",
@@ -1377,10 +1377,10 @@
       "id": "ev-dec4-stillness",
       "time": "18:30",
       "endTime": "20:30",
-      "spots": 2,
+      "spots": 0,
       "booking": "https://EarthHarmony.as.me/?appointmentType=97625755",
       "capacity": 8,
-      "full": false,
+      "full": true,
       "spotsLocked": true
     },
     {
