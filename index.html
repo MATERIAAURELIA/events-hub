@@ -1585,7 +1585,7 @@ loadConfig().then(()=>{
 <!-- MYTHIC DOOR (Dec 2026): ask Mythic vs Ordinary on every load -->
 <style>
 #mdoor{position:fixed;top:0;left:0;width:100vw;height:100vh;box-sizing:border-box;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,14,30,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
-#mdoor.on{opacity:1}
+#mdoor[hidden]{display:none!important}#mdoor:not(.on){pointer-events:none}#mdoor.on{opacity:1}
 #mdoor .card{width:min(380px,calc(100vw - 32px));background:#efe0bb url('newsletter/2026-12/img/email-a-map.jpg') center/cover;border:2px solid #d99a2b;border-radius:18px;box-shadow:0 10px 40px #000a;overflow:hidden;text-align:center}
 #mdoor .in{background:linear-gradient(#191b38cc,#191b38f2 55%);padding:28px 20px 22px;color:#f2e7cd}
 #mdoor h2{font:400 26px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;color:#f7e9c4}
