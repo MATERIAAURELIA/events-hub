@@ -125,7 +125,9 @@ body.editing .panel .sub:empty:before{content:"add a subtitle";opacity:.45}
 #edittog{position:fixed;right:14px;bottom:14px;left:auto;width:auto!important;min-height:0;z-index:50;border:0;border-radius:999px;padding:9px 16px;font:600 14px "EB Garamond",serif;background:#2a2118;color:#f6ecd2;box-shadow:0 4px 14px #0005;cursor:pointer}
 body.editing #edittog{background:#d99a2b;color:#2a2118}
 .panel .sub{font:italic 17px "IM Fell English",serif;color:var(--soft);margin:-4px 0 8px}
-.panel{padding:12px 14px 14px}
+.panel{padding:12px 14px 14px;position:relative}
+.spots-bub{position:absolute;top:10px;right:12px;background:#e74c3c;color:#fff;font:700 12px/1 -apple-system,Helvetica,Arial,sans-serif;padding:5px 11px;border-radius:12px;box-shadow:0 2px 6px #0003;white-space:nowrap}
+.panel .spots-bub+.name{margin-top:24px}
 .panel .name{font:400 22px/1.12 "IM Fell English",serif;margin:0 0 6px;text-align:center;text-wrap:balance}
 .panel .sub{text-align:center;text-wrap:balance}
 .book{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--ink);color:#f6cf7a;border-radius:999px;padding:12px 16px;margin-top:10px}
@@ -240,7 +242,8 @@ function panel(s,i){
  const when=`<div class="meta" style="margin-top:10px">${s.date}${I?" · "+I.t:""}${I&&I.v?"<br>"+I.v:""}</div>`;
  if(t==="about"){const sub=COPY[k+".sub"]??SUB[k]??"";const tg=getTags(k);
   const tags=(tg.length||EDIT)?`<div class="tags" data-k="${k}">${tg.map((x,n)=>`<span style="background:${esc2(x.c)};color:${txtc(x.c)}">${EDIT?`<button class="dot" data-tp="${n}" aria-label="Tag colour" style="background:${esc2(x.c)}"></button><b contenteditable="plaintext-only" data-tt="${n}">${esc2(x.t)}</b><button data-tx="${n}" aria-label="Remove tag">×</button>`:esc2(x.t)}</span>`).join("")}${EDIT?`<button class="tagadd" data-ta="${k}">+ tag</button>`:""}${EDIT&&PICK.k===k?`<div class="pal pick">${allChips().filter(c=>!tg.some(x=>x.t.trim().toLowerCase()===c.t.trim().toLowerCase())).map(c=>`<button class="chipopt" data-pk="${esc2(c.t)}" data-pc="${esc2(c.c)}" style="background:${esc2(c.c)};color:${txtc(c.c)}">${esc2(c.t)}</button>`).join("")}<button class="chipopt newchip" data-pn="1">✎ New tag</button></div>`:""}${EDIT&&PAL.open&&PAL.k===k?`<div class="pal">${PALC.map(c=>`<button data-sw="${c}" style="background:${c}" aria-label="${c}"></button>`).join("")}</div>`:""}</div>`:"";
-  return `<div class="name" ${CE("name",k)}>${NM}</div>${(sub||EDIT)?`<div class="sub" ${CE("sub",k)}>${esc2(sub)}</div>`:""}<hr class="rule">${tags}<p class="ess" ${CE("ess",k)}>${V("ess")}</p>${when}`}
+  const bub=(I&&typeof I.sp==="number"&&!isNaN(I.sp))?`<span class="spots-bub">${I.sp===0?"Sold out":I.sp===1?"1 spot left!":I.sp+" spots left!"}</span>`:"";
+  return `${bub}<div class="name" ${CE("name",k)}>${NM}</div>${(sub||EDIT)?`<div class="sub" ${CE("sub",k)}>${esc2(sub)}</div>`:""}<hr class="rule">${tags}<p class="ess" ${CE("ess",k)}>${V("ess")}</p>${when}`}
  if(t==="try")return `<p class="try" style="font-size:17px;color:var(--ink);text-align:center">Coming soon</p><p class="meta" style="text-align:center">from our toolbox</p>`;
  if(I&&I.sp===0)return `<div class="name">${NM}</div><p style="margin:10px 0 4px;font:600 15px 'Cinzel',serif;letter-spacing:.12em;text-transform:uppercase;color:var(--trail)">Sold out</p>${when}<a class="book" href="${s.link}">Join the list for the next one</a>`;
  const left=I&&I.cap?`<div class="meta" style="font-weight:600;color:var(--trail)">${I.sp} of ${I.cap} spots open</div>`:"";
