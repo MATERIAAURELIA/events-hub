@@ -1582,32 +1582,5 @@ loadConfig().then(()=>{
   if(qs.has('volunteer')){ ok()?load():open(); }
 })();
 </script>
-<!-- MYTHIC DOOR (Dec 2026): ask Mythic vs Ordinary on every load -->
-<style>
-#mdoor{position:fixed;top:0;left:0;width:100vw;height:100vh;box-sizing:border-box;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,14,30,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
-#mdoor[hidden]{display:none!important}#mdoor:not(.on){pointer-events:none}#mdoor.on{opacity:1}
-#mdoor .card{width:min(380px,calc(100vw - 32px));background:#efe0bb url('newsletter/2026-12/img/email-a-map.jpg') center/cover;border:2px solid #d99a2b;border-radius:18px;box-shadow:0 10px 40px #000a;overflow:hidden;text-align:center}
-#mdoor .in{background:linear-gradient(#191b38cc,#191b38f2 55%);padding:28px 20px 22px;color:#f2e7cd}
-#mdoor h2{font:400 26px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 6px;color:#f7e9c4}
-#mdoor p{font:15px/1.45 'Mulish',sans-serif;margin:0 0 18px;color:#f2e7cdcc}
-#mdoor a,#mdoor button{display:block;width:100%;box-sizing:border-box;border-radius:999px;padding:13px 16px;margin:8px 0;font:600 16px 'Mulish',sans-serif;cursor:pointer;text-decoration:none}
-#mdoor .myth{background:#d99a2b;color:#1b1a2e;border:0;box-shadow:0 0 18px #d99a2b99;animation:mglow 2.4s ease-in-out infinite}
-#mdoor .ord{background:transparent;color:#f2e7cd;border:1.5px solid #f2e7cd88}
-@keyframes mglow{50%{box-shadow:0 0 30px #f2b632cc}}
-@media (prefers-reduced-motion:reduce){#mdoor .myth{animation:none}}
-</style>
-<div id="mdoor" hidden role="dialog" aria-modal="true" aria-labelledby="mdoor-h"><div class="card"><div class="in">
-<h2 id="mdoor-h">How would you like to travel?</h2>
-<p>See December as a trail map of the journey, or go straight to the dates.</p>
-<a class="myth" data-gc="door-mythic" href="newsletter/2026-12/?utm_source=hub-door">&#10022; Mythic Mode</a>
-<button class="ord" data-gc="door-ordinary" type="button">Ordinary World</button>
-</div></div></div>
-<script>(function(){try{var q=new URLSearchParams(location.search);
-if(['e','edit','admin','mode'].some(function(k){return q.has(k)})||q.get('embed')==='1'||/ordinary/.test(location.search))return;
-var d=document.getElementById('mdoor');function show(){d.hidden=false;requestAnimationFrame(function(){d.classList.add('on')})}show();addEventListener('pageshow',function(ev){if(ev.persisted)show()});
-function done(){}
-d.querySelector('.myth').addEventListener('click',done);
-d.querySelector('.ord').addEventListener('click',function(){done();d.classList.remove('on');setTimeout(function(){d.hidden=true},400)});
-}catch(e){}})();</script>
 </body>
 </html>
