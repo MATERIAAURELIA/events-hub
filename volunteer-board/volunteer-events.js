@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-02T18:00:09.231958 from the Events Hub (public events only)
+// Auto-generated 2026-12-02T22:00:06.736859 from the Events Hub (public events only)
 // 7 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -26,7 +26,7 @@ const VOLUNTEER_EVENTS = [
     "title": "Pulse of Life Drum Circle & Rhythm Cradle",
     "start": "2026-12-11T19:00:00-06:00",
     "end": "2026-12-11T22:00:00-06:00",
-    "description": "An evening of shared rhythm in Sherwood Park. We open with a community drum circle \u2014 every drum provided, no experience needed \u2014 and deepen into the Rhythm Cradle, a participant-driven sound experience of connection, trust and play.",
+    "description": "An evening of shared rhythm. We open with a community drum circle \u2014 every drum provided, no experience needed \u2014 and deepen into the Rhythm Cradle, a participant-driven sound experience of connection, trust and play.",
     "location": "",
     "source": "hub",
     "img": "https://events.earthharmonysoundwellness.com/photos/blank-templates/pulse-of-life-blank.png"
