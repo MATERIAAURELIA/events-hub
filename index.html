@@ -1581,7 +1581,7 @@ loadConfig().then(()=>{
   if(qs.has('volunteer')){ ok()?load():open(); }
 })();
 </script>
-<!-- MYTHIC DOOR (Dec 2026): ask Mythic vs Ordinary once per visit -->
+<!-- MYTHIC DOOR (Dec 2026): ask Mythic vs Ordinary on every load -->
 <style>
 #mdoor{position:fixed;top:0;left:0;width:100vw;height:100vh;box-sizing:border-box;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(10,14,30,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .5s}
 #mdoor.on{opacity:1}
@@ -1603,9 +1603,8 @@ loadConfig().then(()=>{
 </div></div></div>
 <script>(function(){try{var q=new URLSearchParams(location.search);
 if(['e','edit','admin','mode'].some(function(k){return q.has(k)})||q.get('embed')==='1'||/ordinary/.test(location.search))return;
-try{if(sessionStorage.getItem('mdoor'))return}catch(e){}
 var d=document.getElementById('mdoor');d.hidden=false;requestAnimationFrame(function(){d.classList.add('on')});
-function done(){try{sessionStorage.setItem('mdoor','1')}catch(e){}}
+function done(){}
 d.querySelector('.myth').addEventListener('click',done);
 d.querySelector('.ord').addEventListener('click',function(){done();d.classList.remove('on');setTimeout(function(){d.hidden=true},400)});
 }catch(e){}})();</script>
