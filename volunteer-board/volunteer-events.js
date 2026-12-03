@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-03T06:09:02.275628 from the Events Hub (public events only)
+// Auto-generated 2026-12-03T10:00:05.737155 from the Events Hub (public events only)
 // 7 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -49,7 +49,7 @@ const VOLUNTEER_EVENTS = [
     "description": "Three didgeridoos, one room. Featuring Forest Didjman, Marcus Fung and Steven Gertz.",
     "location": "Roots on Whyte \u00b7 3rd Floor",
     "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/didge-trilogy-dec19.jpg"
+    "img": "https://events.earthharmonysoundwellness.com/photos/didge-trilogy-dec19-players.jpg"
   },
   {
     "id": "ev-dec21-holy-harmonies",
