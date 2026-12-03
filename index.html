@@ -1603,7 +1603,7 @@ loadConfig().then(()=>{
 </div></div></div>
 <script>(function(){try{var q=new URLSearchParams(location.search);
 if(['e','edit','admin','mode'].some(function(k){return q.has(k)})||q.get('embed')==='1'||/ordinary/.test(location.search))return;
-var d=document.getElementById('mdoor');d.hidden=false;requestAnimationFrame(function(){d.classList.add('on')});
+var d=document.getElementById('mdoor');function show(){d.hidden=false;requestAnimationFrame(function(){d.classList.add('on')})}show();addEventListener('pageshow',function(ev){if(ev.persisted)show()});
 function done(){}
 d.querySelector('.myth').addEventListener('click',done);
 d.querySelector('.ord').addEventListener('click',function(){done();d.classList.remove('on');setTimeout(function(){d.hidden=true},400)});
