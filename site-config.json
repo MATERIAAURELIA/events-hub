@@ -1515,7 +1515,8 @@
       "capacity": 8,
       "spots": 3,
       "venueOverride": "Terwillegar Home Studio",
-      "spotsLocked": true
+      "spotsLocked": true,
+      "archived": true
     },
     {
       "id": "ev-nov12-mmm",
