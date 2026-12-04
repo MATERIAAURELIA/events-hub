@@ -1300,7 +1300,7 @@
     {
       "id": "ev-nov10-galactic-gong",
       "type": "deep-gong",
-      "title": "★ The Galactic Gong Activation\nIntensity",
+      "title": "★ The Galactic Gong Activation",
       "date": "2026-11-10",
       "time": "19:00",
       "endTime": "20:30",
@@ -1321,7 +1321,7 @@
     {
       "id": "ev-nov17-galactic-gong",
       "type": "deep-gong",
-      "title": "★ The Galactic Gong Activation\nIntensity",
+      "title": "★ The Galactic Gong Activation",
       "date": "2026-11-17",
       "time": "19:00",
       "endTime": "20:30",
@@ -1341,7 +1341,7 @@
     {
       "id": "ev-nov25-galactic-gong",
       "type": "deep-gong",
-      "title": "★ The Galactic Gong Activation\nIntensity",
+      "title": "★ The Galactic Gong Activation",
       "date": "2026-11-25",
       "time": "18:30",
       "endTime": "20:00",
@@ -1562,9 +1562,12 @@
       "reminderNote": "Om Hot Yoga (partner) handles registration"
     },
     {
+      "reflectionsAt": "20:30",
+      "reminderAbout": false,
+      "reminderBg": "night",
       "id": "ev-dec8-galactic-gong",
       "type": "deep-gong",
-      "title": "★ The Galactic Gong Activation\nIntensity",
+      "title": "★ The Galactic Gong Activation",
       "date": "2026-12-08",
       "time": "19:00",
       "endTime": "21:00",
@@ -1584,6 +1587,9 @@
       "reminderHeader": "photos/galactic-gong-grotto.jpg"
     },
     {
+      "reflectionsAt": "20:30",
+      "reminderAbout": false,
+      "reminderBg": "night",
       "id": "ev-dec30-galactic-gong",
       "type": "deep-gong",
       "title": "★ The Galactic Gong Activation\nYear-End Reflection",
