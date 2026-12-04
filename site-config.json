@@ -1593,7 +1593,7 @@
       "venueOverride": "Terwillegar Home Studio",
       "price": "62.50",
       "full": false,
-      "spots": 7,
+      "spots": 5,
       "status": "published",
       "booking": "https://EarthHarmony.as.me/?appointmentType=99174444",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
@@ -1645,7 +1645,7 @@
       "img": "photos/holy-harmonies-dec21.jpg",
       "tint": "#3b4f8c",
       "archived": false,
-      "spots": 5,
+      "spots": 3,
       "booking": "https://EarthHarmony.as.me/?appointmentType=100888515",
       "capacity": 8,
       "full": false
