@@ -1572,7 +1572,7 @@
       "venueOverride": "Terwillegar Home Studio",
       "price": "62.50",
       "full": false,
-      "spots": 7,
+      "spots": 2,
       "status": "published",
       "booking": "https://EarthHarmony.as.me/?appointmentType=99174444",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
@@ -1580,7 +1580,8 @@
       "desc": "By request: a more intensified gong journey for people who already know the gongs. Longer, deeper, more of the big waves, in an intimate room of 8.\n\nAll three November nights filled, so the gongs return for December.",
       "img": "photos/galactic-gong-grotto.jpg",
       "tint": "#c98a3f",
-      "capacity": 8
+      "capacity": 8,
+      "reminderHeader": "photos/galactic-gong-grotto.jpg"
     },
     {
       "id": "ev-dec30-galactic-gong",
@@ -1601,7 +1602,8 @@
       "desc": "Close the year in the big waves. An intensified gong journey for reflection and release in the quiet days between the holidays, so you can step into the new year lighter.\n\nIntimate home studio, room for 8.",
       "img": "photos/galactic-gong-grotto.jpg",
       "tint": "#c98a3f",
-      "capacity": 8
+      "capacity": 8,
+      "reminderHeader": "photos/galactic-gong-grotto.jpg"
     },
     {
       "id": "ev-dec15-chakras",
@@ -1645,10 +1647,11 @@
       "img": "photos/holy-harmonies-dec21.jpg",
       "tint": "#3b4f8c",
       "archived": false,
-      "spots": 3,
+      "spots": 1,
       "booking": "https://EarthHarmony.as.me/?appointmentType=100888515",
       "capacity": 8,
-      "full": false
+      "full": false,
+      "reminderHeader": "photos/holy-harmonies-dec21.jpg"
     },
     {
       "id": "ev-dec11-pulseoflife",
