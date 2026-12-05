@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-04T22:00:06.235701 from the Events Hub (public events only)
-// 7 public events in the next 90 days
+// Auto-generated 2026-12-05T06:09:45.255719 from the Events Hub (public events only)
+// 6 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec4-stillness",
-    "title": "Stillness & Release: Planetary Gong Immersion",
-    "start": "2026-12-04T18:30:00-06:00",
-    "end": "2026-12-04T20:30:00-06:00",
-    "description": "6 Large planetary gongs, deep vibrations and resonance felt in an intimate room \u2014 thick mats, sheepskins, blankets, bolsters and tea all provided.",
-    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/plate-stillness-release-jul31.jpg"
-  },
   {
     "id": "ev-dec8-galactic-gong",
     "title": "\u2605 The Galactic Gong Activation",
