@@ -47,17 +47,26 @@ details.more summary{cursor:pointer;list-style:none;text-align:center;border:2px
 details.more summary span{font-size:13.5px;font-weight:400;color:#c8a25c;letter-spacing:.04em}
 details.more summary::-webkit-details-marker{display:none}
 details.more[open] summary{border-style:solid;margin-bottom:6px}
-</style></head><body>
+.bub{max-width:520px;margin:14px auto;padding:16px 20px;border:1.5px solid #e9c87e;border-radius:18px;background:rgba(233,200,126,.10);color:#f6ead0;font-size:18px;line-height:1.5;text-align:center}.bub b{color:#f3d48c}.bub a{color:#f6ead0}.bub .ride{margin-top:8px}.bub.big{font-size:20px}.bub .h{display:block;font-size:30px;font-family:inherit;color:#f3d48c;margin-bottom:6px;letter-spacing:.01em}.bub .park{margin-top:14px;font-size:17px;text-align:left}.bub .sm{margin-top:10px;font-size:15px;color:#d9c79a}.rides{border-width:2px}.spots{text-align:center;font-size:40px;font-weight:700;color:#f3d48c;margin:4px 0 12px;letter-spacing:.01em}</style></head><body>
 <div class="wrap">
   <img src="poster.jpg?v=winter" alt="Song Circle · Sunday Dec 6 · 4–6pm" style="width:100%;max-width:520px;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);display:block;margin:0 auto 26px" onerror="this.style.display='none'">
   <div class="chips">
-    <span>🗓 Sun · Dec 6</span><span>🕓 4–6pm</span><span>🏡 Marcus's home</span><span>🍲 Potluck at 6</span>
+    <span>🗓 Sun · Dec 6</span><span>🕓 Arrive 4pm · circle starts ~4:30</span><span>🍲 Potluck at 6</span>
   </div>
-  <div class="bring" style="margin:22px auto 6px">Bring a song, or come learn some.</div>
-  <div class="note" style="margin-top:0">No experience needed · address comes with your RSVP</div>
+  <div class="bub rides big"><b class="h">🚗 Rides Needed</b>
+    <div class="ride"><b>Brianna</b> · Westmount area · <a href="sms:+13683802403">368-380-2403</a></div>
+    <div class="ride"><b>Shayda</b> · Whyte Ave area · <a href="sms:+16042092978">604-209-2978</a></div>
+    <div class="sm">Driving and have a seat? Text them directly.</div></div>
+  <div class="bub big"><b class="h">🍲 Coming for the Potluck?</b>Add your dish in the form below so we can assemble a good spread.</div>
+  <div class="bub">Room for <b>15 people max</b>, so your RSVP counts.</div>
+  <div class="bub"><a href="https://www.google.com/maps/search/?api=1&amp;query=1295+Carter+Crest+Rd+NW+Unit+12%2C+Edmonton%2C+AB+T6R+2N6">📍 12 Freedom Gardens<br>1295 Carter Crest Road NW · open map</a>
+    <div class="park"><b>🚗 Parking</b><br>Visitor parking at both ends of the complex, or one of the <b>2 spots on my driveway</b>.<br>The driveway slopes down and can be icy: pull in nose first and leave your <b>rear wheels up behind the hump</b> by the road.</div>
+    <img src="../photos/driveway-parking-diagram.jpg" alt="Driveway parking" style="width:100%;border-radius:12px;margin-top:12px"></div>
+  <div class="bring" style="margin:22px auto 6px">Bring a song, or come learn some. No experience needed.</div>
 
 <div class="board">
     <div class="shape" style="margin-top:6px">Who's Coming</div>
+    <div id="spots" class="spots"></div>
     <div id="whoBody" class="boardBody"><span class="boardEmpty">Loading the list…</span></div>
   </div>
   <div class="board">
@@ -121,7 +130,7 @@ window.renderBoard=d=>{
 
   const all=guests.slice();
   if(!all.length){who.innerHTML='<span class="boardEmpty">Names appear here as friends RSVP.</span>';body.innerHTML='<span class="boardEmpty">Dishes appear here as friends let Marcus know what they\'re bringing.</span>';return;}
-  if(all.length){const Y=all.filter(g=>g.status!=='maybe'),M=all.filter(g=>g.status==='maybe');const n=Y.reduce((s,g)=>s+(g.count||1),0);who.innerHTML='<div class="cat" style="margin-top:0">Coming · '+n+'</div><div style="font-size:16px;line-height:1.9">'+Y.map(g=>g.who+(g.count>1?' +'+(g.count-1):'')).join(' · ')+'</div>'+(M.length?'<div class="cat">Maybe</div><div style="font-size:15px;color:#b9a98c">'+M.map(g=>g.who).join(' · ')+'</div>':'');}
+  if(all.length){const Y=all.filter(g=>g.status!=='maybe'),M=all.filter(g=>g.status==='maybe');const n=Y.reduce((s,g)=>s+(g.count||1),0);const hasM=all.some(g=>/^marcus/i.test(g.who||''));document.getElementById('spots').textContent=(n+(hasM?0:1))+' / 15 spots taken';who.innerHTML='<div class="cat" style="margin-top:0">Coming · '+(n+(hasM?0:1))+'</div><div style="font-size:16px;line-height:1.9">'+Y.map(g=>g.who+(g.count>1?' +'+(g.count-1):'')).join(' · ')+'</div>'+(M.length?'<div class="cat">Maybe</div><div style="font-size:15px;color:#b9a98c">'+M.map(g=>g.who).join(' · ')+'</div>':'');}
   const yes=guests.filter(g=>g.status!=='maybe' && (g.potluck||g.dish));
   const mb =guests.filter(g=>g.status==='maybe' && (g.potluck||g.dish));
   const heads=yes.reduce((s,g)=>s+(g.count||1),0);
