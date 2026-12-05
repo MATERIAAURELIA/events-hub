@@ -1,0 +1,71 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sing the Body Electric · Demo Class · Earth Harmony</title><meta name="description" content="Sign up for a free Sing the Body Electric demo class with Marcus Fung, Earth Harmony, Edmonton."><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{--bg:#f4ede1;--card:#fffdf7;--ink:#2b2218;--soft:#6b5a45;--gold:#8a6418;--line:#e6d6b0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#211b15;--ink:#f3ead2;--soft:#cbbd9f;--gold:#e0b45a;--line:#4a3b26}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito Sans',Arial,sans-serif;padding:24px 16px}
+.w{max-width:620px;margin:0 auto}.k{font-size:12px;letter-spacing:.18em;color:var(--soft);text-transform:uppercase}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:34px;line-height:1.15;margin:8px 0 10px;text-wrap:balance}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;margin:16px 0}
+a{color:var(--gold)}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}.opt:first-of-type{border-top:0}
+.opt input{width:20px;height:20px;margin-top:3px;accent-color:var(--gold);flex:none}
+.opt b{display:block}.opt span{color:var(--soft);font-size:15px}
+label.f{display:block;font-size:14px;color:var(--soft);margin:14px 0 4px}
+input.t{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+button{margin-top:18px;padding:12px 26px;border:1px solid var(--gold);border-radius:999px;background:var(--gold);color:var(--card);font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}.note{font-size:14px;color:var(--soft)}
+
+.hero{width:100%;height:auto;display:block;border-radius:16px;margin:6px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:15px;background:var(--bg)}
+.pill input{accent-color:var(--gold);width:18px;height:18px;margin:0}
+textarea.t{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:80px}
+</style></head><body><div class="w">
+<div class="k">Earth Harmony · Voice</div>
+<h1>Sing the Body Electric<br>demo class</h1>
+<img class="hero" src="../photos/stbe-logo-banner.jpg" alt="Sing the Body Electric">
+<p>Your voice is an instrument you carry everywhere. In this short demo class, Marcus guides simple tones and sounds that you feel through the whole body. No singing experience needed, only curiosity.</p>
+<p class="note">Sign up and you'll be first to hear the demo dates.</p>
+<form class="c" id="f">
+  <label class="f" for="nm">First name</label><input class="t" id="nm" maxlength="40" autocomplete="given-name" required>
+  <label class="f" for="em">Email</label><input class="t" id="em" type="email" maxlength="120" autocomplete="email" required>
+  <label class="f">What times usually work for you?</label>
+  <div class="row">
+    <label class="pill"><input type="checkbox" name="w" value="Weekday evenings">Weekday evenings</label>
+    <label class="pill"><input type="checkbox" name="w" value="Weekend mornings">Weekend mornings</label>
+    <label class="pill"><input type="checkbox" name="w" value="Weekend afternoons">Weekend afternoons</label>
+  </div>
+  <label class="f">How do you feel about your voice right now?</label>
+  <div class="row">
+    <label class="pill"><input type="radio" name="v" value="Shy, but curious">Shy, but curious</label>
+    <label class="pill"><input type="radio" name="v" value="I sing sometimes">I sing sometimes</label>
+    <label class="pill"><input type="radio" name="v" value="I love to sing">I love to sing</label>
+  </div>
+  <label class="f" for="fr">Bringing friends? How many?</label><input class="t" id="fr" inputmode="numeric" maxlength="3" placeholder="0">
+  <label class="f" for="nt">Anything you'd like Marcus to know (optional)</label><textarea class="t" id="nt" maxlength="600"></textarea>
+  <button id="go">Save my spot</button> <span id="msg" class="note"></span>
+</form>
+<p class="note">Your email stays with Marcus. It's never shown publicly or shared.</p>
+<p class="note"><a href="https://events.earthharmonysoundwellness.com/">Upcoming sessions</a> · <a href="../library/falling-in-love-with-your-own-voice/">Falling in Love with Your Own Voice</a></p>
+</div>
+<script>
+(function(){
+  var f=document.getElementById('f'),msg=document.getElementById('msg'),go=document.getElementById('go');
+  var src=new URLSearchParams(location.search).get('utm_source')||'direct';
+  f.onsubmit=function(e){
+    e.preventDefault();
+    var g=function(id){return document.getElementById(id).value.trim()};
+    var when=[].slice.call(document.querySelectorAll('input[name=w]:checked')).map(function(c){return c.value}).join(', ');
+    var v=(document.querySelector('input[name=v]:checked')||{}).value||'';
+    go.disabled=true;msg.textContent='Sending...';
+    fetch('https://formsubmit.co/ajax/68bf44fd6c680760a90740f0fc752510',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'🎤 Sing the Body Electric demo signup — '+g('nm'),_template:'table',_captcha:'false',name:g('nm'),email:g('em'),times:when,voice:v,friends:g('fr'),note:g('nt'),source:src})})
+    .then(function(r){if(!r.ok)throw 0;f.innerHTML='<p style="margin:0">Thank you, '+g('nm').replace(/[<>&"]/g,'')+'. You\'re on the list. Marcus will email you the demo dates first.</p>';
+      try{window.goatcounter&&goatcounter.count({path:'stbe-demo-signup',title:'STBE demo signup',event:true})}catch(x){}})
+    .catch(function(){go.disabled=false;
+      var href='mailto:earthharmonysoundhealing@gmail.com?subject='+encodeURIComponent('Sing the Body Electric demo')+'&body='+encodeURIComponent('Hi Marcus,\n\nPlease save me a spot at a Sing the Body Electric demo class.\nTimes: '+when+'\n\n'+g('nm')+'\n'+g('em'));
+      msg.innerHTML='Our form service is having a moment. <a href="'+href+'">Tap here to send it by email instead</a> (it\'s all filled in).'});
+  };
+})();
+</script>
+<script data-goatcounter="https://earthharmony.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
