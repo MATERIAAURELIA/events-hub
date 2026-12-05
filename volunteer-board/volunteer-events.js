@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-04T14:14:47.424246 from the Events Hub (public events only)
+// Auto-generated 2026-12-04T18:00:05.526174 from the Events Hub (public events only)
 // 7 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -13,7 +13,7 @@ const VOLUNTEER_EVENTS = [
   },
   {
     "id": "ev-dec8-galactic-gong",
-    "title": "\u2605 The Galactic Gong Activation Intensity",
+    "title": "\u2605 The Galactic Gong Activation",
     "start": "2026-12-08T19:00:00-06:00",
     "end": "2026-12-08T21:00:00-06:00",
     "description": "By request: a more intensified gong journey for people who already know the gongs. Longer, deeper, more of the big waves, in an intimate room of 8.",
