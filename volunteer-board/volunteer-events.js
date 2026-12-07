@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-07T10:00:09.220420 from the Events Hub (public events only)
+// Auto-generated 2026-12-07T14:00:05.172005 from the Events Hub (public events only)
 // 6 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
