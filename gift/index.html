@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A Gift of Sound · Earth Harmony Sound &amp; Wellness</title>
-<meta name="description" content="Give a sound session in Edmonton. A printed gift card in a kraft envelope, mailed before Christmas.">
+<meta name="description" content="Give a sound session in Edmonton. A printed gift card in a kraft envelope, ready for pickup before Christmas.">
 <meta property="og:title" content="A Gift of Sound">
-<meta property="og:description" content="Give the gift of peace, renewal and deep rest. A printed card in a kraft envelope, mailed before Christmas.">
+<meta property="og:description" content="Give the gift of peace, renewal and deep rest. A printed card in a kraft envelope, ready for pickup before Christmas.">
 <meta property="og:image" content="https://events.earthharmonysoundwellness.com/gift/mockup.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -43,7 +43,7 @@ button{margin-top:24px;width:100%;background:#c79a45;color:#fff;border:none;bord
 <ol class="steps">
 <li><b>1</b>Choose the gift and tell me who it is for.</li>
 <li><b>2</b>I email you a secure payment link.</li>
-<li><b>3</b>Choose a printed card in a kraft envelope, mailed to you or straight to them, or a digital card sent by text or email with the opening you see above and their name on it.</li>
+<li><b>3</b>Choose a printed card in a kraft envelope, ready for pickup in Edmonton, or a digital card sent by text or email with the opening you see above and their name on it.</li>
 <li><b>4</b>They book any Signature Sound Session with their own gift code.</li>
 </ol>
 
@@ -84,14 +84,14 @@ button{margin-top:24px;width:100%;background:#c79a45;color:#fff;border:none;bord
 
 <label for="how">How should it arrive?</label>
 <select id="how" name="Delivery" required>
-<option value="Printed card by mail">Printed card in the mail</option>
+<option value="Printed card for pickup">Printed card, pick up in Edmonton</option>
 <option value="Digital by text">Digital card by text message</option>
 <option value="Digital by email">Digital card by email</option>
 </select>
 <div class="hint" id="howHint"></div>
 
-<div id="mailRow"><label for="mail">Where should the card be mailed?</label>
-<textarea id="mail" name="Mail to" rows="3" placeholder="Name and full address, yours or theirs"></textarea></div>
+<div id="mailRow"><label for="mail">Your phone number, so I can arrange pickup</label>
+<input id="mail" type="tel" name="Pickup phone" placeholder="780-555-0123"></div>
 
 <div id="digRow"><label for="dest" id="destLabel">Their mobile number</label>
 <input id="dest" name="Send digital card to">
@@ -113,7 +113,7 @@ var g=document.getElementById('gift'),o=document.getElementById('otherRow'),a=do
 var h=document.getElementById('how'),mr=document.getElementById('mailRow'),dr=document.getElementById('digRow'),m=document.getElementById('mail'),d=document.getElementById('dest'),hh=document.getElementById('howHint'),dl=document.getElementById('destLabel');
 function how(){var p=h.value.indexOf('Printed')===0,t=h.value.indexOf('text')>0;mr.style.display=p?'block':'none';dr.style.display=p?'none':'block';m.required=p;d.required=!p;
 dl.textContent=t?'Their mobile number':'Their email address';d.type=t?'tel':'email';
-hh.textContent=p?'Order by December 10 and your printed card is mailed in time for Christmas.':'Sent on the day you choose, Christmas morning included.';}
+hh.textContent=p?'Printed cards come in a kraft envelope with a gold seal, ready for pickup from about December 15. Printed card adds $2.50.':'Sent on the day you choose, Christmas morning included.';}
 h.addEventListener('change',how);how();
 g.addEventListener('change',function(){var on=g.value==='other';o.style.display=on?'block':'none';a.required=on;});
 </script>
