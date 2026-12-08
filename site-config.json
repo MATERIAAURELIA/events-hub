@@ -1574,8 +1574,8 @@
       "venue": "home",
       "venueOverride": "Terwillegar Home Studio",
       "price": "62.50",
-      "full": false,
-      "spots": 1,
+      "full": true,
+      "spots": 0,
       "status": "published",
       "booking": "https://EarthHarmony.as.me/?appointmentType=99174444",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
@@ -1683,7 +1683,7 @@
       "imgCrop": "center top",
       "capacity": 23,
       "full": false,
-      "spots": 14
+      "spots": 11
     }
   ],
   "bgColor": "#0e1522",
