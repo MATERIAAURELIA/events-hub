@@ -948,10 +948,7 @@
       "status": "published",
       "repeatable": false,
       "series": "community",
-      "futureDates": [
-        "2026-11-20 19:00",
-        "2026-12-11 19:00"
-      ],
+      "futureDates": [],
       "imgCrop": "center top",
       "capacity": 22,
       "spots": 0,
@@ -975,9 +972,7 @@
       "status": "published",
       "repeatable": false,
       "series": "community",
-      "futureDates": [
-        "2026-12-11 19:00"
-      ],
+      "futureDates": [],
       "imgCrop": "center top",
       "capacity": 23,
       "spots": 0,
