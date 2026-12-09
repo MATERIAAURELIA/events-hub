@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Meet-up Poll</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f4f3ef; --panel:#ffffff; --ink:#20242c; --muted:#6b707b; --line:#dfddd6;
+  --accent:#2b3a55; --accent-ink:#ffffff; --free:#557f45; --on-free:#ffffff; --free-soft:#e4eddc; --warn:#a4492c;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#17191e; --panel:#20232a; --ink:#ecebe6; --muted:#9da1ab; --line:#353943;
+  --accent:#b9c6df; --accent-ink:#17191e; --free:#86b272; --on-free:#17191e; --free-soft:#2a3a24; --warn:#e7936f; color-scheme:dark } }
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;
+  padding:calc(20px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--display);font-size:24px;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:17px;margin:0}
+.note{font-size:13px;color:var(--muted);margin:0}
+.alert{font-size:13.5px;color:var(--warn);border:1px dashed var(--warn);border-radius:8px;padding:8px 10px;margin:0}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tabs button{font:inherit;font-family:var(--display);font-weight:600;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 6px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.f{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:500;color:var(--muted);min-width:0}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;width:100%;min-width:0}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row > *{flex:1 1 120px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.days button{font:inherit;font-weight:600;padding:9px 0;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--muted);cursor:pointer}
+.days button[aria-pressed="true"]{background:var(--free);border-color:var(--free);color:var(--on-free)}
+.count{font-family:var(--display);font-weight:600;color:var(--free);margin:0}
+.btn{font:inherit;font-family:var(--display);font-weight:600;font-size:16px;border:0;border-radius:11px;padding:13px 16px;background:var(--accent);color:var(--accent-ink);cursor:pointer;width:100%;text-align:center;text-decoration:none;display:block}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:14px;padding:10px 12px;width:auto;flex:1 1 auto}
+.btn:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.link{font-size:13.5px;background:var(--free-soft);border-radius:9px;padding:10px;word-break:break-all;user-select:all;-webkit-user-select:all;margin:0}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pager span{font-family:var(--display);font-weight:600}
+.pager button{font:inherit;font-size:18px;width:44px;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.pager button:disabled{opacity:.35}
+.grid{display:grid;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
+.grid .hd{font-size:12px;text-align:center;color:var(--muted);line-height:1.2;padding-bottom:2px}
+.grid .hd b{display:block;color:var(--ink);font-size:14px;font-family:var(--display)}
+.grid .t{font-size:12px;color:var(--muted);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.cell{height:42px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0;cursor:pointer;font:inherit;font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.cell.on{background:var(--free);border-color:var(--free)}
+.heat{display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;cursor:default}
+.heat i{position:absolute;inset:0;background:var(--free)}
+.heat span{position:relative}
+.heat.hi span{color:var(--on-free)}
+.key{display:flex;gap:14px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid var(--line);background:var(--bg)}
+.key i.on{background:var(--free);border-color:var(--free)}
+.best,.plain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.best li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.best .d{font-family:var(--display);font-weight:600}
+.best .n{font-family:var(--display);font-weight:700;color:var(--free);font-variant-numeric:tabular-nums}
+.best .m{grid-column:1/-1;font-size:12.5px;color:var(--warn)}
+.best .w{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.plain li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.plain a{color:var(--ink);font-weight:600}
+.plain button{font:inherit;font-size:12.5px;color:var(--warn);background:none;border:1px solid var(--line);border-radius:7px;padding:4px 8px;cursor:pointer}
+.status{font-size:13px;color:var(--muted);margin:0;text-align:center;min-height:1.4em}
+.status.dirty{color:var(--warn)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13.5px;max-width:calc(100% - 32px);text-align:center;z-index:5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">Meet-up Poll</h1>
+  <p class="alert" id="alert" hidden></p>
+
+  <!-- SET UP (no poll in the link) -->
+  <section class="panel" id="v-setup" hidden>
+    <label class="f">What is it for?<input id="s-name" placeholder="Games night, band practice, dinner" maxlength="60"></label>
+    <div class="row">
+      <label class="f">Between<input id="s-from" type="date"></label>
+      <label class="f">and<input id="s-to" type="date"></label>
+    </div>
+    <div class="f">Days that could work<div class="days" id="s-days"></div></div>
+    <div class="row">
+      <label class="f">Earliest start<select id="s-h0"></select></label>
+      <label class="f">Latest finish<select id="s-h1"></select></label>
+    </div>
+    <div class="row">
+      <label class="f">Meet-ups needed<input id="s-need" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+      <label class="f">Each one lasts<select id="s-len"><option value="1">1 hour</option><option value="2" selected>2 hours</option><option value="3">3 hours</option><option value="4">4 hours</option></select></label>
+    </div>
+    <div class="row">
+      <label class="f">People in the group (optional)<input id="s-size" type="number" min="1" max="200" inputmode="numeric" placeholder="e.g. 6"></label>
+      <label class="f">Your email, for results (optional)<input id="s-email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+    </div>
+    <p class="count" id="s-count"></p>
+    <button class="btn" id="s-create">Create poll and get the link</button>
+    <div id="s-made" hidden style="display:flex;flex-direction:column;gap:10px">
+      <p class="note">Your poll is saved. Send this link to the group:</p>
+      <p class="link" id="s-link"></p>
+      <div class="row"><button class="btn ghost" id="s-copy">Copy link</button><a class="btn ghost" id="s-open" href="#">Open my poll</a></div>
+    </div>
+    <div id="s-mine" hidden style="display:flex;flex-direction:column;gap:8px">
+      <h2>Polls made on this device</h2>
+      <ul class="plain" id="s-list"></ul>
+    </div>
+  </section>
+
+  <!-- POLL (link has ?p=) -->
+  <div id="v-poll" hidden style="display:flex;flex-direction:column;gap:16px">
+    <div class="tabs" role="tablist">
+      <button role="tab" data-v="answer" aria-selected="true">My times</button>
+      <button role="tab" data-v="results" aria-selected="false">Results</button>
+    </div>
+
+    <section class="panel" id="v-answer">
+      <label class="f">Your name<input id="a-name" placeholder="Type your name" autocomplete="given-name" maxlength="40"></label>
+      <p class="note">Drag over the times you are free. Tap a square to undo it.</p>
+      <div class="pager"><button id="a-prev" aria-label="Previous week">‹</button><span id="a-week"></span><button id="a-next" aria-label="Next week">›</button></div>
+      <div class="grid" id="a-grid"></div>
+      <div class="key"><span><i class="on"></i>Free</span><span><i></i>Not free</span></div>
+      <div class="row">
+        <button class="btn ghost" id="a-copy">Same as last week</button>
+        <button class="btn ghost" id="a-clear">Clear this week</button>
+      </div>
+      <button class="btn" id="a-send">Save my times</button>
+      <p class="status" id="a-status"></p>
+    </section>
+
+    <section class="panel" id="v-results" hidden>
+      <h2 id="r-title"></h2>
+      <ul class="plain" id="r-people"></ul>
+      <h2 id="r-head"></h2>
+      <ul class="best" id="r-best"></ul>
+      <h2>All times</h2>
+      <p class="note">The number in each square is how many people are free.</p>
+      <div class="pager"><button id="r-prev" aria-label="Previous week">‹</button><span id="r-week"></span><button id="r-next" aria-label="Next week">›</button></div>
+      <div class="grid" id="r-grid"></div>
+      <div class="row">
+        <button class="btn ghost" id="r-copy">Copy results as text</button>
+        <button class="btn ghost" id="r-share">Copy poll link</button>
+      </div>
+      <button class="btn" id="r-email" hidden>Email me these results</button>
+    </section>
+    <p class="note" style="text-align:center"><a href="./" style="color:inherit">Make a new poll</a></p>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const Q=new URLSearchParams(location.search), POLL=(Q.get('p')||'').replace(/[^a-z0-9-]/g,''), LOCAL=Q.has('local');
+const ROOT='meetpolls';
+
+/* ---------- small helpers ---------- */
+const hr=h=>(h%12||12)+(h<12?' am':' pm');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dow=d=>(d.getDay()+6)%7;
+const nice=d=>DN[dow(d)]+' '+MN[d.getMonth()]+' '+d.getDate();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=n=>{let s='';const a='abcdefghjkmnpqrstuvwxyz23456789';for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
+const ls={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let tt; function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
+function alertMsg(m){$('alert').textContent=m;$('alert').hidden=!m}
+async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast('Could not copy. Press and hold the text to copy it.')}}
+const linkFor=id=>location.origin+location.pathname.replace(/index\.html$/,'')+'?p='+id+(LOCAL?'&local':'');
+
+/* ---------- store: Firebase, or this browser only when the link has ?local ---------- */
+let fdb=null;
+if(!LOCAL){ try{ firebase.initializeApp({databaseURL:"https://earth-harmony-portal-4baeb-default-rtdb.firebaseio.com",projectId:"earth-harmony-portal-4baeb"}); fdb=firebase.database(); }catch(e){ fdb=null } }
+const store = LOCAL ? {
+  create:(id,cfg)=>{ls.set('L:'+id,{cfg,answers:{}});return Promise.resolve()},
+  cfg:id=>Promise.resolve((ls.get('L:'+id,null)||{}).cfg||null),
+  watch:(id,fn)=>{fn((ls.get('L:'+id,null)||{}).answers||{})},
+  save:(id,pid,a)=>{const d=ls.get('L:'+id,{answers:{}});d.answers=d.answers||{};d.answers[pid]=a;ls.set('L:'+id,d);store.watch(id,onAnswers);return Promise.resolve()},
+  remove:(id,pid)=>{const d=ls.get('L:'+id,{answers:{}});delete d.answers[pid];ls.set('L:'+id,d);store.watch(id,onAnswers);return Promise.resolve()}
+} : {
+  create:(id,cfg)=>fdb.ref(ROOT+'/'+id+'/cfg').set(cfg),
+  cfg:id=>fdb.ref(ROOT+'/'+id+'/cfg').once('value').then(s=>s.val()),
+  watch:(id,fn)=>fdb.ref(ROOT+'/'+id+'/answers').on('value',s=>fn(s.val()||{}),()=>alertMsg('Lost the connection to the poll. Reload to try again.')),
+  save:(id,pid,a)=>fdb.ref(ROOT+'/'+id+'/answers/'+pid).set(a),
+  remove:(id,pid)=>fdb.ref(ROOT+'/'+id+'/answers/'+pid).remove()
+};
+const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+
+/* ---------- shared state ---------- */
+let cfg={days:[true,true,true,true,true,false,false],h0:18,h1:22,need:1,len:2};
+let answers={}, me=new Set(), dirty=false, loadedMine=false, week=0;
+const mine=()=>ls.get('meet:mine',[]);            // polls made on this device: [{id,name,email}]
+const myPid=()=>ls.get('meet:pid:'+POLL,null);
+const isGiver=()=>mine().find(p=>p.id===POLL);
+
+function dates(){
+  const out=[]; if(!cfg.from||!cfg.to) return out;
+  const a=parse(cfg.from), b=parse(cfg.to);
+  for(let d=new Date(a); d<=b && out.length<120; d.setDate(d.getDate()+1)) if(cfg.days[dow(d)]) out.push(new Date(d));
+  return out;
+}
+function weeks(){
+  const map=new Map();
+  for(const d of dates()){const m=new Date(d); m.setDate(m.getDate()-dow(m)); const k=iso(m); if(!map.has(k)) map.set(k,[]); map.get(k).push(d)}
+  return [...map.values()];
+}
+const hours=()=>{const a=[];for(let h=cfg.h0;h<cfg.h1;h++)a.push(h);return a};
+const key=(d,h)=>iso(d)+'_'+h;
+function pagerLabel(w,i,all){ return w.length? 'Week '+(i+1)+' of '+all.length+' · '+MN[w[0].getMonth()]+' '+w[0].getDate() : 'No dates' }
+function gridHead(el,w){
+  el.style.gridTemplateColumns='44px repeat('+Math.max(w.length,1)+',1fr)';
+  let h='<div></div>'; for(const d of w) h+='<div class="hd">'+DN[dow(d)]+'<b>'+d.getDate()+'</b></div>'; return h;
+}
+
+/* ---------- SET UP ---------- */
+function readSetup(){
+  cfg.name=$('s-name').value.trim(); cfg.from=$('s-from').value; cfg.to=$('s-to').value;
+  cfg.h0=+$('s-h0').value; cfg.h1=Math.max(+$('s-h1').value,cfg.h0+1);
+  cfg.need=Math.min(30,Math.max(1,+$('s-need').value||1)); cfg.len=+$('s-len').value;
+  cfg.size=Math.max(0,+$('s-size').value||0);
+}
+function renderSetup(){
+  readSetup(); const n=dates().length, fits=cfg.h1-cfg.h0>=cfg.len;
+  $('s-count').textContent = !fits ? 'The hours are shorter than one meet-up. Widen them.' :
+    n+' possible date'+(n===1?'':'s')+', '+hr(cfg.h0)+' to '+hr(cfg.h1)+'. The poll picks the best '+Math.min(cfg.need,n)+'.';
+  $('s-create').disabled=!n||!fits;
+}
+function renderMine(){
+  const list=mine(); $('s-mine').hidden=!list.length;
+  $('s-list').innerHTML=list.map(p=>'<li><a href="'+esc(linkFor(p.id))+'">'+esc(p.name)+'</a><button data-forget="'+esc(p.id)+'">Forget</button></li>').join('');
+}
+function initSetup(){
+  const t=new Date(), e=new Date(); e.setDate(e.getDate()+27);
+  $('s-from').value=iso(t); $('s-to').value=iso(e);
+  for(let h=6;h<=23;h++){$('s-h0').add(new Option(hr(h),h,false,h===18)); $('s-h1').add(new Option(hr(h),h,false,h===22))}
+  $('s-days').innerHTML=DN.map((d,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+cfg.days[i]+'" aria-label="'+d+'">'+d[0]+'</button>').join('');
+  $('s-days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;cfg.days[i]=!cfg.days[i];b.setAttribute('aria-pressed',cfg.days[i]);renderSetup()});
+  $('v-setup').addEventListener('input',renderSetup);
+  $('s-list').addEventListener('click',e=>{const b=e.target.closest('[data-forget]');if(!b)return;ls.set('meet:mine',mine().filter(p=>p.id!==b.dataset.forget));renderMine();toast('Removed from this list. The poll itself still works.')});
+  $('s-create').addEventListener('click',async()=>{
+    readSetup(); if(!cfg.name){$('s-name').focus();toast('Give it a name first');return}
+    const id=(cfg.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'poll')+'-'+rid(5);
+    const doc={name:cfg.name,from:cfg.from,to:cfg.to,days:cfg.days,h0:cfg.h0,h1:cfg.h1,need:cfg.need,len:cfg.len,size:cfg.size,created:Date.now()};
+    $('s-create').disabled=true;
+    try{ await timeout(store.create(id,doc),10000) }catch(e){ $('s-create').disabled=false; alertMsg('The poll could not be saved. Check your connection and try again.'); return }
+    alertMsg('');
+    const list=mine(); list.unshift({id,name:cfg.name,email:$('s-email').value.trim()}); ls.set('meet:mine',list);
+    $('s-link').textContent=linkFor(id); $('s-open').href=linkFor(id); $('s-made').hidden=false; renderMine();
+    $('s-made').scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  $('s-copy').onclick=()=>copy($('s-link').textContent,'Link copied');
+  renderSetup(); renderMine(); $('v-setup').hidden=false;
+}
+
+/* ---------- ANSWER ---------- */
+function setStatus(){
+  const s=$('a-status'); s.classList.toggle('dirty',dirty);
+  s.textContent = dirty ? 'Not saved yet' : (myPid()&&answers[myPid()] ? 'Saved. Come back to this link any time to change it.' : '');
+}
+function renderAnswer(){
+  const all=weeks(); week=Math.max(0,Math.min(week,all.length-1)); const w=all[week]||[];
+  $('a-week').textContent=pagerLabel(w,week,all);
+  $('a-prev').disabled=week===0; $('a-next').disabled=week>=all.length-1; $('a-copy').disabled=week===0;
+  const g=$('a-grid'); let h=gridHead(g,w);
+  for(const t of hours()){ h+='<div class="t">'+hr(t)+'</div>';
+    for(const d of w){const k=key(d,t), on=me.has(k); h+='<button class="cell'+(on?' on':'')+'" data-k="'+k+'" aria-pressed="'+on+'" aria-label="'+nice(d)+' '+hr(t)+'"></button>'} }
+  g.innerHTML=h; setStatus();
+}
+let painting=false, mode=true;
+function paint(c){ if(!c) return; const k=c.dataset.k; if(me.has(k)===mode) return; mode?me.add(k):me.delete(k); c.classList.toggle('on',mode); c.setAttribute('aria-pressed',mode); dirty=true; setStatus() }
+function initAnswer(){
+  const ag=$('a-grid');
+  ag.addEventListener('pointerdown',e=>{const c=e.target.closest('[data-k]');if(!c)return;e.preventDefault();painting=true;mode=!me.has(c.dataset.k);paint(c)});
+  ag.addEventListener('pointermove',e=>{if(!painting)return;const el=document.elementFromPoint(e.clientX,e.clientY);paint(el&&el.closest('#a-grid [data-k]'))});
+  addEventListener('pointerup',()=>painting=false); addEventListener('pointercancel',()=>painting=false);
+  ag.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('[data-k]');if(!c)return;e.preventDefault();mode=!me.has(c.dataset.k);paint(c)});
+  $('a-prev').onclick=()=>{week--;renderAnswer()}; $('a-next').onclick=()=>{week++;renderAnswer()};
+  $('a-copy').onclick=()=>{const all=weeks(),prev=all[week-1]||[],cur=all[week]||[];
+    for(const d of cur){const p=prev.find(x=>dow(x)===dow(d)); for(const t of hours()){ (p&&me.has(key(p,t)))?me.add(key(d,t)):me.delete(key(d,t)) }} dirty=true; renderAnswer()};
+  $('a-clear').onclick=()=>{for(const d of (weeks()[week]||[])) for(const t of hours()) me.delete(key(d,t)); dirty=true; renderAnswer()};
+  $('a-name').value=ls.get('meet:name','');
+  $('a-send').onclick=async()=>{
+    const name=$('a-name').value.trim(); if(!name){$('a-name').focus();toast('Add your name first');return}
+    let pid=myPid();
+    if(!pid){ const hit=Object.entries(answers).find(([,a])=>a&&String(a.name).toLowerCase()===name.toLowerCase()); pid=hit?hit[0]:'p'+rid(8); }
+    const slots={}; for(const k of me) slots[k]=true;
+    $('a-send').disabled=true;
+    try{ await timeout(store.save(POLL,pid,{name,slots,at:Date.now()}),10000) }
+    catch(e){ $('a-send').disabled=false; toast('Not saved. Check your connection and tap Save again.'); return }
+    $('a-send').disabled=false; ls.set('meet:pid:'+POLL,pid); ls.set('meet:name',name); dirty=false; setStatus(); toast('Saved. Thanks, '+name+'.');
+  };
+  addEventListener('beforeunload',e=>{ if(dirty){ e.preventDefault(); e.returnValue='' } });
+}
+
+/* ---------- RESULTS ---------- */
+function people(){ return Object.entries(answers).filter(([,a])=>a&&a.name).map(([pid,a])=>({pid,name:String(a.name),slots:a.slots||{}})) }
+function best(ppl){
+  const out=[];
+  for(const d of dates()){ let top=null;
+    for(let s=cfg.h0;s+cfg.len<=cfg.h1;s++){
+      const free=ppl.filter(p=>{for(let h=s;h<s+cfg.len;h++) if(!p.slots[key(d,h)]) return false; return true});
+      if(!top||free.length>top.free.length) top={d,s,free};
+    }
+    if(top&&top.free.length) out.push(top);
+  }
+  out.sort((a,b)=>b.free.length-a.free.length||a.d-b.d);
+  return out.slice(0,cfg.need).sort((a,b)=>a.d-b.d);
+}
+function resultsText(){
+  const ppl=people(), b=best(ppl);
+  let t=cfg.name+'\n'+ppl.length+(cfg.size?' of '+cfg.size:'')+' answered: '+(ppl.map(p=>p.name).join(', ')||'nobody yet')+'\n\n';
+  t+= b.length ? b.map(x=>{const miss=ppl.filter(p=>!x.free.includes(p)).map(p=>p.name);
+        return nice(x.d)+', '+hr(x.s)+' to '+hr(x.s+cfg.len)+' ('+x.free.length+'/'+ppl.length+')'+(miss.length?' - can\'t: '+miss.join(', '):'')}).join('\n') : 'No time works yet.';
+  return t+'\n\n'+linkFor(POLL);
+}
+function renderResults(){
+  const ppl=people(), all=weeks(); week=Math.max(0,Math.min(week,all.length-1)); const w=all[week]||[], giver=isGiver();
+  $('r-title').textContent=ppl.length+(cfg.size?' of '+cfg.size:'')+' answered';
+  $('r-people').innerHTML=ppl.map(p=>'<li><span>'+esc(p.name)+'</span>'+(giver?'<button data-rm="'+esc(p.pid)+'">Remove</button>':'')+'</li>').join('')||'<li><span class="note">Nobody has answered yet.</span></li>';
+  const b=best(ppl); $('r-head').textContent=b.length?'Best '+b.length+' time'+(b.length===1?'':'s'):'Best times';
+  $('r-best').innerHTML=b.map(x=>{
+    const miss=ppl.filter(p=>!x.free.includes(p)).map(p=>esc(p.name));
+    return '<li><span class="d">'+nice(x.d)+'</span><span class="n">'+x.free.length+'/'+ppl.length+'</span><span class="w">'+hr(x.s)+' to '+hr(x.s+cfg.len)+'</span>'+(miss.length?'<span class="m">Can\'t make it: '+miss.join(', ')+'</span>':'')+'</li>';
+  }).join('')||'<li><span class="w">No time works yet. This fills in as people answer.</span></li>';
+  $('r-week').textContent=pagerLabel(w,week,all); $('r-prev').disabled=week===0; $('r-next').disabled=week>=all.length-1;
+  const g=$('r-grid'); let h=gridHead(g,w);
+  for(const t of hours()){ h+='<div class="t">'+hr(t)+'</div>';
+    for(const d of w){const n=ppl.filter(p=>p.slots[key(d,t)]).length, r=ppl.length?n/ppl.length:0; h+='<div class="cell heat'+(r>.5?' hi':'')+'"><i style="opacity:'+(r*.9).toFixed(2)+'"></i><span>'+n+'</span></div>'} }
+  g.innerHTML=h;
+  $('r-email').hidden=!(giver&&giver.email);
+}
+let lastRemoved=null;
+function initResults(){
+  $('r-prev').onclick=()=>{week--;renderResults()}; $('r-next').onclick=()=>{week++;renderResults()};
+  $('r-copy').onclick=()=>copy(resultsText(),'Results copied. Paste them in the group chat.');
+  $('r-share').onclick=()=>copy(linkFor(POLL),'Link copied');
+  $('r-people').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;const pid=b.dataset.rm;
+    lastRemoved={pid,a:answers[pid]}; try{await store.remove(POLL,pid)}catch(err){toast('Could not remove. Try again.');return}
+    const t=$('toast'); t.innerHTML='Removed. <a href="#" id="undo" style="color:inherit;font-weight:600">Undo</a>'; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,6000);
+    $('undo').onclick=async ev=>{ev.preventDefault(); if(lastRemoved){await store.save(POLL,lastRemoved.pid,lastRemoved.a); lastRemoved=null; toast('Put back')}};
+  });
+  $('r-email').onclick=async()=>{
+    const g=isGiver(); if(!g||!g.email) return; $('r-email').disabled=true;
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(g.email),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({_subject:'Meet-up poll results: '+cfg.name,_template:'box',results:resultsText()})});
+      if(!r.ok) throw new Error(r.status);
+      toast('Sent to '+g.email+'. The first time, the email service sends a confirm link first.');
+    }catch(e){ toast('Email did not go. Use "Copy results as text" for now.') }
+    $('r-email').disabled=false;
+  };
+}
+
+/* ---------- poll boot ---------- */
+function onAnswers(a){
+  answers=a||{};
+  const pid=myPid();
+  if(!loadedMine&&!dirty&&pid&&answers[pid]){ me=new Set(Object.keys(answers[pid].slots||{})); if(!$('a-name').value) $('a-name').value=answers[pid].name||''; loadedMine=true; renderAnswer() }
+  setStatus(); if(!$('v-results').hidden) renderResults();
+}
+function show(v){
+  for(const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-selected',b.dataset.v===v);
+  $('v-answer').hidden=v!=='answer'; $('v-results').hidden=v!=='results';
+  v==='answer'?renderAnswer():renderResults();
+}
+async function initPoll(){
+  if(!LOCAL&&!fdb){ alertMsg('The poll could not load. Check your connection and reload.'); return }
+  let c; try{ c=await timeout(store.cfg(POLL),10000) }catch(e){ alertMsg('The poll could not load. Check your connection and reload.'); return }
+  if(!c){ alertMsg('This poll was not found. Check the link, or make a new one.'); $('v-setup').hidden=true; const a=document.createElement('a'); a.className='btn'; a.href='./'; a.textContent='Make a new poll'; document.querySelector('.wrap').appendChild(a); return }
+  cfg=Object.assign({days:[],need:1,len:2,size:0},c); cfg.days=Array.from({length:7},(_,i)=>!!(c.days&&c.days[i]));
+  $('title').textContent=cfg.name; document.title=cfg.name+' · Meet-up Poll';
+  initAnswer(); initResults();
+  document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+  $('v-poll').hidden=false; show(isGiver()?'results':'answer');
+  store.watch(POLL,onAnswers);
+}
+POLL ? initPoll() : initSetup();
+</script>
+</body>
+</html>
