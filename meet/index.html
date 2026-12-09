@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Meet-up Poll</title>
+<!-- build 3 -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root{
@@ -171,7 +172,10 @@ const rid=n=>{let s='';const a='abcdefghjkmnpqrstuvwxyz23456789';for(let i=0;i<n
 const ls={get(k,f){try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tt; function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
 function alertMsg(m){$('alert').textContent=m;$('alert').hidden=!m}
-async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast('Could not copy. Press and hold the text to copy it.')}}
+function copySync(text){ // old-style copy: runs inside the tap itself, works in every browser
+  try{ const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,text.length); const ok=document.execCommand('copy'); ta.remove(); return ok }catch(e){ return false } }
+async function copy(text,ok){ if(copySync(text)){toast(ok);return} try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast('Could not copy. Press and hold the text to copy it.')}}
 const linkFor=id=>location.origin+location.pathname.replace(/index\.html$/,'')+'?p='+id+(LOCAL?'&local':'');
 
 /* ---------- store: Firebase, or this browser only when the link has ?local ---------- */
@@ -248,7 +252,7 @@ function initSetup(){
     const id=(cfg.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'poll')+'-'+rid(5);
     const doc={name:cfg.name,from:cfg.from,to:cfg.to,days:cfg.days,h0:cfg.h0,h1:cfg.h1,need:cfg.need,len:cfg.len,size:cfg.size,created:Date.now()};
     $('s-create').disabled=true;
-    let copied=false;   // copy during the tap itself, so phones allow it
+    let copied=copySync(linkFor(id));   // copy during the tap itself, so phones allow it
     try{ navigator.clipboard.writeText(linkFor(id)).then(()=>{copied=true}).catch(()=>{}) }catch(e){}
     try{ await timeout(store.create(id,doc),10000) }catch(e){ $('s-create').disabled=false; alertMsg('The poll could not be saved. Check your connection and try again.'); return }
     alertMsg('');
