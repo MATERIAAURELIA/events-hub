@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-08T22:00:07.991886 from the Events Hub (public events only)
-// 6 public events in the next 90 days
+// Auto-generated 2026-12-09T06:00:06.645882 from the Events Hub (public events only)
+// 5 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec8-galactic-gong",
-    "title": "\u2605 The Galactic Gong Activation",
-    "start": "2026-12-08T19:00:00-06:00",
-    "end": "2026-12-08T21:00:00-06:00",
-    "description": "By request: a more intensified gong journey for people who already know the gongs. Longer, deeper, more of the big waves, in an intimate room of 8.",
-    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/galactic-gong-grotto.jpg"
-  },
   {
     "id": "ev-dec11-pulseoflife",
     "title": "Pulse of Life Drum Circle & Rhythm Cradle",
