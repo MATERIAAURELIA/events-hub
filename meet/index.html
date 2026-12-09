@@ -101,7 +101,7 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);b
     <p class="count" id="s-count"></p>
     <button class="btn" id="s-create">Create poll and get the link</button>
     <div id="s-made" hidden style="display:flex;flex-direction:column;gap:10px">
-      <p class="note">Your poll is saved. Send this link to the group:</p>
+      <p class="note" id="s-note">Your poll is saved. Send this link to the group:</p>
       <p class="link" id="s-link"></p>
       <div class="row"><button class="btn ghost" id="s-copy">Copy link</button><a class="btn ghost" id="s-open" href="#">Open my poll</a></div>
     </div>
@@ -248,10 +248,14 @@ function initSetup(){
     const id=(cfg.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,24)||'poll')+'-'+rid(5);
     const doc={name:cfg.name,from:cfg.from,to:cfg.to,days:cfg.days,h0:cfg.h0,h1:cfg.h1,need:cfg.need,len:cfg.len,size:cfg.size,created:Date.now()};
     $('s-create').disabled=true;
+    let copied=false;   // copy during the tap itself, so phones allow it
+    try{ navigator.clipboard.writeText(linkFor(id)).then(()=>{copied=true}).catch(()=>{}) }catch(e){}
     try{ await timeout(store.create(id,doc),10000) }catch(e){ $('s-create').disabled=false; alertMsg('The poll could not be saved. Check your connection and try again.'); return }
     alertMsg('');
     const list=mine(); list.unshift({id,name:cfg.name,email:$('s-email').value.trim()}); ls.set('meet:mine',list);
     $('s-link').textContent=linkFor(id); $('s-open').href=linkFor(id); $('s-made').hidden=false; renderMine();
+    $('s-note').textContent=copied?'Your poll is saved and the link is copied. Paste it to the group:':'Your poll is saved. Send this link to the group:';
+    if(copied) toast('Link copied. Paste it in the group chat.');
     $('s-made').scrollIntoView({behavior:'smooth',block:'center'});
   });
   $('s-copy').onclick=()=>copy($('s-link').textContent,'Link copied');
