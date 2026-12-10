@@ -1096,7 +1096,7 @@
       "repeatable": false,
       "capacity": 40,
       "timeLabel": "Doors 3:00 · Journey 3:30–4:30 PM",
-      "spots": 25
+      "spots": 24
     },
     {
       "id": "ev-dec19-back2basics",
@@ -1595,7 +1595,7 @@
       "venueOverride": "Terwillegar Home Studio",
       "price": "62.50",
       "full": false,
-      "spots": 3,
+      "spots": 1,
       "status": "published",
       "booking": "https://EarthHarmony.as.me/?appointmentType=99174444",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
