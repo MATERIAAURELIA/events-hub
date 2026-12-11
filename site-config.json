@@ -1679,7 +1679,7 @@
       "imgCrop": "center top",
       "capacity": 23,
       "full": false,
-      "spots": 6
+      "spots": 5
     }
   ],
   "bgColor": "#0e1522",
