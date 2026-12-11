@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse of Life · Bring a little comfort</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4eee2;color:#2a2418;font:16px/1.5 "Nunito Sans",Arial,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 40px}
+.card{background:#fffdf8;border:1px solid #e3d2ae;border-radius:16px;padding:22px 18px;text-align:center}
+.hero{width:100%;border-radius:12px;display:block}
+h1{font:500 30px/1.15 "Cormorant Garamond",Georgia,serif;margin:14px 0 4px}
+.sub{color:#5a4e3c;font-size:14px}
+.intro{margin:14px 0 4px}
+.tally{display:grid;gap:10px;margin:18px 0 8px;text-align:left}
+.row{border:2px solid #c9973a;border-radius:12px;padding:10px 12px}
+.row .top{display:flex;justify-content:space-between;font-weight:800;gap:8px}
+.row .top span:last-child{color:#8a6418;white-space:nowrap}
+.bar{height:10px;background:#f1e6cc;border-radius:99px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:#c9973a;border-radius:99px;transition:width .4s}
+.row.done{background:#f7efd9}
+.total{font-size:14px;color:#5a4e3c;margin-bottom:4px}
+form{text-align:left;margin-top:18px;border-top:1px solid #e3d2ae;padding-top:16px}
+label.n{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;padding:12px 14px;border:1px solid #d9c79f;border-radius:10px;font:16px "Nunito Sans",sans-serif;background:#fff}
+.opts{display:grid;gap:8px;margin:14px 0}
+.opt{display:flex;align-items:center;gap:10px;border:1px solid #e3d2ae;border-radius:10px;padding:12px;cursor:pointer;background:#fff;font-weight:700;min-height:48px}
+.opt input{width:22px;height:22px;accent-color:#c9973a}
+button{width:100%;background:#c9973a;color:#fff;border:0;border-radius:999px;padding:14px;font:800 17px "Nunito Sans",sans-serif;cursor:pointer;min-height:50px}
+button:disabled{opacity:.6}
+#msg{margin-top:12px;font-weight:700;color:#8a6418;text-align:center;min-height:1.5em}
+.who{margin-top:16px;font-size:14px;color:#5a4e3c;text-align:left}
+.foot{font-size:12px;color:#5a4e3c;margin-top:18px}
+</style></head><body><div class="wrap"><div class="card">
+<img class="hero" src="https://events.earthharmonysoundwellness.com/photos/gbp-pulse-of-life-art.jpg" alt="Pulse of Life">
+<h1>Can you bring a little comfort?</h1>
+<div class="sub">Pulse of Life · Fri, Dec 11 · 7:00 PM · Galleria del Poeta</div>
+<p class="intro">For the Rhythm Cradle, a few people at a time lie down while the rhythm is played around them. We only need enough for about a third of the group. Here's where we're at:</p>
+<div class="tally" id="tally"></div>
+<div class="total" id="total"></div>
+<form id="f">
+<label class="n" for="nm">Your first name</label>
+<input type="text" id="nm" maxlength="40" autocomplete="given-name" required>
+<div class="opts">
+<label class="opt"><input type="checkbox" name="i" value="mat"> 🧘 I'll bring a yoga mat</label>
+<label class="opt"><input type="checkbox" name="i" value="blanket"> 🧣 I'll bring a blanket</label>
+<label class="opt"><input type="checkbox" name="i" value="pillow"> 🛏️ I'll bring a pillow</label>
+</div>
+<button id="go">YES, I'll bring it</button>
+<div id="msg"></div>
+</form>
+<div class="who" id="who"></div>
+<div class="foot">Thank you! See you in the circle. · Marcus, Earth Harmony Sound &amp; Wellness</div>
+</div></div>
+<script>
+const DB='https://earth-harmony-portal-4baeb-default-rtdb.firebaseio.com/sessions/S20261211/comfort.json';
+const NEED={mat:5,blanket:5,pillow:5};
+const LBL={mat:'🧘 Yoga mats',blanket:'🧣 Blankets',pillow:'🛏️ Pillows'};
+const $=id=>document.getElementById(id);
+function draw(d){
+  const c={mat:0,blanket:0,pillow:0},names=[];
+  Object.values(d||{}).forEach(r=>{if(!r||!r.i)return;r.i.forEach(k=>{if(k in c)c[k]++});if(r.n)names.push(r.n)});
+  $('tally').innerHTML=Object.keys(NEED).map(k=>{const have=c[k],need=NEED[k],left=Math.max(0,need-have),pct=Math.min(100,have/need*100);
+    return `<div class="row${left?'':' done'}"><div class="top"><span>${LBL[k]}</span><span>${left?`${have} of ${need} · ${left} still needed`:`${have} of ${need} · covered ✓`}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('');
+  $('total').textContent=names.length?`${names.length} ${names.length===1?'person has':'people have'} signed up so far`:'Be the first to sign up';
+  $('who').textContent=names.length?'Bringing comfort: '+names.join(', '):'';
+}
+async function load(){try{const r=await fetch(DB,{cache:'no-store'});draw(await r.json())}catch(e){}}
+$('f').onsubmit=async e=>{e.preventDefault();
+  const n=$('nm').value.trim().slice(0,40);const i=[...document.querySelectorAll('input[name=i]:checked')].map(x=>x.value);
+  if(!n){$('msg').textContent='Please add your first name.';return}
+  if(!i.length){$('msg').textContent='Tick at least one thing you can bring.';return}
+  $('go').disabled=true;$('msg').textContent='Saving…';
+  try{const r=await fetch(DB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n,i,at:Date.now()})});if(!r.ok)throw 0;
+    $('msg').textContent='Thank you, '+n+'! You\'re on the list.';$('f').reset();load();
+  }catch(err){$('msg').textContent='That didn\'t save. Please try again, or just reply to the email.'}
+  $('go').disabled=false};
+load();setInterval(load,15000);
+</script></body></html>
