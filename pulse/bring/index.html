@@ -13,7 +13,7 @@ h1{font:500 30px/1.15 "Cormorant Garamond",Georgia,serif;margin:14px 0 4px}
 .intro{margin:14px 0 4px}
 .tally{display:grid;gap:10px;margin:18px 0 8px;text-align:left}
 .row{border:2px solid #c9973a;border-radius:12px;padding:10px 12px}
-.row .top{display:flex;justify-content:space-between;font-weight:800;gap:8px}
+.row .top{display:flex;flex-wrap:wrap;justify-content:space-between;font-weight:800;gap:2px 8px}
 .row .top span:last-child{color:#8a6418;white-space:nowrap}
 .bar{height:10px;background:#f1e6cc;border-radius:99px;margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:#c9973a;border-radius:99px;transition:width .4s}
@@ -60,7 +60,7 @@ function draw(d){
   const c={mat:0,blanket:0,pillow:0},names=[];
   Object.values(d||{}).forEach(r=>{if(!r||!r.i)return;r.i.forEach(k=>{if(k in c)c[k]++});if(r.n)names.push(r.n)});
   $('tally').innerHTML=Object.keys(NEED).map(k=>{const have=c[k],need=NEED[k],left=Math.max(0,need-have),pct=Math.min(100,have/need*100);
-    return `<div class="row${left?'':' done'}"><div class="top"><span>${LBL[k]}</span><span>${left?`${have} of ${need} · ${left} still needed`:`${have} of ${need} · covered ✓`}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('');
+    return `<div class="row${left?'':' done'}"><div class="top"><span>${LBL[k]}</span><span>${left?`${have}/${need} · ${left} needed`:`${have}/${need} · covered ✓`}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`}).join('');
   $('total').textContent=names.length?`${names.length} ${names.length===1?'person has':'people have'} signed up so far`:'Be the first to sign up';
   $('who').textContent=names.length?'Bringing comfort: '+names.join(', '):'';
 }
