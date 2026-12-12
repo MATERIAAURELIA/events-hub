@@ -59,6 +59,7 @@ button{margin-top:24px;width:100%;background:#c79a45;color:#fff;border:none;bord
 
 <label for="gift">The gift</label>
 <select id="gift" name="Gift" required>
+<option value="1 Signature Sound Session — $62.50 incl GST, digital animated gift card">1 Signature Sound Session · $62.50 (digital animated gift card)</option>
 <option value="1 Signature Sound Session — $65 incl GST, printed card + envelope + gold seal">1 Signature Sound Session · $65 (high-quality printed card, envelope &amp; gold seal)</option>
 <option value="2 session pass — $125 incl GST">2 session pass · $125</option>
 <option value="6 session pass — $375 incl GST">6 session pass · $375</option>
@@ -113,8 +114,8 @@ var g=document.getElementById('gift'),o=document.getElementById('otherRow'),a=do
 var h=document.getElementById('how'),mr=document.getElementById('mailRow'),dr=document.getElementById('digRow'),m=document.getElementById('mail'),d=document.getElementById('dest'),hh=document.getElementById('howHint'),dl=document.getElementById('destLabel');
 function how(){var p=h.value.indexOf('Printed')===0,t=h.value.indexOf('text')>0;mr.style.display=p?'block':'none';dr.style.display=p?'none':'block';m.required=p;d.required=!p;
 dl.textContent=t?'Their mobile number':'Their email address';d.type=t?'tel':'email';
-hh.textContent=p?'Printed cards come in a kraft envelope with a gold seal, ready for pickup from about December 15. Printed card adds $2.50.':'Sent on the day you choose, Christmas morning included.';}
+hh.textContent=p?'Printed cards come in a kraft envelope with a gold seal, ready for pickup now. Printed card adds $2.50.':'Sent on the day you choose, Christmas morning included.';}
 h.addEventListener('change',how);how();
-g.addEventListener('change',function(){var on=g.value==='other';o.style.display=on?'block':'none';a.required=on;});
+g.addEventListener('change',function(){if(g.value.indexOf('digital animated')>0&&h.value.indexOf('Printed')===0){h.value='Digital by email';how();}if(g.value.indexOf('gold seal')>0){h.value='Printed card for pickup';how();}var on=g.value==='other';o.style.display=on?'block':'none';a.required=on;});
 </script>
 </body></html>
