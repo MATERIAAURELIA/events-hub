@@ -1680,6 +1680,32 @@
       "capacity": 23,
       "full": false,
       "spots": 5
+    },
+    {
+      "id": "ev-jan22-pulseoflife",
+      "type": "drumming",
+      "title": "Pulse of Life\nDrum Circle & Rhythm Cradle",
+      "date": "2027-01-22",
+      "time": "19:00",
+      "endTime": "22:00",
+      "venue": "",
+      "venueOverride": "Galleria del Poeta · 10349 71 Ave NW",
+      "price": 27,
+      "booking": "https://EarthHarmony.as.me/?appointmentType=93243634",
+      "contactEmail": "earthharmonysoundhealing@gmail.com",
+      "contactPhone": "780-257-6428",
+      "desc": "An evening of shared rhythm. We open with a community drum circle — every drum provided, no experience needed — and deepen into the Rhythm Cradle, a participant-driven sound experience of connection, trust and play.\n\nOur new home: Galleria del Poeta, 10349 71 Ave NW, Edmonton. Street parking on the road.",
+      "img": "photos/blank-templates/pulse-of-life-blank.png",
+      "status": "published",
+      "repeatable": false,
+      "series": "community",
+      "futureDates": [
+        "2027-01-22 19:00"
+      ],
+      "imgCrop": "center top",
+      "capacity": 23,
+      "full": false,
+      "spots": 23
     }
   ],
   "bgColor": "#0e1522",
