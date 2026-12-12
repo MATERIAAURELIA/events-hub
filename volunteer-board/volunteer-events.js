@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-11T22:00:08.040899 from the Events Hub (public events only)
-// 5 public events in the next 90 days
+// Auto-generated 2026-12-12T06:00:08.763397 from the Events Hub (public events only)
+// 4 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec11-pulseoflife",
-    "title": "Pulse of Life Drum Circle & Rhythm Cradle",
-    "start": "2026-12-11T19:00:00-06:00",
-    "end": "2026-12-11T22:00:00-06:00",
-    "description": "An evening of shared rhythm. We open with a community drum circle \u2014 every drum provided, no experience needed \u2014 and deepen into the Rhythm Cradle, a participant-driven sound experience of connection, trust and play.",
-    "location": "",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/blank-templates/pulse-of-life-blank.png"
-  },
   {
     "id": "ev-dec15-chakras",
     "title": "Clearing & Balancing: Vocal-Featured Sound Journey through the Chakras",
