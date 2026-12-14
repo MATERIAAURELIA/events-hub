@@ -1244,8 +1244,7 @@
       "img": "photos/blank-templates/yoga-sound-blank.png",
       "titleAlign": "center",
       "futureDates": [
-        "2026-11-28 18:00",
-        "2026-12-19 18:00"
+        "2026-11-28 18:00"
       ],
       "reminder": false,
       "reminderNote": "Yoga Within (partner) sends their own"
@@ -1707,6 +1706,26 @@
       "capacity": 23,
       "full": false,
       "spots": 19
+    },
+    {
+      "id": "ev-dec19-yogawithin-solstice",
+      "type": "restorative",
+      "title": "Winter Solstice\nYin Yoga & Healing Sounds",
+      "date": "2026-12-19",
+      "time": "18:00",
+      "endTime": "20:00",
+      "venue": "yoga-within",
+      "booking": "https://yogawithin.ca/winter-solstice-celebration-yin-yoga-healing-sounds",
+      "contactEmail": "earthharmonysoundhealing@gmail.com",
+      "contactPhone": "780-257-6428",
+      "desc": "With Corinne McNally & Marcus Fung.\n\nA grounding yin practice for the spine, lower back and hips, held in live healing sounds. Let go of stress, quiet the mind and celebrate the solstice in deep rest.\n\nRegistration through Yoga Within.",
+      "status": "published",
+      "repeatable": false,
+      "img": "photos/blank-templates/yoga-sound-blank.png",
+      "titleAlign": "center",
+      "futureDates": [],
+      "reminder": false,
+      "reminderNote": "Yoga Within (partner) sends their own"
     }
   ],
   "bgColor": "#0e1522",
