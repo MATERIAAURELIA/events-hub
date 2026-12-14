@@ -1,5 +1,5 @@
-// Auto-generated 2026-12-14T10:00:05.355861 from the Events Hub (public events only)
-// 5 public events in the next 90 days
+// Auto-generated 2026-12-14T14:00:06.293870 from the Events Hub (public events only)
+// 6 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
     "id": "ev-dec15-chakras",
@@ -20,6 +20,16 @@ const VOLUNTEER_EVENTS = [
     "location": "Roots on Whyte \u00b7 3rd Floor",
     "source": "hub",
     "img": "https://events.earthharmonysoundwellness.com/photos/didge-trilogy-dec19-players.jpg"
+  },
+  {
+    "id": "ev-dec19-yogawithin-solstice",
+    "title": "Winter Solstice Yin Yoga & Healing Sounds",
+    "start": "2026-12-19T18:00:00-06:00",
+    "end": "2026-12-19T20:00:00-06:00",
+    "description": "With Corinne McNally & Marcus Fung.",
+    "location": "Yoga Within",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/blank-templates/yoga-sound-blank.png"
   },
   {
     "id": "ev-dec21-holy-harmonies",
