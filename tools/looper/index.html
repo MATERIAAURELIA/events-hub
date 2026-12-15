@@ -87,7 +87,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 </style>
 <section class="band inp">
 <h2>Input</h2>
-<div class="mic"><button id="mic">Turn on mic</button><div class="meter" aria-hidden="true"><i id="lv"></i></div></div>
+<div class="mic"><button id="mic">Turn on mic</button><select id="dev" aria-label="Microphone" hidden style="min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 8px;max-width:100%"></select><div class="meter" aria-hidden="true"><i id="lv"></i></div></div>
 <p class="note" id="msg" aria-live="polite">No sound on iPhone? Turn the ringer switch off silent and turn the volume up. Use headphones so the loop doesn't feed back into the mic. A wired headset or USB interface keeps the timing tight; Bluetooth adds delay.</p>
 <div class="pads" id="pads"><span>Bowl pads</span><button data-f="196">G</button><button data-f="220">A</button><button data-f="261.63">C</button><button data-f="293.66">D</button><button data-f="329.63">E</button></div>
 <div class="knobs">
@@ -177,6 +177,9 @@ function boot(){return bootP||(bootP=doBoot())}
 function setSync(ms){$('sy').value=ms;$('syv').textContent=ms+' ms';send({t:'lat',v:ms/1000})}
 function autoSync(){if(userSync||!ctx)return;setSync(Math.min(300,Math.round(((ctx.baseLatency||.005)+(ctx.outputLatency||.02)+micLat+extra)*1000)))}
 
+async function listDevs(s){try{const cur=s.getAudioTracks()[0].getSettings().deviceId;const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');
+const sel=$('dev');sel.innerHTML='';ds.forEach((d,i)=>{const o=document.createElement('option');o.value=d.deviceId;o.textContent=d.label||('Mic '+(i+1));if(d.deviceId===cur)o.selected=true;sel.append(o)});sel.hidden=ds.length<2}catch(e){}}
+async function switchMic(){if(!micSrc)return;micStream.getTracks().forEach(t=>t.stop());micSrc.disconnect();if(monG)monG.disconnect();micSrc=null;await micOn()}
 async function micOn(){
 await boot();
 if(micSrc){micStream.getTracks().forEach(t=>t.stop());micSrc.disconnect();if(monG)monG.disconnect();micSrc=null;
@@ -184,7 +187,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 $('mic').textContent='Turn on mic';$('msg').textContent='Mic off. Your loops keep playing, and on iPhone sound can go back to Bluetooth.';return}
 try{
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}   /* iPhone: 'playback' blocks the mic */
-const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+const pick=$('dev').value;const s=await navigator.mediaDevices.getUserMedia({audio:Object.assign({echoCancellation:false,noiseSuppression:false,autoGainControl:false},pick?{deviceId:{exact:pick}}:{})});listDevs(s);
 await ctx.resume();micStream=s;micSrc=ctx.createMediaStreamSource(s);micSrc.connect(inBus);
 monG=ctx.createGain();monG.gain.value=$('mon').checked?1:0;micSrc.connect(monG);monG.connect(ctx.destination);
 const st=s.getAudioTracks()[0].getSettings?s.getAudioTracks()[0].getSettings():{};micLat=st.latency||.01;autoSync();
@@ -209,6 +212,8 @@ $('dc'+i).addEventListener('input',e=>{$('dcv'+i).textContent=e.target.value+'%'
 $('vo'+i).addEventListener('input',e=>{$('vov'+i).textContent=e.target.value+'%';send({t:'vol',i,v:e.target.value/100})});
 }
 $('mic').addEventListener('click',micOn);
+$('dev').addEventListener('change',switchMic);
+if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',()=>{if(micStream)listDevs(micStream)});
 $('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b)strike(+b.dataset.f)});
 $('gn').addEventListener('input',e=>{$('gnv').textContent=e.target.value+'%';if(inBus)inBus.gain.value=e.target.value/100});
 $('tl').addEventListener('input',e=>{$('tlv').textContent=(+e.target.value).toFixed(1)+' s';send({t:'tail',v:+e.target.value})});
