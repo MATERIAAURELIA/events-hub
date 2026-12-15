@@ -181,8 +181,9 @@ async function micOn(){
 await boot();
 if(micSrc){return}
 try{
+try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}   /* iPhone: 'playback' blocks the mic */
 const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-micSrc=ctx.createMediaStreamSource(s);micSrc.connect(inBus);
+await ctx.resume();micSrc=ctx.createMediaStreamSource(s);micSrc.connect(inBus);
 monG=ctx.createGain();monG.gain.value=$('mon').checked?1:0;micSrc.connect(monG);monG.connect(ctx.destination);
 const st=s.getAudioTracks()[0].getSettings?s.getAudioTracks()[0].getSettings():{};micLat=st.latency||.01;autoSync();
 $('mic').textContent='Mic on';$('msg').textContent='Mic is live. Tap a circle and play.';
