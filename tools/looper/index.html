@@ -147,7 +147,7 @@ this.post(r)}
 const $=id=>document.getElementById(id);
 const P=[[1,1,9],[2.71,.45,6],[5.2,.22,3.5],[8.6,.1,2]];
 const names={empty:'Tap to record',rec:'Recording',dub:'Layering',play:'Playing',stop:'Stopped'};
-let ctx,node,inBus,monG,micSrc,sr=48000,bootP,send=()=>{},micLat=.01,extra=0,userSync=false;
+let ctx,node,inBus,monG,micSrc,micStream,sr=48000,bootP,send=()=>{},micLat=.01,extra=0,userSync=false;
 let S={lvl:0,T:[{m:'empty',L:0,pos:0,rec:0,u:0},{m:'empty',L:0,pos:0,rec:0,u:0}]},at=performance.now(),lvl=0;
 const pk=[new Float32Array(240),new Float32Array(240)];
 
@@ -179,14 +179,16 @@ function autoSync(){if(userSync||!ctx)return;setSync(Math.min(300,Math.round(((c
 
 async function micOn(){
 await boot();
-if(micSrc){return}
+if(micSrc){micStream.getTracks().forEach(t=>t.stop());micSrc.disconnect();if(monG)monG.disconnect();micSrc=null;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+$('mic').textContent='Turn on mic';$('msg').textContent='Mic off. Your loops keep playing, and on iPhone sound can go back to Bluetooth.';return}
 try{
 try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}   /* iPhone: 'playback' blocks the mic */
 const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-await ctx.resume();micSrc=ctx.createMediaStreamSource(s);micSrc.connect(inBus);
+await ctx.resume();micStream=s;micSrc=ctx.createMediaStreamSource(s);micSrc.connect(inBus);
 monG=ctx.createGain();monG.gain.value=$('mon').checked?1:0;micSrc.connect(monG);monG.connect(ctx.destination);
 const st=s.getAudioTracks()[0].getSettings?s.getAudioTracks()[0].getSettings():{};micLat=st.latency||.01;autoSync();
-$('mic').textContent='Mic on';$('msg').textContent='Mic is live. Tap a circle and play.';
+$('mic').textContent='Mic on (tap to turn off)';$('msg').textContent='Mic is live. Tap a circle and play. iPhone: while the mic is on, sound plays from the phone or wired headphones, not a Bluetooth speaker. Turn the mic off to send your loops to Bluetooth.';
 }catch(e){$('mic').textContent='Try mic again';
 $('msg').textContent='The mic is blocked here. Claude’s preview never allows it, so use the bowl pads to try the looping. For live input, open this file in Chrome or Safari from its own web address, or straight from your computer.'}}
 
