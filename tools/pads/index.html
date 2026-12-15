@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<title>Drone Pads</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4efe4;--panel:#fffaf0;--ink:#2a2419;--soft:#6e6352;--line:#ddd2bd;--gold:#b8862f;--glow:#e8c56f;--on:#2a2419;--onink:#f8f0dc;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121010;--panel:#1c1916;--ink:#efe6d2;--soft:#a89c86;--line:#3a332a;--gold:#e0b35a;--glow:#e8c56f;--on:#e0b35a;--onink:#1a1510;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121010;--panel:#1c1916;--ink:#efe6d2;--soft:#a89c86;--line:#3a332a;--gold:#e0b35a;--glow:#e8c56f;--on:#e0b35a;--onink:#1a1510;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+h1{font:600 clamp(30px,6vw,42px)/1.1 "Cormorant Garamond",Georgia,serif;margin:0}
+.lede{color:var(--soft);margin:6px 0 18px}
+h2{font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;margin:22px 0 8px}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.keys button{aspect-ratio:1;border-radius:16px;border:1px solid var(--line);background:var(--panel);font:700 clamp(16px,4vw,22px) Nunito,sans-serif;position:relative}
+.keys button.on{background:var(--on);color:var(--onink);border-color:var(--on);box-shadow:0 0 0 4px color-mix(in srgb,var(--glow) 35%,transparent)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.chip.on{background:var(--on);color:var(--onink);border-color:var(--on)}
+.chip small{font-weight:400;opacity:.75;margin-left:4px}
+.sl{display:grid;grid-template-columns:1fr auto;font-size:14px;color:var(--soft);gap:0 8px}
+.sl output{color:var(--ink);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--gold);height:30px}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 24px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.stop{min-height:52px;padding:0 26px;border-radius:26px;border:0;background:var(--ink);color:var(--bg);font-weight:700}
+.now{color:var(--soft);font-size:15px}
+.now b{color:var(--ink)}
+.note{color:var(--soft);font-size:13px;margin-top:22px}
+</style>
+
+<div class="wrap">
+<h1>Drone Pads</h1>
+<p class="lede">Pick the notes, pick a sound, tap a key. The pad holds as long as you like, and changing keys blends smoothly.</p>
+
+<h2>Key</h2>
+<div class="keys" id="keys"></div>
+<div class="bar">
+<button class="stop" id="stop">Fade out</button>
+<span class="now" id="now">Silent</span>
+</div>
+
+<h2>Notes in the drone</h2>
+<div class="row" id="ints"></div>
+
+<h2>Sound</h2>
+<div class="row" id="sounds"></div>
+
+<h2>Shape</h2>
+<div class="knobs">
+<label class="sl">Volume <output id="vov">70%</output><input type="range" id="vo" min="0" max="100" value="70"></label>
+<label class="sl">Brightness <output id="brv">40%</output><input type="range" id="br" min="0" max="100" value="40"></label>
+<label class="sl">Movement: slow breathing in the tone <output id="mvv">30%</output><input type="range" id="mv" min="0" max="100" value="30"></label>
+<label class="sl">Blend time between keys <output id="xfv">4 s</output><input type="range" id="xf" min="1" max="12" value="4"></label>
+<label class="sl">Space (reverb) <output id="spv">50%</output><input type="range" id="sp" min="0" max="100" value="50"></label>
+</div>
+<h2>Register + tuning</h2>
+<div class="row">
+<button class="chip" data-oct="-1">Low</button><button class="chip on" data-oct="0">Middle</button><button class="chip" data-oct="1">High</button>
+<span style="width:12px"></span>
+<button class="chip on" data-a="440">A = 440</button><button class="chip" data-a="432">A = 432</button>
+</div>
+<p class="note">No sound on iPhone? Turn the ringer switch off silent and turn the volume up. Mockup for the Sound Companion App: every sound here is made live in the browser, no samples yet.</p>
+</div>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const NOTES=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+const INTS=[{k:'sub',l:'Low root',s:-12},{k:'r',l:'Root',s:0,lock:1},{k:'2',l:'2nd',s:2},{k:'4',l:'4th',s:5},{k:'5',l:'5th',s:7},{k:'8',l:'Octave',s:12}];
+const SOUNDS=[{k:'warm',l:'Warm pad'},{k:'choir',l:'Choir'},{k:'reed',l:'Shruti box'},{k:'bowl',l:'Bowl drone'},{k:'shimmer',l:'Shimmer'}];
+let st={key:null,ints:new Set(['r','5','8']),sound:'warm',oct:0,A:440};
+let ctx,master,filt,lfo,lfoG,dry,wet,cur=null;
+
+function boot(){if(ctx)return;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ctx=new (window.AudioContext||window.webkitAudioContext)();
+master=ctx.createGain();master.gain.value=$('vo').value/100;
+filt=ctx.createBiquadFilter();filt.type='lowpass';filt.Q.value=.5;
+lfo=ctx.createOscillator();lfo.frequency.value=.07;lfoG=ctx.createGain();lfo.connect(lfoG);lfoG.connect(filt.frequency);lfo.start();
+dry=ctx.createGain();wet=ctx.createGain();
+const cv=ctx.createConvolver();cv.buffer=impulse(4.5);
+filt.connect(dry);filt.connect(cv);cv.connect(wet);dry.connect(master);wet.connect(master);master.connect(ctx.destination);
+const u=ctx.createBufferSource();u.buffer=ctx.createBuffer(1,1,22050);u.connect(ctx.destination);u.start(0);
+shape();try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
+function impulse(sec){const n=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,n,ctx.sampleRate);
+for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}return b}
+function shape(){if(!ctx)return;const t=ctx.currentTime,b=$('br').value/100,m=$('mv').value/100,s=$('sp').value/100;
+const cut=250*Math.pow(28,b);filt.frequency.setTargetAtTime(cut,t,.3);lfoG.gain.setTargetAtTime(cut*.45*m,t,.3);
+dry.gain.setTargetAtTime(1-s*.55,t,.3);wet.gain.setTargetAtTime(s*.9,t,.3);master.gain.setTargetAtTime(($('vo').value/100)*.9,t,.1)}
+
+function freq(semi){const c3=st.A*Math.pow(2,(-21)/12);return c3*Math.pow(2,(st.key+semi)/12+st.oct)}
+// each recipe adds oscillators for one note into out; returns stop list
+function voice(f,out,kind,list,weight){
+const add=(type,fr,g,det=0,pan=0)=>{const o=ctx.createOscillator();o.type=type;o.frequency.value=fr;o.detune.value=det;
+const gg=ctx.createGain();gg.gain.value=g*weight;let n=gg;
+if(ctx.createStereoPanner&&pan){const p=ctx.createStereoPanner();p.pan.value=pan;gg.connect(p);n=p}
+o.connect(gg);n.connect(out);o.start();list.push(o);return o};
+if(kind==='warm'){add('sawtooth',f,.07,-9,-.4);add('sawtooth',f,.07,9,.4);add('triangle',f,.12);add('sine',f/2,.06)}
+else if(kind==='choir'){const bp=[[700,6,.5],[1150,7,.35],[2600,9,.12]].map(([fr,q,g])=>{const b=ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=fr;b.Q.value=q;const gg=ctx.createGain();gg.gain.value=g;b.connect(gg);gg.connect(out);return b});
+for(const d of [-7,0,7]){const o=ctx.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=d;const g=ctx.createGain();g.gain.value=.22*weight;o.connect(g);bp.forEach(b=>g.connect(b));o.start();list.push(o)}
+add('sine',f,.08)}
+else if(kind==='reed'){add('square',f,.035,-4,-.2);add('sawtooth',f,.045,4,.2);add('square',f*2,.012)}
+else if(kind==='bowl'){add('sine',f,.16,0,-.3);add('sine',f*1.004,.12,0,.3);add('sine',f*2.71,.025);add('sine',f*5.2,.008)}
+else if(kind==='shimmer'){add('sine',f,.1);add('triangle',f*2,.05,-5,-.5);add('sine',f*4,.02,5,.5);add('sine',f*8,.006)}}
+
+function play(){boot();if(st.key===null)return;const t=ctx.currentTime,xf=+$('xf').value;
+const out=ctx.createGain();out.gain.value=0;out.connect(filt);const list=[];
+const ints=INTS.filter(i=>st.ints.has(i.k)),w=1/Math.sqrt(ints.length);
+ints.forEach(i=>voice(freq(i.s),out,st.sound,list,w*(i.s<0?.8:i.s>=12?.7:1)));
+out.gain.setValueAtTime(0,t);out.gain.linearRampToValueAtTime(1,t+xf);
+fade(cur,xf);cur={out,list};render()}
+function fade(v,sec){if(!v)return;const t=ctx.currentTime;v.out.gain.cancelScheduledValues(t);v.out.gain.setValueAtTime(v.out.gain.value,t);v.out.gain.linearRampToValueAtTime(0,t+sec);
+v.list.forEach(o=>{try{o.stop(t+sec+.1)}catch(e){}});setTimeout(()=>v.out.disconnect(),(sec+.5)*1000)}
+
+function render(){
+[...$('keys').children].forEach((b,i)=>b.classList.toggle('on',i===st.key));
+[...$('ints').children].forEach(b=>b.classList.toggle('on',st.ints.has(b.dataset.k)));
+[...$('sounds').children].forEach(b=>b.classList.toggle('on',b.dataset.k===st.sound));
+document.querySelectorAll('[data-oct]').forEach(b=>b.classList.toggle('on',+b.dataset.oct===st.oct));
+document.querySelectorAll('[data-a]').forEach(b=>b.classList.toggle('on',+b.dataset.a===st.A));
+$('now').innerHTML=st.key===null?'Silent':`Playing <b>${NOTES[st.key]}</b> · ${SOUNDS.find(s=>s.k===st.sound).l} · ${INTS.filter(i=>st.ints.has(i.k)).map(i=>i.l).join(' + ')}`}
+
+NOTES.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{st.key=i;play()};$('keys').append(b)});
+INTS.forEach(i=>{const b=document.createElement('button');b.className='chip';b.dataset.k=i.k;b.textContent=i.l;
+b.onclick=()=>{if(i.lock)return;st.ints.has(i.k)?st.ints.delete(i.k):st.ints.add(i.k);if(cur)play();else render()};$('ints').append(b)});
+SOUNDS.forEach(s=>{const b=document.createElement('button');b.className='chip';b.dataset.k=s.k;b.textContent=s.l;b.onclick=()=>{st.sound=s.k;if(cur)play();else render()};$('sounds').append(b)});
+document.querySelectorAll('[data-oct]').forEach(b=>b.onclick=()=>{st.oct=+b.dataset.oct;if(cur)play();else render()});
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{st.A=+b.dataset.a;if(cur)play();else render()});
+$('stop').onclick=()=>{if(ctx&&cur){fade(cur,+$('xf').value);cur=null}st.key=null;render()};
+[['vo','vov','%'],['br','brv','%'],['mv','mvv','%'],['sp','spv','%'],['xf','xfv',' s']].forEach(([id,o,u])=>$(id).addEventListener('input',e=>{$(o).textContent=e.target.value+u;shape()}));
+render();
+})();
+</script>
+
+</body></html>
