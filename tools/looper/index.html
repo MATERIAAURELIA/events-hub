@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pocket looper</title>
+<meta name="claude:search" content="A two-track live audio looper that runs in the browser. Tap a big circle to record a free-length loop, tap again to keep layering overdubs, and tap again to just listen; loops close seamlessly with no click. It has feedback, volume, undo and clear per track, input level, tail and sync controls, and singing-bowl pads to try it without a mic. Like a looper pedal or Loopy, kept simple.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8efea,#0c1512);--ink:light-dark(#0c1512,#e6f0ea);--panel:light-dark(#ffffff,#13211c);--line:light-dark(#c5d2ca,#26372f);--soft:light-dark(#4b5d54,#9fb4a8);--rec:#ff3b30;--dub:#e8439a;--play:#17b3a1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px);max-width:1000px;margin-inline:auto}
+h1{font:700 clamp(32px,6vw,46px)/1.05 Sora,Inter,sans-serif;margin:0}
+button,input{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--play);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:22px;padding-bottom:6px}
+.lede{margin:8px 0 0;color:var(--soft);max-width:62ch}
+</style>
+<header class="band top">
+<h1>Pocket looper</h1>
+<p class="lede">Tap a circle to record. Tap again (or Stop) to close the loop; with <b>Auto overdub</b> on it keeps layering straight away. <b>Overdub</b> turns layering on and off any time. Each track sets its own length.</p>
+</header>
+
+<style>
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,3vw,28px);padding-top:18px}
+.trk{--acc:var(--line);display:grid;gap:10px;justify-items:center}
+.trk[data-m=rec]{--acc:var(--rec)}.trk[data-m=dub]{--acc:var(--dub)}.trk[data-m=play]{--acc:var(--play)}.trk[data-m=stop]{--acc:var(--soft)}
+.ring{position:relative;width:100%;max-width:320px;aspect-ratio:1;border:0;padding:0;border-radius:50%;background:var(--panel);box-shadow:0 0 0 2px var(--acc),0 14px 30px -18px #000a;cursor:pointer;display:grid;place-items:center}
+.ring canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.ring span{position:relative;display:block;text-align:center;pointer-events:none}
+.st{font:700 clamp(15px,3.6vw,22px)/1.1 Sora,Inter,sans-serif;color:var(--ink)}
+.sub{font-size:13px;color:var(--soft);margin-top:4px}
+.ctr{display:grid;place-items:center;gap:2px}
+.row{display:flex;gap:6px;width:100%;max-width:320px}
+.row button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:14px;cursor:pointer;padding:0 4px}
+.row button:disabled{opacity:.4;cursor:default}
+.sl{display:grid;grid-template-columns:1fr auto;gap:0 8px;width:100%;max-width:320px;font-size:14px;color:var(--soft)}
+.sl output{color:var(--ink);font-variant-numeric:tabular-nums}
+.sl input{grid-column:1/-1;width:100%;accent-color:var(--play);height:28px}
+</style>
+<main class="band">
+<section class="tracks">
+<div class="trk" id="t0" data-m="empty">
+<button class="ring" id="ring0" aria-label="Track 1"><canvas id="cv0"></canvas><span class="ctr"><span class="st" id="st0">Tap to record</span><span class="sub" id="sub0">Track 1</span></span></button>
+<div class="row"><button id="stop0" disabled>Stop</button><button id="dub0" disabled>Overdub</button><button id="undo0" disabled>Undo</button><button id="clr0" disabled>Clear</button></div>
+<label class="sl">Feedback <output id="fbv0">100%</output><input type="range" id="fb0" min="50" max="100" value="100"></label>
+<label class="sl">Volume <output id="vov0">90%</output><input type="range" id="vo0" min="0" max="100" value="90"></label>
+<label class="sl">Decay: fades the loop each pass <output id="dcv0">0%</output><input type="range" id="dc0" min="0" max="30" value="0"></label>
+</div>
+<div class="trk" id="t1" data-m="empty">
+<button class="ring" id="ring1" aria-label="Track 2"><canvas id="cv1"></canvas><span class="ctr"><span class="st" id="st1">Tap to record</span><span class="sub" id="sub1">Track 2</span></span></button>
+<div class="row"><button id="stop1" disabled>Stop</button><button id="dub1" disabled>Overdub</button><button id="undo1" disabled>Undo</button><button id="clr1" disabled>Clear</button></div>
+<label class="sl">Feedback <output id="fbv1">100%</output><input type="range" id="fb1" min="50" max="100" value="100"></label>
+<label class="sl">Volume <output id="vov1">90%</output><input type="range" id="vo1" min="0" max="100" value="90"></label>
+<label class="sl">Decay: fades the loop each pass <output id="dcv1">0%</output><input type="range" id="dc1" min="0" max="30" value="0"></label>
+</div>
+</section>
+</main>
+
+<style>
+.inp{margin-top:22px;padding-top:18px;padding-bottom:28px;border-top:1px solid var(--line)}
+.inp h2{font:700 20px/1.2 Sora,Inter,sans-serif;margin:0 0 10px}
+.mic{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.mic button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+.meter{flex:1;min-width:140px;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--play)}
+.note{color:var(--soft);font-size:14px;margin:10px 0 0;max-width:70ch}
+.pads{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.pads span{font-size:14px;color:var(--soft);margin-right:4px}
+.pads button{width:52px;height:52px;border-radius:50%;border:2px solid var(--play);background:var(--panel);font-weight:700;cursor:pointer}
+.pads button:active{background:var(--play);color:#fff}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px;margin-top:16px}
+.knobs .sl{max-width:none}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft);min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--play)}
+</style>
+<section class="band inp">
+<h2>Input</h2>
+<div class="mic"><button id="mic">Turn on mic</button><div class="meter" aria-hidden="true"><i id="lv"></i></div></div>
+<p class="note" id="msg" aria-live="polite">No sound on iPhone? Turn the ringer switch off silent and turn the volume up. Use headphones so the loop doesn't feed back into the mic. A wired headset or USB interface keeps the timing tight; Bluetooth adds delay.</p>
+<div class="pads" id="pads"><span>Bowl pads</span><button data-f="196">G</button><button data-f="220">A</button><button data-f="261.63">C</button><button data-f="293.66">D</button><button data-f="329.63">E</button></div>
+<div class="knobs">
+<label class="sl">Input gain <output id="gnv">100%</output><input type="range" id="gn" min="0" max="200" value="100"></label>
+<label class="sl">Tail: catches decays after you stop layering <output id="tlv">1.0 s</output><input type="range" id="tl" min="0" max="3" step="0.1" value="1"></label>
+<label class="sl">Sync: lines new layers up with what you hear <output id="syv">30 ms</output><input type="range" id="sy" min="0" max="300" value="30"></label>
+<label class="chk"><input type="checkbox" id="mon"> Hear the mic through the looper</label>
+<label class="chk"><input type="checkbox" id="auto" checked> Auto overdub: when a loop closes (tap or Stop), keep layering</label>
+</div>
+</section>
+
+<script>
+class Eng{
+constructor(sr){this.sr=sr;this.MAX=Math.floor(sr*60);this.B=240;this.lat=Math.round(.03*sr);this.after='dub';this.inStep=1/(.006*sr);this.tailStep=1/sr;this.lvl=0;this.n=0;this.post=()=>{};
+this.T=[0,1].map(()=>({buf:new Float32Array(this.MAX),L:0,pos:0,rec:0,m:'empty',g:0,fb:1,vol:.9,dec:1,undo:[],pk:new Float32Array(this.B),dirty:new Uint8Array(this.B),ch:false}))}
+msg(d){const t=this.T[d.i];
+if(d.t==='lat'){this.lat=Math.round(d.v*this.sr);return}
+if(d.t==='tail'){this.tailStep=d.v>0?1/(d.v*this.sr):this.inStep;return}
+if(d.t==='after'){this.after=d.v?'dub':'play';return}
+if(!t)return;
+if(d.t==='tap')this.tap(t);
+else if(d.t==='dub'){if(t.m==='play'){this.snap(t);t.m='dub'}else if(t.m==='dub')t.m='play';else if(t.m==='stop'&&t.L){this.snap(t);t.m='dub';t.pos=0}else if(t.m==='rec')this.close(t,'dub')}
+else if(d.t==='stop'){if(t.m==='rec')this.close(t,this.after);else if(t.m!=='empty')t.m='stop'}
+else if(d.t==='play'){if(t.L){t.m='play';t.pos=0}}
+else if(d.t==='undo'){if(t.undo.length){t.buf.set(t.undo.pop());if(t.m==='dub')t.m='play';t.g=0;t.dirty.fill(1)}else this.clear(t)}
+else if(d.t==='clear')this.clear(t);
+else if(d.t==='fb')t.fb=d.v;
+else if(d.t==='vol')t.vol=d.v;
+else if(d.t==='dec')t.dec=d.v}
+clear(t){t.m='empty';t.L=0;t.rec=0;t.pos=0;t.g=0;t.undo=[];t.pk.fill(0);t.dirty.fill(0);t.ch=true}
+snap(t){t.undo.push(t.buf.slice(0,t.L));if(t.undo.length>3)t.undo.shift()}
+tap(t){if(t.m==='empty'){t.m='rec';t.rec=0;t.g=0}else if(t.m==='rec')this.close(t,this.after);else if(t.m==='dub')t.m='play';else if(t.m==='play'){this.snap(t);t.m='dub'}else if(t.m==='stop'){t.m='play';t.pos=0}}
+close(t,m){if(t.rec<this.sr*.25){this.clear(t);return}t.L=t.rec;t.pos=this.lat%t.L;t.m=m;t.dirty.fill(1)}
+process(inp,out){const N=out.length;
+for(let k=0;k<N;k++){const x=inp?inp[k]:0;const a=x<0?-x:x;if(a>this.lvl)this.lvl=a;let y=0;
+for(let i=0;i<2;i++){const t=this.T[i];
+const tg=(t.m==='rec'||t.m==='dub')?1:0;
+if(t.g<tg)t.g=Math.min(1,t.g+this.inStep);else if(t.g>tg)t.g=Math.max(0,t.g-this.tailStep);
+if(t.m==='rec'){if(t.rec<this.MAX)t.buf[t.rec++]=x*t.g;else this.close(t,'play');continue}
+if(!t.L||t.m==='empty'||t.m==='stop')continue;
+y+=t.buf[t.pos]*t.vol;
+if(t.dec<1){t.buf[t.pos]*=t.dec;if((t.pos&2047)===0)t.dirty[Math.floor(t.pos*this.B/t.L)]=1}
+if(t.g>0){const L=t.L;let w=t.pos-(this.lat%L);if(w<0)w+=L;t.buf[w]=t.buf[w]*(1-t.g*(1-t.fb))+x*t.g;t.dirty[Math.floor(w*this.B/L)]=1}
+if(++t.pos>=t.L)t.pos=0}
+out[k]=y>.9||y<-.9?Math.tanh(y):y}
+if(++this.n%8===0)this.report()}
+report(){const r={lvl:this.lvl,T:this.T.map(t=>({m:t.m,L:t.L,pos:t.pos,rec:t.rec,u:t.undo.length}))};this.lvl=0;
+if(this.n%16===0){r.pk=[null,null];this.T.forEach((t,i)=>{
+if(!t.L){if(t.ch){r.pk[i]=t.pk.slice();t.ch=false}return}
+let c=0;for(let b=0;b<this.B&&c<12;b++){if(!t.dirty[b])continue;t.dirty[b]=0;c++;
+const s=Math.floor(b*t.L/this.B),e=Math.floor((b+1)*t.L/this.B);let m=0;for(let j=s;j<e;j++){const v=t.buf[j];const q=v<0?-v:v;if(q>m)m=q}t.pk[b]=m}
+if(c)r.pk[i]=t.pk.slice()})}
+this.post(r)}
+}
+
+{
+const $=id=>document.getElementById(id);
+const P=[[1,1,9],[2.71,.45,6],[5.2,.22,3.5],[8.6,.1,2]];
+const names={empty:'Tap to record',rec:'Recording',dub:'Layering',play:'Playing',stop:'Stopped'};
+let ctx,node,inBus,monG,micSrc,sr=48000,bootP,send=()=>{},micLat=.01,extra=0,userSync=false;
+let S={lvl:0,T:[{m:'empty',L:0,pos:0,rec:0,u:0},{m:'empty',L:0,pos:0,rec:0,u:0}]},at=performance.now(),lvl=0;
+const pk=[new Float32Array(240),new Float32Array(240)];
+
+function onState(d){S=d;at=performance.now();if(d.lvl>lvl)lvl=d.lvl;if(d.pk)d.pk.forEach((p,i)=>{if(p)pk[i]=p})}
+
+async function doBoot(){
+const AC=window.AudioContext||window.webkitAudioContext;
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}   /* iPhone: play even with the ringer switch on silent */
+ctx=new AC({latencyHint:'interactive'});ctx.resume();sr=ctx.sampleRate;
+try{const u=ctx.createBufferSource();u.buffer=ctx.createBuffer(1,1,22050);u.connect(ctx.destination);u.start(0)}catch(e){}   /* iOS unlock */
+inBus=ctx.createGain();inBus.gain.value=$('gn').value/100;
+try{
+const src=Eng.toString()+"\nclass LP extends AudioWorkletProcessor{constructor(){super();this.e=new Eng(sampleRate);this.e.post=m=>this.port.postMessage(m);this.port.onmessage=e=>this.e.msg(e.data)}process(i,o){const a=i[0]&&i[0][0];this.e.process(a,o[0][0]);return true}}\nregisterProcessor('pocket-looper',LP);";
+const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+await ctx.audioWorklet.addModule(url);
+node=new AudioWorkletNode(ctx,'pocket-looper',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[1]});
+node.port.onmessage=e=>onState(e.data);send=m=>node.port.postMessage(m);
+}catch(err){
+const sp=ctx.createScriptProcessor(1024,1,1);const eng=new Eng(sr);eng.post=onState;
+sp.onaudioprocess=e=>eng.process(e.inputBuffer.getChannelData(0),e.outputBuffer.getChannelData(0));
+node=sp;send=m=>eng.msg(m);extra=2048/sr}
+inBus.connect(node);node.connect(ctx.destination);
+for(const i of [0,1]){send({t:'fb',i,v:$('fb'+i).value/100});send({t:'vol',i,v:$('vo'+i).value/100})}
+send({t:'tail',v:+$('tl').value});send({t:'after',v:$('auto').checked});autoSync();await ctx.resume()}
+function boot(){return bootP||(bootP=doBoot())}
+
+function setSync(ms){$('sy').value=ms;$('syv').textContent=ms+' ms';send({t:'lat',v:ms/1000})}
+function autoSync(){if(userSync||!ctx)return;setSync(Math.min(300,Math.round(((ctx.baseLatency||.005)+(ctx.outputLatency||.02)+micLat+extra)*1000)))}
+
+async function micOn(){
+await boot();
+if(micSrc){return}
+try{
+const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+micSrc=ctx.createMediaStreamSource(s);micSrc.connect(inBus);
+monG=ctx.createGain();monG.gain.value=$('mon').checked?1:0;micSrc.connect(monG);monG.connect(ctx.destination);
+const st=s.getAudioTracks()[0].getSettings?s.getAudioTracks()[0].getSettings():{};micLat=st.latency||.01;autoSync();
+$('mic').textContent='Mic on';$('msg').textContent='Mic is live. Tap a circle and play.';
+}catch(e){$('mic').textContent='Try mic again';
+$('msg').textContent='The mic is blocked here. Claude’s preview never allows it, so use the bowl pads to try the looping. For live input, open this file in Chrome or Safari from its own web address, or straight from your computer.'}}
+
+function strike(f){boot().then(()=>{
+const t0=ctx.currentTime+.005,o=ctx.createGain();o.gain.value=.3;o.connect(inBus);o.connect(ctx.destination);
+for(const [r,g,d] of P)for(const dt of [1,1.0035]){const os=ctx.createOscillator();os.frequency.value=f*r*dt;const e=ctx.createGain();
+e.gain.setValueAtTime(0,t0);e.gain.linearRampToValueAtTime(g/2,t0+.006);e.gain.exponentialRampToValueAtTime(.0001,t0+d);
+os.connect(e);e.connect(o);os.start(t0);os.stop(t0+d+.05)}})}
+
+for(const i of [0,1]){
+$('ring'+i).addEventListener('click',async()=>{await boot();send({t:'tap',i})});
+$('stop'+i).addEventListener('click',async()=>{await boot();send({t:S.T[i].m==='stop'?'play':'stop',i})});
+$('undo'+i).addEventListener('click',()=>send({t:'undo',i}));
+$('dub'+i).addEventListener('click',async()=>{await boot();send({t:'dub',i})});
+$('clr'+i).addEventListener('click',()=>send({t:'clear',i}));
+$('fb'+i).addEventListener('input',e=>{$('fbv'+i).textContent=e.target.value+'%';send({t:'fb',i,v:e.target.value/100})});
+$('dc'+i).addEventListener('input',e=>{$('dcv'+i).textContent=e.target.value+'%';send({t:'dec',i,v:1-e.target.value/100})});
+$('vo'+i).addEventListener('input',e=>{$('vov'+i).textContent=e.target.value+'%';send({t:'vol',i,v:e.target.value/100})});
+}
+$('mic').addEventListener('click',micOn);
+$('pads').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b)strike(+b.dataset.f)});
+$('gn').addEventListener('input',e=>{$('gnv').textContent=e.target.value+'%';if(inBus)inBus.gain.value=e.target.value/100});
+$('tl').addEventListener('input',e=>{$('tlv').textContent=(+e.target.value).toFixed(1)+' s';send({t:'tail',v:+e.target.value})});
+$('sy').addEventListener('input',e=>{userSync=true;setSync(+e.target.value)});
+$('mon').addEventListener('change',e=>{if(monG)monG.gain.value=e.target.checked?1:0});
+$('auto').addEventListener('change',e=>send({t:'after',v:e.target.checked}));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='1'||e.key==='2'){const i=+e.key-1;boot().then(()=>send({t:'tap',i}))}});
+
+const stopLabel={empty:'Stop',rec:'Close loop',dub:'Stop',play:'Stop',stop:'Play'};
+function draw(i,now){
+const t=S.T[i],card=$('t'+i),cv=$('cv'+i),dpr=window.devicePixelRatio||1,w=cv.clientWidth,W=Math.round(w*dpr);
+if(card.dataset.m!==t.m){card.dataset.m=t.m;$('st'+i).textContent=names[t.m];$('stop'+i).textContent=stopLabel[t.m];
+$('stop'+i).disabled=t.m==='empty';$('dub'+i).disabled=t.m==='empty';$('dub'+i).textContent=t.m==='dub'?'Stop overdub':(t.m==='rec'?'Close + overdub':'Overdub');$('dub'+i).style.background=t.m==='dub'?'var(--dub)':'';$('dub'+i).style.color=t.m==='dub'?'#fff':'';$('undo'+i).disabled=t.m==='empty'||t.m==='rec';$('clr'+i).disabled=t.m==='empty'}
+const el=(now-at)/1000*sr;
+let sub='Track '+(i+1);
+if(t.m==='rec')sub=((t.rec+el)/sr).toFixed(1)+' s';else if(t.L)sub=(t.L/sr).toFixed(1)+' s loop'+(t.u?' · '+t.u+' undo':'');
+$('sub'+i).textContent=sub;
+if(cv.width!==W){cv.width=W;cv.height=W}
+const g=cv.getContext('2d');g.clearRect(0,0,W,W);
+const cs=getComputedStyle(card),acc=cs.getPropertyValue('--acc').trim()||'#888',ink=cs.color,c=W/2,R=c-8*dpr,r0=R*.64;
+g.lineWidth=2*dpr;g.strokeStyle='rgba(127,145,135,.35)';g.beginPath();g.arc(c,c,r0,0,Math.PI*2);g.stroke();
+if(t.m==='rec'){g.strokeStyle=acc;g.lineWidth=(3+Math.min(1,Math.sqrt(lvl))*22)*dpr;g.beginPath();g.arc(c,c,r0,0,Math.PI*2);g.stroke();return}
+if(!t.L)return;
+const p=pk[i],B=p.length,run=t.m==='play'||t.m==='dub',pos=run?(t.pos+el)%t.L:t.pos,ph=pos/t.L;
+g.lineCap='round';g.lineWidth=Math.max(1.5,(Math.PI*2*r0/B)*.55);
+for(let b=0;b<B;b++){const a=b/B*Math.PI*2-Math.PI/2,len=(R-r0-4*dpr)*Math.min(1,Math.sqrt(p[b]*1.4))+1.5*dpr;
+const behind=((ph-b/B)+1)%1<.5;g.strokeStyle=acc;g.globalAlpha=behind?.95:.55;
+g.beginPath();g.moveTo(c+Math.cos(a)*r0,c+Math.sin(a)*r0);g.lineTo(c+Math.cos(a)*(r0+len),c+Math.sin(a)*(r0+len));g.stroke()}
+g.globalAlpha=1;const a=ph*Math.PI*2-Math.PI/2;g.strokeStyle=ink;g.lineWidth=2.5*dpr;
+g.beginPath();g.moveTo(c+Math.cos(a)*(r0-10*dpr),c+Math.sin(a)*(r0-10*dpr));g.lineTo(c+Math.cos(a)*R,c+Math.sin(a)*R);g.stroke()}
+
+function frame(now){draw(0,now);draw(1,now);
+const v=Math.min(1,Math.sqrt(lvl));$('lv').style.width=(v*100)+'%';$('lv').style.background=lvl>.95?'var(--rec)':'var(--play)';lvl*=.9;
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
