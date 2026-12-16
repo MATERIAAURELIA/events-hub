@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-15T22:00:08.466793 from the Events Hub (public events only)
-// 6 public events in the next 90 days
+// Auto-generated 2026-12-16T06:00:05.847234 from the Events Hub (public events only)
+// 5 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec15-chakras",
-    "title": "Clearing & Balancing: Vocal-Featured Sound Journey through the Chakras",
-    "start": "2026-12-15T19:00:00-06:00",
-    "end": "2026-12-15T21:00:00-06:00",
-    "description": "An immersive and melodic multi-instrumental sound journey that also features the human voice. With sound, we navigate the map of the 7 chakra centres.",
-    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/plate-clearing-balance-jul17.jpg"
-  },
   {
     "id": "ev-dec19-didge-trilogy",
     "title": "Didgeridoo Trilogy A Harmonic Roots Sound Journey",
