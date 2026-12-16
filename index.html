@@ -942,7 +942,7 @@ function renderList(){
     const type=EVENT_TYPES[ev.type]||{name:'Event',color:'#888',icon:'🔔',img:''};
     const venue=VENUES[ev.venue]||{name:'',area:''};
     const vn=ev.venueOverride||venue.name;
-    const spots=ev.full?`<div class="full-badge">FULL</div>`:(ev.spots?`<div class="spots-badge">${ev.spots} spot${ev.spots>1?'s':''}!</div>`:'');
+    const spots=(ev.full?`<div class="full-badge">FULL</div>`:(ev.spots?`<div class="spots-badge">${ev.spots} spot${ev.spots>1?'s':''}!</div>`:''))+(ev.isNew?`<div class="spots-badge" style="background:#e8842c;right:${(ev.full||ev.spots)?'78px':'12px'}">NEW</div>`:'');
     const thumbClass=showThumb?'':'hidden';
     const barClass=showBar?'':'hidden';
     const imgSrc=ev.img||type.img;

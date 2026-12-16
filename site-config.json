@@ -1772,7 +1772,7 @@
     {
       "id": "ev-jan12-holy-harmonies",
       "type": "sound-bath",
-      "title": "Unifying the Opposites (NEW)\nHoly Harmonies",
+      "title": "Unifying the Opposites\nHoly Harmonies",
       "date": "2027-01-12",
       "time": "19:00",
       "endTime": "21:00",
@@ -1789,12 +1789,13 @@
       "spots": 8,
       "capacity": 8,
       "reminderHeader": "https://events.earthharmonysoundwellness.com/newsletter/2026-12/img/f-h21.jpg",
-      "bookingSoon": true
+      "bookingSoon": true,
+      "isNew": true
     },
     {
       "id": "ev-jan18-primal-pulse",
       "type": "sound-bath",
-      "title": "Primal Pulse (NEW)\nDidgeridoo Roots",
+      "title": "Primal Pulse\nDidgeridoo Roots",
       "date": "2027-01-18",
       "time": "19:00",
       "endTime": "21:00",
@@ -1810,7 +1811,8 @@
       "tint": "#8a5a2b",
       "spots": 8,
       "capacity": 8,
-      "bookingSoon": true
+      "bookingSoon": true,
+      "isNew": true
     },
     {
       "type": "deep-gong",
@@ -1857,7 +1859,7 @@
     {
       "id": "ev-jan29-ancestral",
       "type": "sound-bath",
-      "title": "Ancestral Sound Healing (NEW)\nA Sound Journey",
+      "title": "Ancestral Sound Healing\nA Sound Journey",
       "date": "2027-01-29",
       "time": "19:00",
       "endTime": "21:00",
@@ -1873,7 +1875,8 @@
       "tint": "#6b4a7a",
       "spots": 8,
       "capacity": 8,
-      "bookingSoon": true
+      "bookingSoon": true,
+      "isNew": true
     }
   ],
   "bgColor": "#0e1522",
