@@ -1118,6 +1118,8 @@ function showPopup(id){
            <input type="text" name="_honey" style="display:none">
            <button type="submit">Keep me posted ✨</button>
          </form></div>`
+      : (ev.bookingSoon && !ev.booking)
+      ? `<span class="btn-book" style="opacity:.75;cursor:default;pointer-events:none">Booking link coming soon</span>`
       : ev.booking
       ? `<a class="btn-book" href="${ev.booking}" ${ev.booking.startsWith('mailto:')?'':'target="_blank" rel="noopener"'} onclick="trackClickById('${ev.id}')">${ev.booking.startsWith('mailto:')?'Send a Message →':'Book Now →'}</a>`
       : ev.contactEmail
