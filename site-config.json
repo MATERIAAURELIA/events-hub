@@ -1726,6 +1726,26 @@
       "futureDates": [],
       "reminder": false,
       "reminderNote": "Yoga Within (partner) sends their own"
+    },
+    {
+      "id": "ev-jan1-kriyashakti",
+      "type": "restorative",
+      "title": "Kriyāśhakti 2027: The Ascent\nKriya Yoga, Breathwork & Live Sound Bath",
+      "date": "2027-01-01",
+      "time": "15:00",
+      "endTime": "17:00",
+      "venue": "roots-on-whyte",
+      "booking": "https://wellnessonwhyte.com/workshop-item/kriyashakti-2027-the-ascent/",
+      "contactEmail": "earthharmonysoundhealing@gmail.com",
+      "contactPhone": "780-257-6428",
+      "desc": "With Noelle Rivet & Marcus Fung.\n\nA New Year's Day workshop on sustaining the changes you've made and setting a clear intention for 2027. Noelle guides a values process, Kriya Yoga, breathwork and a guided meditation. Marcus plays a live sound bath.\n\nRoots on Whyte conference room. Early bird $79.99, regular $89.99. A portion of every ticket provides a meal through The Hope Mission.\n\nRegistration through Wellness on Whyte.",
+      "status": "published",
+      "repeatable": false,
+      "img": "photos/kriyashakti-2027-ascent.jpg",
+      "titleAlign": "center",
+      "futureDates": [],
+      "reminder": false,
+      "reminderNote": "Wellness on Whyte (partner) sends their own"
     }
   ],
   "bgColor": "#0e1522",
