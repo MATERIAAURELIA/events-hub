@@ -1,12 +1,12 @@
-// Auto-generated 2026-12-16T10:00:06.566845 from the Events Hub (public events only)
-// 5 public events in the next 90 days
+// Auto-generated 2026-12-16T14:00:05.583270 from the Events Hub (public events only)
+// 12 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
     "id": "ev-dec19-didge-trilogy",
     "title": "Didgeridoo Trilogy A Harmonic Roots Sound Journey",
     "start": "2026-12-19T15:30:00-06:00",
     "end": "2026-12-19T16:30:00-06:00",
-    "description": "Three didgeridoos, one room. Featuring Forest Didjman, Marcus Fung and Steven Gertz.",
+    "description": "Featuring Marcus Fung and Steven Gertz. (One of our players fell ill.)",
     "location": "Roots on Whyte \u00b7 3rd Floor",
     "source": "hub",
     "img": "https://events.earthharmonysoundwellness.com/photos/didge-trilogy-dec19-players.jpg"
@@ -42,6 +42,56 @@ const VOLUNTEER_EVENTS = [
     "img": "https://events.earthharmonysoundwellness.com/photos/galactic-gong-grotto.jpg"
   },
   {
+    "id": "ev-jan1-kriyashakti",
+    "title": "Kriy\u0101\u015bhakti 2027: The Ascent Kriya Yoga, Breathwork & Live Sound Bath",
+    "start": "2027-01-01T15:00:00-06:00",
+    "end": "2027-01-01T17:00:00-06:00",
+    "description": "With Noelle Rivet & Marcus Fung.",
+    "location": "Roots on Whyte \u00b7 3rd Floor",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/kriyashakti-2027-ascent.jpg"
+  },
+  {
+    "id": "ev-jan5-galactic-gong",
+    "title": "\u2605 The Galactic Gong Activation New Year Manifestation",
+    "start": "2027-01-05T19:00:00-06:00",
+    "end": "2027-01-05T21:00:00-06:00",
+    "description": "An intensified gong journey to open the year. Come with an intention for 2027 and let the big waves carry it.",
+    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/galactic-gong-grotto.jpg"
+  },
+  {
+    "id": "ev-jan12-holy-harmonies",
+    "title": "Unifying the Opposites Holy Harmonies",
+    "start": "2027-01-12T19:00:00-06:00",
+    "end": "2027-01-12T21:00:00-06:00",
+    "description": "A sound journey of sacred harmonies with voice, singing bowls and gongs, calling on the archangels.",
+    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/newsletter/2026-12/img/f-h21.jpg"
+  },
+  {
+    "id": "ev-jan18-primal-pulse",
+    "title": "Primal Pulse Didgeridoo Roots",
+    "start": "2027-01-18T19:00:00-06:00",
+    "end": "2027-01-18T21:00:00-06:00",
+    "description": "A didgeridoo sound journey in the home studio.",
+    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/primal-pulse-didgeridoo-roots.jpg"
+  },
+  {
+    "id": "ev-jan21-stillness",
+    "title": "Stillness & Release: Planetary Gong Immersion",
+    "start": "2027-01-21T19:00:00-06:00",
+    "end": "2027-01-21T21:00:00-06:00",
+    "description": "6 Large planetary gongs, deep vibrations and resonance felt in an intimate room \u2014 thick mats, sheepskins, blankets, bolsters and tea all provided.",
+    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/plate-stillness-release-jul31.jpg"
+  },
+  {
     "id": "ev-jan22-pulseoflife",
     "title": "Pulse of Life Drum Circle & Rhythm Cradle",
     "start": "2027-01-22T19:00:00-06:00",
@@ -50,5 +100,25 @@ const VOLUNTEER_EVENTS = [
     "location": "",
     "source": "hub",
     "img": "https://events.earthharmonysoundwellness.com/photos/blank-templates/pulse-of-life-blank.png"
+  },
+  {
+    "id": "ev-jan26-chakras",
+    "title": "Clearing & Balancing: Vocal-Featured Sound Journey through the Chakras",
+    "start": "2027-01-26T19:00:00-06:00",
+    "end": "2027-01-26T21:00:00-06:00",
+    "description": "An immersive and melodic multi-instrumental sound journey that also features the human voice. With sound, we navigate the map of the 7 chakra centres.",
+    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/plate-clearing-balance-jul17.jpg"
+  },
+  {
+    "id": "ev-jan29-ancestral",
+    "title": "Healing the Ancestral Heart: Sound Journey + Ceremony",
+    "start": "2027-01-29T19:00:00-06:00",
+    "end": "2027-01-29T21:00:00-06:00",
+    "description": "Intimate home studio, 8 mats.",
+    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/healing-ancestral-heart-diorama.jpg"
   }
 ];
