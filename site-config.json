@@ -1761,13 +1761,13 @@
       "status": "published",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
       "contactPhone": "780-257-6428",
-      "desc": "An intensified gong journey to open the year. Come with an intention for 2027 and let the big waves carry it.\n\nIntimate home studio, 8 mats. Thick mats, sheepskins, blankets, bolsters and tea all provided.\n\nRegistration opens soon.",
+      "desc": "An intensified gong journey to open the year. Come with an intention for 2027 and let the big waves carry it.\n\nIntimate home studio, 8 mats. Thick mats, sheepskins, blankets, bolsters and tea all provided.",
       "img": "photos/galactic-gong-grotto.jpg",
       "tint": "#c98a3f",
       "capacity": 8,
       "reminderHeader": "photos/galactic-gong-grotto.jpg",
       "repeatable": false,
-      "bookingSoon": true
+      "booking": "https://EarthHarmony.as.me/?appointmentType=99174444"
     },
     {
       "id": "ev-jan12-holy-harmonies",
@@ -1780,7 +1780,7 @@
       "price": "62.50",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
       "contactPhone": "780-257-6428",
-      "desc": "A sound journey of sacred harmonies with voice, singing bowls and gongs, calling on the archangels.\n\nIntimate home studio, 8 mats. More details coming soon.\n\nRegistration opens soon.",
+      "desc": "A sound journey of sacred harmonies with voice, singing bowls and gongs, calling on the archangels.\n\nIntimate home studio, 8 mats. More details coming soon.",
       "status": "published",
       "repeatable": false,
       "venueOverride": "Terwillegar Home Studio",
@@ -1789,13 +1789,13 @@
       "spots": 8,
       "capacity": 8,
       "reminderHeader": "https://events.earthharmonysoundwellness.com/newsletter/2026-12/img/f-h21.jpg",
-      "bookingSoon": true,
-      "isNew": true
+      "isNew": true,
+      "booking": "https://EarthHarmony.as.me/?appointmentType=100888515"
     },
     {
       "id": "ev-jan18-primal-pulse",
       "type": "sound-bath",
-      "title": "Primal Pulse\nDidgeridoo Roots",
+      "title": "Primal Pulse\nA Didgeridoo Sound Journey",
       "date": "2027-01-18",
       "time": "19:00",
       "endTime": "21:00",
@@ -1803,7 +1803,7 @@
       "price": "62.50",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
       "contactPhone": "780-257-6428",
-      "desc": "A didgeridoo sound journey in the home studio.\n\nIntimate home studio, 8 mats. More details coming soon.\n\nRegistration opens soon.",
+      "desc": "Marcus plays a family of didgeridoos, each in its own key, from deep earthy drones to brighter singing tones, rich in overtones and carried through a subwoofer so you feel it in the body. Woven with gongs, singing bowls, drums and rattles.\n\nFor those who want deep, sustained vibration across a wide inner landscape.\n\nIntimate home studio, 8 mats.",
       "status": "published",
       "repeatable": false,
       "venueOverride": "Terwillegar Home Studio",
@@ -1811,8 +1811,8 @@
       "tint": "#8a5a2b",
       "spots": 8,
       "capacity": 8,
-      "bookingSoon": true,
-      "isNew": true
+      "isNew": true,
+      "booking": "https://EarthHarmony.as.me/?appointmentType=101626020"
     },
     {
       "type": "deep-gong",
@@ -1822,7 +1822,7 @@
       "price": "62.50",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
       "contactPhone": "780-257-6428",
-      "desc": "6 Large planetary gongs, deep vibrations and resonance felt in an intimate room — thick mats, sheepskins, blankets, bolsters and tea all provided.\n\nThe gongs carry you into the deep;  your only task is to arrive and let your nervous system find its own way home. A sound journey like no other — a space to be held, for those who hold a lot.\n\nIf this session books out, join the waitlist — if there's enough interest I'll open a second sitting the same evening.\n\nOften called a gong bath — you lie down, the gongs do the rest.\n\nRegistration opens soon.",
+      "desc": "6 Large planetary gongs, deep vibrations and resonance felt in an intimate room — thick mats, sheepskins, blankets, bolsters and tea all provided.\n\nThe gongs carry you into the deep;  your only task is to arrive and let your nervous system find its own way home. A sound journey like no other — a space to be held, for those who hold a lot.\n\nIf this session books out, join the waitlist — if there's enough interest I'll open a second sitting the same evening.\n\nOften called a gong bath — you lie down, the gongs do the rest.",
       "status": "published",
       "repeatable": false,
       "venueOverride": "Terwillegar Home Studio",
@@ -1833,7 +1833,7 @@
       "endTime": "21:00",
       "spots": 8,
       "capacity": 8,
-      "bookingSoon": true
+      "booking": "https://EarthHarmony.as.me/?appointmentType=97625755"
     },
     {
       "id": "ev-jan26-chakras",
@@ -1846,7 +1846,7 @@
       "price": "62.50",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
       "contactPhone": "780-257-6428",
-      "desc": "An immersive and melodic multi-instrumental sound journey that also features the human voice. With sound, we navigate the map of the 7 chakra centres.\n\nAs each energy centre (chakra) is touched in resonance, you're invited to meet your own felt sense: clearing what's stagnant and returning to balance, from the ground up.\n\nCome as you are. Intimate home studio — room for 8.\n\nRegistration opens soon.",
+      "desc": "An immersive and melodic multi-instrumental sound journey that also features the human voice. With sound, we navigate the map of the 7 chakra centres.\n\nAs each energy centre (chakra) is touched in resonance, you're invited to meet your own felt sense: clearing what's stagnant and returning to balance, from the ground up.\n\nCome as you are. Intimate home studio — room for 8.",
       "status": "published",
       "repeatable": false,
       "venueOverride": "Terwillegar Home Studio",
@@ -1854,7 +1854,7 @@
       "tint": "#7c5cd6",
       "spots": 8,
       "capacity": 8,
-      "bookingSoon": true
+      "booking": "https://EarthHarmony.as.me/?appointmentType=93995396"
     },
     {
       "id": "ev-jan29-ancestral",
@@ -1867,7 +1867,7 @@
       "price": "62.50",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
       "contactPhone": "780-257-6428",
-      "desc": "Intimate home studio, 8 mats.\n\nRegistration opens soon.",
+      "desc": "A ceremony and sound journey rooted in Touching the Earth, a practice from the late Zen teacher Thich Nhat Hanh.\n\nMarcus brings his training with Ancestral Medicine and his shamanic training in the Amazon into a deep sound prayer: an introduction to the work, and the embodiment, of healing our lineage of ancestors.\n\nIntimate home studio, 8 mats.",
       "status": "published",
       "repeatable": false,
       "venueOverride": "Terwillegar Home Studio",
@@ -1875,8 +1875,8 @@
       "tint": "#6b4a7a",
       "spots": 8,
       "capacity": 8,
-      "bookingSoon": true,
-      "isNew": true
+      "isNew": true,
+      "booking": "https://EarthHarmony.as.me/?appointmentType=101626540"
     }
   ],
   "bgColor": "#0e1522",
