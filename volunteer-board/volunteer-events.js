@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-17T10:00:05.169710 from the Events Hub (public events only)
-// 12 public events in the next 90 days
+// Auto-generated 2026-12-17T14:00:06.514771 from the Events Hub (public events only)
+// 11 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec19-didge-trilogy",
-    "title": "Didgeridoo Trilogy A Harmonic Roots Sound Journey",
-    "start": "2026-12-19T15:30:00-06:00",
-    "end": "2026-12-19T16:30:00-06:00",
-    "description": "Featuring Marcus Fung and Steven Gertz. (One of our players fell ill.)",
-    "location": "Roots on Whyte \u00b7 3rd Floor",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/didge-trilogy-dec19-players.jpg"
-  },
   {
     "id": "ev-dec19-yogawithin-solstice",
     "title": "Winter Solstice Yin Yoga & Healing Sounds",
