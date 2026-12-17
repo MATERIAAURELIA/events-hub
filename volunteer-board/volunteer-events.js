@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-16T18:00:08.101089 from the Events Hub (public events only)
+// Auto-generated 2026-12-16T22:00:10.279559 from the Events Hub (public events only)
 // 12 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -73,13 +73,13 @@ const VOLUNTEER_EVENTS = [
   },
   {
     "id": "ev-jan18-primal-pulse",
-    "title": "Primal Pulse Didgeridoo Roots",
+    "title": "Primal Pulse A Didgeridoo Sound Journey",
     "start": "2027-01-18T19:00:00-06:00",
     "end": "2027-01-18T21:00:00-06:00",
-    "description": "A didgeridoo sound journey in the home studio.",
+    "description": "Marcus plays a family of didgeridoos, each in its own key, from deep earthy drones to brighter singing tones, rich in overtones and carried through a subwoofer so you feel it in the body. Woven with gongs, singing bowls, drums and rattles.",
     "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
     "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/primal-pulse-didgeridoo-roots.jpg"
+    "img": "https://events.earthharmonysoundwellness.com/photos/primal-pulse-marcus-didge.jpg"
   },
   {
     "id": "ev-jan21-stillness",
@@ -116,9 +116,9 @@ const VOLUNTEER_EVENTS = [
     "title": "Healing the Ancestral Heart: Sound Journey + Ceremony",
     "start": "2027-01-29T19:00:00-06:00",
     "end": "2027-01-29T21:00:00-06:00",
-    "description": "Intimate home studio, 8 mats.",
+    "description": "A ceremony and sound journey rooted in Touching the Earth, a practice from the late Zen teacher Thich Nhat Hanh.",
     "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
     "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/healing-ancestral-heart-diorama.jpg"
+    "img": "https://events.earthharmonysoundwellness.com/photos/healing-ancestral-heart-ancestors-sq.jpg"
   }
 ];
