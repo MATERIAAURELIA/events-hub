@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-17T06:00:08.400169 from the Events Hub (public events only)
+// Auto-generated 2026-12-17T10:00:05.169710 from the Events Hub (public events only)
 // 12 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -73,7 +73,7 @@ const VOLUNTEER_EVENTS = [
   },
   {
     "id": "ev-jan18-primal-pulse",
-    "title": "Primal Pulse A Didgeridoo Sound Journey",
+    "title": "The Primordial Pulse A Didgeridoo Sound Journey",
     "start": "2027-01-18T19:00:00-06:00",
     "end": "2027-01-18T21:00:00-06:00",
     "description": "Marcus plays a family of didgeridoos, each in its own key, from deep earthy drones to brighter singing tones, rich in overtones and carried through a subwoofer so you feel it in the body. Woven with gongs, singing bowls, drums and rattles.",
