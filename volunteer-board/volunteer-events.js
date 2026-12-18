@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-17T18:00:05.760021 from the Events Hub (public events only)
+// Auto-generated 2026-12-17T22:00:06.882808 from the Events Hub (public events only)
 // 12 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -103,7 +103,7 @@ const VOLUNTEER_EVENTS = [
   },
   {
     "id": "ev-jan26-chakras",
-    "title": "Clearing & Balancing: Vocal-Featured Sound Journey through the Chakras",
+    "title": "Clearing & Balancing A Vocal-Led Sound Journey through the 7 Chakras",
     "start": "2027-01-26T19:00:00-06:00",
     "end": "2027-01-26T21:00:00-06:00",
     "description": "An immersive and melodic multi-instrumental sound journey that also features the human voice. With sound, we navigate the map of the 7 chakra centres.",
