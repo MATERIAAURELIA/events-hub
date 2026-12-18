@@ -1,6 +1,16 @@
-// Auto-generated 2026-12-17T14:00:06.514771 from the Events Hub (public events only)
-// 11 public events in the next 90 days
+// Auto-generated 2026-12-17T18:00:05.760021 from the Events Hub (public events only)
+// 12 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
+  {
+    "id": "ev-dec19-didge-trilogy",
+    "title": "Didgeridoo Trilogy A Harmonic Roots Sound Journey",
+    "start": "2026-12-19T15:30:00-06:00",
+    "end": "2026-12-19T16:30:00-06:00",
+    "description": "POSTPONED \u00b7 this journey will return in the new year. Everyone who booked has been emailed about a refund or credit.",
+    "location": "Roots on Whyte \u00b7 3rd Floor",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/didge-trilogy-dec19-players.jpg"
+  },
   {
     "id": "ev-dec19-yogawithin-solstice",
     "title": "Winter Solstice Yin Yoga & Healing Sounds",
