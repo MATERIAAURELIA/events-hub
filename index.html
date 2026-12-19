@@ -819,7 +819,8 @@ async function loadConfig(){
     SITE = cfg.site || {};
     EVENT_TYPES = cfg.eventTypes || {};
     VENUES = cfg.venues || {};
-    EVENTS = (cfg.events || []).filter(e => !e.archived && e.status !== 'draft').map(e=>({...e, vis:'public'}));
+    EVENTS = (cfg.events || []).filter(e => !e.archived && !e.private && e.status !== 'draft').map(e=>({...e, vis:'public'}));
+    window.PRIVATE_EVENTS = (cfg.events || []).filter(e => e.private && !e.archived).map(e=>({...e, vis:'private'}));
     RESOURCES = cfg.resources || [];
     TOP_LINKS = cfg.topLinks || [];
     SOCIAL_LINKS = cfg.socialLinks || [];
@@ -1087,7 +1088,7 @@ function pvField(field, value, id){
 // deep-link: ?e=<eventId> opens that event's popup (website "More Info" buttons)
 (function(){ const dl=new URLSearchParams(location.search).get('e'); if(!dl) return;
   let n=0; const t=setInterval(()=>{ n++;
-    if(typeof EVENTS!=='undefined' && EVENTS.length && EVENTS.find(e=>e.id===dl)){ showPopup(dl); clearInterval(t); }
+    if(typeof EVENTS!=='undefined' && EVENTS.length){ if(!EVENTS.find(e=>e.id===dl)){ const p=(window.PRIVATE_EVENTS||[]).find(e=>e.id===dl); if(p) EVENTS.push(p); } if(EVENTS.find(e=>e.id===dl)){ showPopup(dl); clearInterval(t); } }
     else if(n>30) clearInterval(t);
   }, 200); })();
 function showPopup(id){
