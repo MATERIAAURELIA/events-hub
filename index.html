@@ -943,7 +943,7 @@ function renderList(){
     const type=EVENT_TYPES[ev.type]||{name:'Event',color:'#888',icon:'🔔',img:''};
     const venue=VENUES[ev.venue]||{name:'',area:''};
     const vn=ev.venueOverride||venue.name;
-    const spots=(ev.full?`<div class="full-badge">FULL</div>`:(ev.spots?`<div class="spots-badge">${ev.spots} spot${ev.spots>1?'s':''}!</div>`:''))+(ev.isNew?`<div class="spots-badge" style="background:#e8842c;right:${(ev.full||ev.spots)?'78px':'12px'}">NEW</div>`:'');
+    const spots=(ev.inviteOnly?`<div class="full-badge" style="background:#3b2a1c;color:#f4d896">PRIVATE</div>`:ev.full?`<div class="full-badge">FULL</div>`:(ev.spots?`<div class="spots-badge">${ev.spots} spot${ev.spots>1?'s':''}!</div>`:''))+(ev.isNew?`<div class="spots-badge" style="background:#e8842c;right:${(ev.full||ev.spots)?'78px':'12px'}">NEW</div>`:'');
     const thumbClass=showThumb?'':'hidden';
     const barClass=showBar?'':'hidden';
     const imgSrc=ev.img||type.img;
@@ -1112,7 +1112,14 @@ function showPopup(id){
     <div class="p-desc${!isEdit&&(ev.desc||'').length>280?' clamped':''}"${isEdit?` contenteditable="true" onkeydown="pvDescKey(event,this)" onblur="pvEdit(this,'desc','${ev.id}')"`:''} style="text-align:${ev.descAlign||'left'}">${ev.desc||''}</div>
     ${!isEdit&&(ev.desc||'').length>280?`<button class="p-more" onclick="const d=this.previousElementSibling;d.classList.toggle('clamped');this.textContent=d.classList.contains('clamped')?'Show more ▾':'Show less ▴'">Show more ▾</button>`:''}
     ${!isEdit&&ev.checklist&&ev.checklist.length?`<div class="p-check"><div class="p-check-h">${ev.checklistTitle||'What to look for'}</div>${ev.checklist.map(c=>`<div class="p-check-i"><span>✅</span><span>${c}</span></div>`).join('')}</div>`:''}
-    ${ev.full
+    ${(ev.inviteOnly && new URLSearchParams(location.search).get('e')!==ev.id)
+      ? `<div class="cap-box"><p><strong>🔒 Private · by invitation.</strong> This one is a gift for our inner circle. Leave your email and we'll invite you to the next one.</p>
+         <form onsubmit="return capSubmit(event,'${ev.id}')">
+           <input type="email" name="email" placeholder="your email" required>
+           <input type="text" name="_honey" style="display:none">
+           <button type="submit">Invite me next time ✨</button>
+         </form></div>`
+      : ev.full
       ? `<div class="cap-box"><p><strong>This one is full.</strong> Leave your email and you'll be the first to hear when the next one opens.</p>
          <form onsubmit="return capSubmit(event,'${ev.id}')">
            <input type="email" name="email" placeholder="your email" required>
