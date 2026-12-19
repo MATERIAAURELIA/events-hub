@@ -963,7 +963,7 @@ function renderList(){
     const isCtaDate=ev.pinned&&ev.date>='2090-01-01'; // unset CTA date → show a label, not "Dec 2099"
     const dateColHtml=isCtaDate
       ? `<div class="ev-day" style="font-size:1.6rem;line-height:1.7">✉️</div>`
-      : `<div class="ev-day">${dayName}</div><div class="ev-date">${monthDay}</div><div class="ev-time">${fTime(ev.time)||'TBA'}</div><div class="ev-price">${ev.price?'$'+ev.price:''}</div>`;
+      : `<div class="ev-day">${dayName}</div><div class="ev-date">${monthDay}</div><div class="ev-time">${fTime(ev.time)||'TBA'}</div><div class="ev-price">${ev.price?(/^[0-9.]/.test(ev.price)?'$':'')+ev.price:''}</div>`;
     let monthHeader='';
     if(_grouped&&!ev.pinned){
       const _sr=seriesOf(ev);
@@ -1106,7 +1106,7 @@ function showPopup(id){
       <div class="pv-row">📍 <span class="pv-loc" contenteditable="true" onblur="pvEdit(this,'venueOverride','${ev.id}')" onkeydown="pvTitleKey(event,this)">${ev.venueOverride||((venue.name||'')+(venue.area?' - '+venue.area:''))}</span></div>
       <div class="pv-row">🎟 $<input type="text" inputmode="decimal" value="${ev.price||''}" placeholder="(blank = hidden)" onchange="pvField('price',this.value,'${ev.id}')"></div>
     </div>`
-    : `<div class="p-meta">📅 ${ev.date&&ev.date<'2090-01-01'?`${fDay(ev.date)} · ${ev.timeLabel||`${fTime(ev.time)}-${fTime(ev.endTime)}`}`:'TBA'}<br>📍 ${vn}${!ev.venueOverride&&venue.area?' - '+venue.area:''}${ev.price?`<br>🎟 $${ev.price}`:''}${ev.full?'<br>🌕 FULL — every spot spoken for':(ev.spots?'<br>🕯️ '+ev.spots+' spot'+(ev.spots>1?'s':'')+' left!':'')}</div>`}
+    : `<div class="p-meta">📅 ${ev.date&&ev.date<'2090-01-01'?`${fDay(ev.date)} · ${ev.timeLabel||`${fTime(ev.time)}-${fTime(ev.endTime)}`}`:'TBA'}<br>📍 ${vn}${!ev.venueOverride&&venue.area?' - '+venue.area:''}${ev.price?`<br>🎟 ${/^[0-9.]/.test(ev.price)?'$':''}${ev.price}`:''}${ev.full?'<br>🌕 FULL — every spot spoken for':(ev.spots?'<br>🕯️ '+ev.spots+' spot'+(ev.spots>1?'s':'')+' left!':'')}</div>`}
     ${isEdit?`<div class="pv-edit-hint">✏️ Editing — Enter for line breaks · saves when you click away · ✓ Done to close</div>
     <div class="pv-toolbar"><button type="button" onclick="pvAlign('descAlign','left','${ev.id}')">Text ⬅</button><button type="button" onclick="pvAlign('descAlign','center','${ev.id}')">Text ↔</button></div>`:''}
     <div class="p-desc${!isEdit&&(ev.desc||'').length>280?' clamped':''}"${isEdit?` contenteditable="true" onkeydown="pvDescKey(event,this)" onblur="pvEdit(this,'desc','${ev.id}')"`:''} style="text-align:${ev.descAlign||'left'}">${ev.desc||''}</div>
