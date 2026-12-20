@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-19T22:00:06.524909 from the Events Hub (public events only)
-// 11 public events in the next 90 days
+// Auto-generated 2026-12-20T06:00:06.670776 from the Events Hub (public events only)
+// 10 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec19-yogawithin-solstice",
-    "title": "Winter Solstice Yin Yoga & Healing Sounds",
-    "start": "2026-12-19T18:00:00-06:00",
-    "end": "2026-12-19T20:00:00-06:00",
-    "description": "With Corinne McNally & Marcus Fung.",
-    "location": "Yoga Within",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/blank-templates/yoga-sound-blank.png"
-  },
   {
     "id": "ev-dec21-holy-harmonies",
     "title": "Holy Harmonies: A Winter Solstice Sound Journey",
