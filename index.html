@@ -1113,11 +1113,11 @@ function showPopup(id){
     ${!isEdit&&(ev.desc||'').length>280?`<button class="p-more" onclick="const d=this.previousElementSibling;d.classList.toggle('clamped');this.textContent=d.classList.contains('clamped')?'Show more ▾':'Show less ▴'">Show more ▾</button>`:''}
     ${!isEdit&&ev.checklist&&ev.checklist.length?`<div class="p-check"><div class="p-check-h">${ev.checklistTitle||'What to look for'}</div>${ev.checklist.map(c=>`<div class="p-check-i"><span>✅</span><span>${c}</span></div>`).join('')}</div>`:''}
     ${(ev.inviteOnly && new URLSearchParams(location.search).get('e')!==ev.id)
-      ? `<div class="cap-box"><p><strong>🔒 Private.</strong> This one is a gift for our inner circle. Leave your email and we'll invite you to the next one.</p>
+      ? `<div class="cap-box"><p><strong>Private event.</strong> Leave your email to hear about upcoming sessions.</p>
          <form onsubmit="return capSubmit(event,'${ev.id}')">
            <input type="email" name="email" placeholder="your email" required>
            <input type="text" name="_honey" style="display:none">
-           <button type="submit">Invite me next time ✨</button>
+           <button type="submit">Keep me posted</button>
          </form></div>`
       : ev.full
       ? `<div class="cap-box"><p><strong>This one is full.</strong> Leave your email and you'll be the first to hear when the next one opens.</p>
