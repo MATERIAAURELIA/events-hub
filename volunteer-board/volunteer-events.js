@@ -1,5 +1,5 @@
-// Auto-generated 2026-12-22T10:00:05.500632 from the Events Hub (public events only)
-// 9 public events in the next 90 days
+// Auto-generated 2026-12-22T14:00:05.412404 from the Events Hub (public events only)
+// 10 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
     "id": "ev-dec30-galactic-gong",
@@ -70,6 +70,16 @@ const VOLUNTEER_EVENTS = [
     "location": "",
     "source": "hub",
     "img": "https://events.earthharmonysoundwellness.com/photos/blank-templates/pulse-of-life-blank.png"
+  },
+  {
+    "id": "ev-jan23-community-classes",
+    "title": "Community Class Series \u00b7 Session I The Joy of Sounding, Singing & Song",
+    "start": "2027-01-23T14:00:00-06:00",
+    "end": "2027-01-23T16:30:00-06:00",
+    "description": "Do you long to sing, but hear your own judgement first? Come wake up the vitality, freedom and life force found through your voice.",
+    "location": "Roots on Whyte \u00b7 3rd Floor",
+    "source": "hub",
+    "img": "https://events.earthharmonysoundwellness.com/photos/roots-jan23-song-circle-marcus-guitar.jpg"
   },
   {
     "id": "ev-jan26-chakras",
