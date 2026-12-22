@@ -1899,6 +1899,26 @@
       "desc": "A call to adventure to your inner hero / heroine, for an evening of community, guided and free movement as medicine, as we step into the story of the year ahead. Using the silent disco headset system: each on your own inner journey, moving as one. Private event.",
       "type": "private",
       "inviteOnly": true
+    },
+    {
+      "id": "ev-jan23-community-classes",
+      "type": "sound-foundations",
+      "series": "community",
+      "title": "Community Class Series · Session I\nThe Joy of Sounding, Singing & Song",
+      "date": "2027-01-23",
+      "time": "14:00",
+      "endTime": "16:30",
+      "venue": "roots-on-whyte",
+      "price": 23,
+      "booking": "https://EarthHarmony.as.me/?appointmentType=101869559",
+      "contactEmail": "earthharmonysoundhealing@gmail.com",
+      "contactPhone": "780-257-6428",
+      "desc": "Do you long to sing, but hear your own judgement first? Come wake up the vitality, freedom and life force found through your voice.\n\n2:00–3:00 · Sing the Body Electric: free your voice by exploring the 5 zones of the voice and Sonic Anatomy.\n3:15–4:30 · Village Voices Song Circle: simple chants, mantra and medicine songs from many traditions, to lift the spirit and open the heart.\n\n$23 one class · $35 both (tick \"I'm coming to both\" when you book). Roots on Whyte, 3rd floor.",
+      "img": "photos/roots-jan23-song-circle-marcus-guitar.jpg",
+      "status": "published",
+      "repeatable": false,
+      "timeLabel": "2:00–3:00 & 3:15–4:30 PM",
+      "isNew": true
     }
   ],
   "bgColor": "#0e1522",
