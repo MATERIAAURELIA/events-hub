@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-21T22:00:09.995498 from the Events Hub (public events only)
-// 10 public events in the next 90 days
+// Auto-generated 2026-12-22T06:00:08.583755 from the Events Hub (public events only)
+// 9 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec21-holy-harmonies",
-    "title": "Holy Harmonies: A Winter Solstice Sound Journey",
-    "start": "2026-12-21T19:00:00-06:00",
-    "end": "2026-12-21T21:00:00-06:00",
-    "description": "On the longest night of the year, a sound journey of sacred harmonies: voice, singing bowls and gongs, held in the dark as the light begins to return.",
-    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/holy-harmonies-dec21.jpg"
-  },
   {
     "id": "ev-dec30-galactic-gong",
     "title": "\u2605 The Galactic Gong Activation Year-End Reflection",
