@@ -129,4 +129,15 @@ h1{color:#fbf0d6}
 </form>
 
 <div class="foot">Marcus Fung · Earth Harmony Sound &amp; Wellness · Edmonton<br><a href="https://events.earthharmonysoundwellness.com/">See upcoming sessions</a></div>
-</div></body></html>
+</div><script>
+/* FormSubmit keeps only the LAST box when several share a name. Join the ticked boxes into one answer before sending. */
+document.querySelector('form').addEventListener('submit',function(e){
+  var f=e.target;['interest','format'].forEach(function(n){
+    var b=[].slice.call(f.querySelectorAll('input[type=checkbox][name="'+n+'"]')),v=b.filter(function(x){return x.checked}).map(function(x){return x.value});
+    if(!v.length)return;var h=f.querySelector('input[data-join="'+n+'"]')||f.appendChild(Object.assign(document.createElement('input'),{type:'hidden'}));
+    h.setAttribute('data-join',n);h.name=n;h.value=v.join(' + ');b.forEach(function(x){x.disabled=true});
+    setTimeout(function(){b.forEach(function(x){x.disabled=false})},0);
+  });
+});
+</script>
+</body></html>
