@@ -130,14 +130,36 @@ h1{color:#fbf0d6}
 
 <div class="foot">Marcus Fung · Earth Harmony Sound &amp; Wellness · Edmonton<br><a href="https://events.earthharmonysoundwellness.com/">See upcoming sessions</a></div>
 </div><script>
-/* FormSubmit keeps only the LAST box when several share a name. Join the ticked boxes into one answer before sending. */
-document.querySelector('form').addEventListener('submit',function(e){
-  var f=e.target;['interest','format'].forEach(function(n){
-    var b=[].slice.call(f.querySelectorAll('input[type=checkbox][name="'+n+'"]')),v=b.filter(function(x){return x.checked}).map(function(x){return x.value});
-    if(!v.length)return;var h=f.querySelector('input[data-join="'+n+'"]')||f.appendChild(Object.assign(document.createElement('input'),{type:'hidden'}));
-    h.setAttribute('data-join',n);h.name=n;h.value=v.join(' + ');b.forEach(function(x){x.disabled=true});
-    setTimeout(function(){b.forEach(function(x){x.disabled=false})},0);
+/* Two safe roads for every answer (Dec 27 2026, FormSubmit went down): 1) our own Google store, encrypted here first, so only Marcus's assistant can open it; 2) the FormSubmit email. One success is enough. */
+(function(){
+  var f=document.querySelector('form'),STORE='https://script.google.com/macros/s/AKfycbzzu1jXVtwDuHyBThe62Ipc10UzBJkDQDACGZfe5oEF9jXIUl3qtGjbJD2c3IW_q4EjKQ/exec',PUB='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvmGAYV+VRuRV3zOOd2ua0AH0sRQ8DUc1AqbajEEcz6cfjCZ9Y3EIeOQVVRAMZm+/S6C9ajv4ii8me0188XtW8XudeUiTtkCFd4Y18Rx+EAkEm8YW14rzvkVIfra/1/kqcr2+AEKyHbOSnO+DMtJh9YkP1faDxKw01VN+ZKr+8Jy4LlOiKNs0frv/O9kG4PkQkCyp1ZzTFyh1HZy6QU3MVLkxhQPJlm8HAwVE2K/VOCiTrRMYylyxw7oG164X8MdADuF91t2fzVYW4q055h9J5heQCJw0Pwq/5PKqz4+T7ByQbiz3QZf5NTedm420aph2GXq8o6Wb+fpm3NppVYV+TQIDAQAB';
+  var bin=function(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})},b64=function(a){var s='';new Uint8Array(a).forEach(function(x){s+=String.fromCharCode(x)});return btoa(s)};
+  function limit(p,ms){return Promise.race([p,new Promise(function(_,n){setTimeout(function(){n(new Error('slow'))},ms)})])}
+  async function lock(o){
+    var k=await crypto.subtle.importKey('spki',bin(PUB),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']),a=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']),iv=crypto.getRandomValues(new Uint8Array(12));
+    return{t:Date.now(),k:b64(await crypto.subtle.encrypt({name:'RSA-OAEP'},k,await crypto.subtle.exportKey('raw',a))),iv:b64(iv),d:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},a,new TextEncoder().encode(JSON.stringify(o))))};
+  }
+  async function store(o){
+    var row=await lock(o);
+    for(var n=0;n<3;n++){
+      var j=await(await fetch(STORE+'?key=training-answers&cb='+Date.now())).json(),l=Array.isArray(j)?j:(j&&Array.isArray(j.value)?j.value:[]);
+      if(l.some(function(x){return x.d===row.d}))return true;
+      await fetch(STORE,{method:'POST',body:JSON.stringify({key:'training-answers',value:l.concat(row).slice(-500)})});
+    }
+    var z=await(await fetch(STORE+'?key=training-answers&cb='+Date.now())).json(),y=Array.isArray(z)?z:(z&&z.value)||[];
+    if(!y.some(function(x){return x.d===row.d}))throw 0;return true;
+  }
+  function mail(o){return fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()}).then(function(r){if(String(r.success)!=='true')throw 0;return true})}
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();var o={},b=f.querySelector('button,[type=submit]'),t=b.textContent;
+    new FormData(f).forEach(function(v,k){if(k!=='_next'&&v!=='')o[k]=o[k]?o[k]+' + '+v:v});if(o._honey)return;
+    b.disabled=true;b.textContent='Sending...';
+    var S=limit(store(o),25000),M=limit(mail(o),25000);M.catch(function(){});S.catch(function(){});var ok=await Promise.any([S,M]).catch(function(){return false});
+    if(ok){await Promise.race([Promise.allSettled([S,M]),new Promise(function(r){setTimeout(r,8000)})]);location.href=(f.querySelector('[name=_next]')||{}).value||'thanks.html';return}
+    b.disabled=false;b.textContent=t;var m=document.getElementById('fm')||f.appendChild(Object.assign(document.createElement('p'),{id:'fm'}));
+    var txt=Object.keys(o).filter(function(k){return k[0]!=='_'}).map(function(k){return k.replace('_',' ')+': '+o[k]}).join('\n');
+    m.textContent='That did not go through. Your answers are still here. ';var a=document.createElement('a');a.href='mailto:earthharmonysoundhealing@gmail.com?subject='+encodeURIComponent('Sound training answers')+'&body='+encodeURIComponent(txt);a.textContent='Tap to send them by email instead';m.appendChild(a);
   });
-});
+})();
 </script>
 </body></html>
