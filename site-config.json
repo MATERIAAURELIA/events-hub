@@ -1819,7 +1819,8 @@
       "spots": 5,
       "capacity": 8,
       "isNew": true,
-      "booking": "https://EarthHarmony.as.me/?appointmentType=101626020"
+      "booking": "https://EarthHarmony.as.me/?appointmentType=101626020",
+      "reminderHeader": "photos/primal-pulse-marcus-didge.jpg"
     },
     {
       "type": "deep-gong",
@@ -1883,7 +1884,8 @@
       "spots": 8,
       "capacity": 8,
       "isNew": true,
-      "booking": "https://EarthHarmony.as.me/?appointmentType=101626540"
+      "booking": "https://EarthHarmony.as.me/?appointmentType=101626540",
+      "reminderHeader": "photos/healing-ancestral-heart-ancestors-sq.jpg"
     },
     {
       "id": "ev-jan2-mym",
