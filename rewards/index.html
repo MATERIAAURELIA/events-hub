@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Journey Rewards | Earth Harmony Sound &amp; Wellness</title>
+<meta name="description" content="Our thank-you for tending your journey. Collect drops, fill your bottle, and the next journey is our gift.">
+<meta name="theme-color" content="#0b1822">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Earth Harmony Sound &amp; Wellness">
+<meta property="og:title" content="Journey Rewards">
+<meta property="og:description" content="Our thank-you for tending your journey. Collect drops, fill your bottle, and the next journey is our gift.">
+<!-- Share images need a full web address. This one assumes the page is published at events-hub/rewards/. Change it if the folder differs. -->
+<meta property="og:image" content="https://events.earthharmonysoundwellness.com/rewards/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Journey Rewards: seven travellers drawn in gold on a night sky">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Cormorant+Infant:wght@600;700&family=Mulish:wght@400;600;700&display=swap">
+<style>
+:root{--night:#0b1822;--mid:#0f1f2b;--river:#1d3a40;--cream:#f0e3c4;--text:#e8d5a8;--gold:#dcc08a;--soft:#cfc6b0;--line:rgba(220,192,138,.24);
+ --serif:"Cormorant Garamond",Georgia,serif;--sans:Mulish,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--soft);font:400 17px/1.6 var(--sans);overflow-wrap:break-word;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='620' height='760' fill='%23f6e3b4'%3E%3Cg opacity='.3'%3E%3Ccircle cx='220' cy='180' r='1.3'/%3E%3Ccircle cx='410' cy='60' r='1'/%3E%3Ccircle cx='580' cy='430' r='1.4'/%3E%3Ccircle cx='120' cy='420' r='1.1'/%3E%3Ccircle cx='450' cy='690' r='1.3'/%3E%3Ccircle cx='40' cy='660' r='1'/%3E%3Ccircle cx='280' cy='330' r='1'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(180deg,var(--night),var(--mid) 30%,var(--river) 88%,#2c4a45)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid #ffe6b4;outline-offset:4px;border-radius:6px}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+nav{display:flex;justify-content:space-between;gap:16px;padding-top:12px!important}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:15px;text-decoration:none;color:var(--gold)}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+
+h1,h2,h3{font-family:var(--serif);color:var(--cream);font-weight:600;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(45px,12.4vw,76px)}
+h2{font-size:clamp(38px,10vw,58px)}
+h3{font-size:clamp(33px,8.6vw,44px)}
+h1 span,h2 span,.nb{white-space:nowrap}
+h1 span{display:block}
+.n{font-family:"Cormorant Infant","Cormorant Garamond",serif;font-variant-numeric:lining-nums}
+.kick{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.2;color:var(--gold);margin:0 0 12px}
+.lead{font-size:18px;margin:18px 0 0;text-wrap:pretty}
+section{padding:46px 0;text-align:center}
+.star{width:min(330px,80%);margin:26px auto 30px;display:block}
+
+/* opening + film */
+.open{padding-top:20px}
+.seven{width:min(620px,calc(100% + 24px));max-width:none;margin:14px auto 10px;position:relative;left:50%;transform:translateX(-50%)}
+.film{position:relative;margin:36px auto 0;width:min(340px,100%,calc(86svh*9/16));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0b1822;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.film video{width:100%;height:100%;display:block;object-fit:cover;background:#0b1822}
+.play{position:absolute;inset:0;width:100%;border:0;padding:0 0 12%;background:none;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;-webkit-tap-highlight-color:transparent}
+.play[hidden]{display:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:99px;font:700 16px/1.2 var(--sans);text-decoration:none}
+.play .pill{background:#d2a44e;color:#0e1522;transition:background .2s,transform .16s}
+.play:active .pill{transform:scale(.97)}
+.len{font-size:15px;margin:14px 0 0}
+
+/* the bottle */
+.bottle{position:relative;width:min(236px,58vw);margin:26px auto 4px;aspect-ratio:420/600}
+.bottle img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease}
+.bottle img.on{opacity:1}
+.sum{list-style:none;margin:0;padding:0;font-family:var(--serif);font-weight:600;color:var(--cream);font-size:clamp(29px,7.7vw,40px);line-height:1.2}
+.sum li+li{margin-top:2px}
+.sum .eq{color:var(--gold)}
+.each{font-family:var(--serif);font-weight:600;font-size:clamp(25px,6.6vw,32px);line-height:1.25;color:var(--text);margin:18px 0 0}
+.lotus{width:min(440px,100%);margin:20px auto -6px}
+
+/* the gate */
+.trav{width:auto;height:270px;margin:0 auto 20px}
+.gate{position:relative;width:min(470px,calc(100% + 16px));left:50%;transform:translateX(-50%);margin-top:24px;container-type:inline-size}
+.gate ul{position:absolute;left:18%;right:18%;top:29%;list-style:none;margin:0;padding:0;font:700 6.1cqw/1.24 var(--serif);color:var(--cream);text-shadow:0 1px 8px #07121a,0 0 3px #07121a}
+.gate li{white-space:nowrap}
+.gate .lab{width:33cqw;height:33cqw;margin:2.4cqw auto 3cqw;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--gold);background:rgba(13,27,38,.6);display:grid;place-content:center;line-height:1.05;font-size:5.8cqw}
+.gate .long{font-size:5.05cqw;line-height:1.45}
+.gate .more{font-style:italic;font-weight:600}
+
+/* the two lists */
+.rows{list-style:none;margin:22px auto 0;padding:0;max-width:500px;text-align:left}
+.rows li{display:grid;grid-template-columns:72px 1fr 76px;gap:14px;align-items:center;padding:14px 0;min-height:112px}
+.rows li+li{border-top:1px solid var(--line)}
+.rows b{text-wrap:balance;display:block;font:700 26px/1.08 var(--serif);color:var(--cream)}
+.rows small{display:block;font-size:15px;line-height:1.35;margin-top:5px;color:var(--soft)}
+.rows .ic{width:72px;height:72px;object-fit:contain}
+.rows .bt{width:62px;height:auto;margin:auto}
+.drop{position:relative;text-align:center;font-size:15px;line-height:1.2;color:var(--gold);font-weight:600}
+.drop img{width:66px;margin:0 auto -5px}
+.drop i{position:absolute;left:0;right:0;top:33px;font:700 25px/1 "Cormorant Infant",serif;font-variant-numeric:lining-nums;color:#160f14}
+.cost{text-align:center;font-size:15px;line-height:1.2;font-weight:600;color:var(--gold)}
+.cost .n{display:block;font-size:38px;line-height:1;color:var(--cream)}
+.soon{font:italic 600 20px/1.05 var(--serif);color:var(--gold);text-align:center}
+
+.second{margin-top:64px}
+
+/* friends */
+.pair{margin-top:20px}
+.pair img{width:min(400px,100%);margin:10px auto 6px}
+.pair p{margin:8px auto 0;max-width:30em;text-wrap:balance}
+.pair .say{font:600 27px/1.2 var(--serif);color:var(--cream)}
+.pair .or{font:italic 600 44px/1 var(--serif);color:var(--gold);margin:44px 0 34px}
+.see .bt{width:112px;margin:0 auto 14px}
+.see p,.home p{max-width:31em;margin:16px auto 0;text-wrap:pretty}
+.mail{display:inline-block;padding:11px 0;font-weight:600;font-size:clamp(15px,4.3vw,17px);text-underline-offset:5px;text-decoration-thickness:1px}
+.fine{font-size:15px}
+.quiet{border:1.5px solid var(--gold);color:var(--cream);margin-top:30px;transition:background .2s}
+footer{padding:4px 0 44px;text-align:center;font-size:15px}
+@media (hover:hover){.quiet:hover{background:rgba(220,192,138,.14)}.play:hover .pill{background:#e3ba68}}
+
+@media (min-width:860px){
+ section{padding:70px 0}
+ nav{padding-top:20px!important}
+ .two{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+ .open .two{grid-template-columns:1.32fr .9fr;gap:64px}
+ .film{margin-top:0;width:min(370px,100%,calc(88svh*9/16))}
+ .top{align-items:start!important}.second{margin-top:0}
+ .bottle{width:290px}
+ .lead{font-size:20px}
+ .pair{gap:56px;grid-template-columns:1fr auto 1fr!important;align-items:start!important;margin-top:34px}
+ .pair .or{align-self:center;margin:0}
+ .rows{max-width:none}
+}
+/* phone on its side */
+@media (max-height:480px) and (orientation:landscape){
+ section{padding:32px 0}
+ .film{width:calc(90svh*9/16)}
+ .play{padding-bottom:9%}
+ .play .pill{min-height:44px;padding:9px 18px;font-size:15px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Earth Harmony">
+  <a href="https://www.earthharmonysoundwellness.com/">&larr;&nbsp;Earth Harmony</a>
+  <a href="https://events.earthharmonysoundwellness.com/">Events</a>
+</nav>
+<main class="wrap">
+
+<section class="open">
+  <div class="two">
+    <div>
+      <p class="kick">Journey Rewards Program</p>
+      <h1><span>You answered</span> <span>the call.</span></h1>
+      <img class="seven" src="img/seven.webp" width="1080" height="525" alt="Seven travellers standing together, drawn in gold line">
+      <h2>And we are <span>grateful.</span></h2>
+      <p class="lead">Journey Rewards is our thank-you <span class="nb">for tending your journey.</span></p>
+    </div>
+    <div>
+      <div class="film">
+        <video id="film" src="journey-rewards.mp4" poster="img/poster.jpg" preload="none" playsinline controls aria-label="Journey Rewards, a short film"></video>
+        <button class="play" id="play" type="button" hidden><span class="pill"><svg width="15" height="17" viewBox="0 0 15 17" aria-hidden="true"><path d="M1 1.6v13.8a.8.8 0 0 0 1.2.7l11.6-6.9a.8.8 0 0 0 0-1.4L2.2.9A.8.8 0 0 0 1 1.6z" fill="currentColor"/></svg>Play with sound</span></button>
+      </div>
+      <p class="len">A minute and a half</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>You journey to bring <span>back the elixir</span></h2>
+  <p class="lead" style="max-width:34em;margin:14px auto 34px;text-align:center;text-wrap:balance">In the hero’s journey, the hero returns with the elixir, to give back and share with their community and circle.</p>
+  <div class="two">
+    <div>
+      <p class="each">Every home studio journey<br>= <span class="n">10</span> drops</p>
+      <div class="bottle" id="bottle" role="img" aria-label="A glass bottle filled with five colours, one for each journey">
+        <img src="img/bottle0.webp" alt=""><img src="img/bottle1.webp" alt=""><img src="img/bottle2.webp" alt=""><img src="img/bottle3.webp" alt=""><img src="img/bottle4.webp" alt=""><img class="on" src="img/bottle5.webp" alt="">
+      </div>
+      <ul class="sum">
+        <li><span class="n">5</span> journeys</li>
+        <li><span class="eq">=</span> <span class="n">50</span> drops</li>
+        <li><span class="eq">=</span> a full bottle</li>
+      </ul>
+    </div>
+    <div>
+      <img class="lotus" src="img/lotus.webp" width="900" height="933" loading="lazy" alt="A lotus opening in a singing bowl, five coloured drops above it">
+      <h3>The next one <span class="nb">is our gift</span></h3>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="two">
+    <div>
+      <img class="trav" src="img/trav.webp" width="320" height="720" loading="lazy" alt="The Traveller, drawn in gold line">
+      <p class="kick">After <span class="n">3</span> journeys</p>
+      <h2>The Seeker becomes <span>a Traveller</span></h2>
+      <p class="lead">Special community events <span class="nb">unlock for you.</span></p>
+    </div>
+    <div class="gate">
+      <img src="img/gate.webp" width="1000" height="1204" loading="lazy" alt="An open gate with warm light on the horizon">
+      <ul>
+        <li>Song Circle</li>
+        <li class="lab">Sound<br>Mentorship<br>L.A.B.</li>
+        <li>Move Your Mythology</li>
+        <li>Deep Listening Network</li>
+        <li class="long">Laughter is the Best Medicine</li>
+        <li class="more">and more</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="two top">
+    <div>
+      <h2>Ways to collect</h2>
+      <ul class="rows">
+        <li><img class="ic" src="img/gong.webp" alt=""><div><b>Signature Journey</b><small>at our home studio</small></div><div class="drop"><img src="img/drop0.webp" alt=""><i>10</i>drops</div></li>
+        <li><img class="ic" src="img/drum.webp" alt=""><div><b>Pulse of Life Drum Circle</b></div><div class="drop"><img src="img/drop1.webp" alt=""><i>5</i>drops</div></li>
+        <li><img class="ic" src="img/circle.webp" alt=""><div><b>Community Class</b></div><div class="drop"><img src="img/drop2.webp" alt=""><i>5</i>drops</div></li>
+        <li><img class="ic" src="img/friends.webp" alt=""><div><b>Refer a friend</b></div><div class="drop"><img src="img/drop3.webp" alt=""><i>5</i>drops</div></li>
+        <li><img class="ic" src="img/sun.webp" alt=""><div><b>Daily Challenges</b></div><div class="soon">coming soon</div></li>
+      </ul>
+    </div>
+    <div class="second">
+      <h2>Choose your gift</h2>
+      <ul class="rows">
+        <li><img class="bt" src="img/bottle5.webp" alt=""><div><b>Signature Journey</b><small>a full bottle</small></div><div class="cost"><span class="n">50</span>drops</div></li>
+        <li><img class="bt" src="img/bottlehalf.webp" alt=""><div><b>Pulse of Life <span class="nb">or Community</span> Class</b><small>half a bottle</small></div><div class="cost"><span class="n">25</span>drops</div></li>
+        <li><img class="ic" src="img/phones.webp" alt=""><div><b>Meditations, recordings, courses</b></div><div class="soon">coming soon</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="see">
+  <img class="bt" src="img/bottle3.webp" width="420" height="600" loading="lazy" alt="">
+  <h2>Where do I see <span>my drops?</span></h2>
+  <p>After each journey, your thank-you email shows your bottle and how full it is. <span class="nb">There is no login.</span></p>
+  <p>You can also <a href="mailto:earthharmonysoundhealing@gmail.com?subject=My%20drops">message us</a> any time.</p>
+</section>
+
+<section>
+  <h2>Sharing is caring</h2>
+  <div class="two pair">
+    <div>
+      <h3>Gift a friend</h3>
+      <img src="img/gift2.webp" width="800" height="782" loading="lazy" alt="You and a friend, seated side by side in one circle. Both sets of 10 drops are above you.">
+      <p class="say">You buy both seats. <span class="nb">Both seats’ drops</span> <span class="nb">come to you.</span></p>
+      <p>Each paid your own way? Message us <span class="nb">and we’ll split the drops.</span></p>
+    </div>
+    <p class="or">or</p>
+    <div>
+      <h3>Refer a friend</h3>
+      <img src="img/refer.webp" width="960" height="764" loading="lazy" alt="Two circles meeting, you in one and a friend in the other. 5 drops for you, 15% for your friend.">
+      <p class="say"><span class="nb">They book their own.</span> <span class="nb">You get <span class="n">5</span> drops.</span></p>
+      <p class="say">They get <span class="n">15%</span> off <span class="nb">their first night.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="home">
+  <h2>You’re already <span>enrolled</span></h2>
+  <p class="lead">If you have journeyed with us before, <span class="nb">your first drops are</span> <span class="nb">already waiting.</span></p>
+  <p>Message us for more details.<br><a class="mail" href="mailto:earthharmonysoundhealing@gmail.com?subject=Journey%20Rewards">earthharmonysoundhealing@gmail.com</a></p>
+  <p class="fine">Partner studio events <span class="nb">don’t collect drops yet.</span></p>
+  <a class="pill quiet" href="https://events.earthharmonysoundwellness.com/">See upcoming journeys</a>
+</section>
+</main>
+<footer class="wrap">Earth Harmony Sound &amp; Wellness</footer>
+
+<script>
+(function(){
+  // film: tap to play with sound; the poster returns when it ends
+  var v=document.getElementById('film'),b=document.getElementById('play');
+  function rest(){v.controls=false;b.hidden=false}
+  rest();
+  b.addEventListener('click',function(){b.hidden=true;v.controls=true;v.muted=false;var p=v.play();if(p)p.catch(rest);v.focus({preventScroll:true})});
+  v.addEventListener('ended',function(){if(document.fullscreenElement)document.exitFullscreen();v.load();rest()});
+
+  // bottle: fills one journey at a time, once, when it comes into view
+  var box=document.getElementById('bottle'),im=box.querySelectorAll('img');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  function show(n){for(var i=0;i<im.length;i++)im[i].classList.toggle('on',i===n)}
+  show(0);
+  var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();var n=0,t=setInterval(function(){show(++n);if(n===5)clearInterval(t)},800)},{threshold:.5});
+  o.observe(box);
+})();
+</script>
+</body>
+</html>
