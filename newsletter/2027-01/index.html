@@ -110,7 +110,7 @@ html.phone body{display:block;position:fixed;inset:0;height:auto;padding:0;overf
 .ph-p img.rg.sq{border-radius:8px}.ph-p.duo img.rg:first-child{left:26%}.ph-p.duo img.rg:last-child{left:74%}
 .ph-t{flex:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:calc(7px*var(--s))}
 .row>.ph-t{flex:1 1 0;min-width:0}
-.ph-l p,.ph-l h2{white-space:pre-line;text-wrap:balance;overflow-wrap:break-word;width:100%;flex:none}
+.ph-l p,.ph-l h2{white-space:pre-line;text-wrap:balance;overflow-wrap:normal;word-break:keep-all;width:100%;flex:none}
 .ph-w{font:italic 400 max(23px,calc(31px*var(--s)))/1.1 'IM Fell English',serif;color:#3b2612}
 .ph-g{font:italic 400 max(16px,calc(20px*var(--s)))/1.28 'IM Fell English',serif}
 .ph-h{font:400 max(19px,calc(26px*var(--s)))/1.14 'IM Fell English SC',serif}
@@ -175,6 +175,9 @@ button.snd[aria-pressed=false]::after{content:"";position:absolute;left:24%;righ
 .ph-st>.ph-hf{backface-visibility:hidden;-webkit-backface-visibility:hidden}.ph-st>.bk{transform:rotateY(180deg)}
 .ph-sh{position:absolute;inset:0;z-index:3;opacity:0;background:linear-gradient(90deg,#1c0f04cc,#3b230f55 45%,#3b230f22)}.ph-sh.l{background:linear-gradient(270deg,#1c0f04cc,#3b230f55 45%,#3b230f22)}
 
+
+/* Dec 30: small phones sideways: smaller titles instead of split words (Eagle Eye) */
+@media (max-width:760px) and (orientation:landscape){.row .ph-h{font-size:clamp(14.5px,2.25vw,17.5px)!important;line-height:1.15}.row .ph-d{font-size:15px!important}}
 </style></head><body>
 <main class="stage"><div class="book" id="book"><div class="shade"></div><div class="board"></div><div class="edgeR"></div><div class="edgeB"></div><div class="spine"></div></div></main>
 <nav class="nav"><button id="snd" aria-pressed="true" aria-label="Sound" style="min-width:46px;padding:0">♪</button><button id="prev">Back</button><span id="at" aria-live="polite"></span><button id="next">Open</button><button id="mus">♪ Open with music</button></nav>
@@ -202,7 +205,7 @@ const LAY={"4Lspark1": {"x": 4.2297991301557145, "y": 16.760657440676134, "s": 0
 const MUSIC=(()=>{let a,gain,ac,tm,lv=0;const TOP=.5,subs=[],M={on:false};let quiet=false,tapped=false,ctx;['pointerdown','touchend','keydown','click'].forEach(e=>addEventListener(e,()=>tapped=true,{capture:true,passive:true}));
 const box=()=>ctx=ctx||new(window.AudioContext||webkitAudioContext)();
 // the desktop book's paper brush, shorter and softer. Only after a tap; silent once the reader turned the ♪ off.
-M.paper=()=>{if(!tapped||quiet)return;try{const c=box();c.resume();const n=c.sampleRate*.46|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const t=i/n;l=l*.55+(Math.random()*2-1)*.45;d[i]=l*Math.pow(Math.sin(Math.PI*Math.pow(t,.6)),2)*(.55+.45*Math.sin(t*38+Math.random()*.6))}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(1500,c.currentTime);f.frequency.linearRampToValueAtTime(3400,c.currentTime+.4);g.gain.value=.24;s.connect(f);f.connect(g);g.connect(c.destination);s.start();M.papers=(M.papers||0)+1}catch(e){}};
+M.paper=()=>{if(!tapped||quiet)return;try{const c=box();c.resume();const n=c.sampleRate*.46|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const t=i/n;l=l*.55+(Math.random()*2-1)*.45;d[i]=l*Math.pow(Math.sin(Math.PI*Math.pow(t,.6)),2)*(.55+.45*Math.sin(t*38+Math.random()*.6))}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(900,c.currentTime);f.frequency.linearRampToValueAtTime(2200,c.currentTime+.4);g.gain.value=0.084;s.connect(f);f.connect(g);g.connect(c.destination);s.start();M.papers=(M.papers||0)+1}catch(e){}};
 const tell=()=>{document.body.classList.toggle('playing',M.on);subs.forEach(f=>f())};
 const level=v=>{lv=v;if(gain)gain.gain.value=v;else a.volume=v};
 const glide=(to,ms,end)=>{clearInterval(tm);const from=lv,t0=performance.now();tm=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/ms);level(from+(to-from)*q);if(q===1){clearInterval(tm);end&&end()}},40)};
