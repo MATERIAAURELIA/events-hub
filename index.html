@@ -661,7 +661,7 @@ var SyncStore={
   </div>
 
   <div class="section-label">Upcoming Sound Offerings</div>
-  <a href="newsletter/2026-12/?utm_source=hub-button" data-gc="hub-mythic-button" style="display:block;max-width:420px;margin:6px auto 18px;padding:16px 20px;border-radius:999px;background:#f2b632;color:#1b1a2e;font:700 18px/1.2 'Mulish',sans-serif;letter-spacing:.06em;text-align:center;text-decoration:none;box-shadow:0 0 22px #f2b63280">&#10022; USE MYTHIC MODE &#10022;<span style="display:block;font-weight:500;font-size:13px;letter-spacing:0;margin-top:3px">See December as a trail map</span></a>
+  <a href="newsletter/2027-01/?utm_source=hub-button" data-gc="hub-mythic-button" style="display:block;max-width:420px;margin:6px auto 18px;padding:16px 20px;border-radius:999px;background:#f2b632;color:#1b1a2e;font:700 18px/1.2 'Mulish',sans-serif;letter-spacing:.06em;text-align:center;text-decoration:none;box-shadow:0 0 22px #f2b63280">&#10022; USE MYTHIC MODE &#10022;<span style="display:block;font-weight:500;font-size:13px;letter-spacing:0;margin-top:3px">See January as a Story</span></a>
   <div class="filters" id="filters"></div>
   <div class="sort-row" id="sort-row">
     <button class="sort-btn active" data-sort="date">📅 Date</button>
@@ -689,13 +689,11 @@ var SyncStore={
   <div id="resources-list" style="display:none;"></div>
 
   <!-- Journey Rewards (Marcus, Dec 30) -->
-  <a id="hub-rewards" href="rewards/?utm_source=hub" data-gc="Hub Journey Rewards" style="display:flex;align-items:center;gap:14px;max-width:520px;margin:6px auto 14px;padding:14px 16px;border:1px solid rgba(210,164,78,.45);border-radius:16px;background:rgba(20,26,44,.85);text-decoration:none;color:#f3e7cf">
-    <img src="rewards/img/bottle-strip.webp" alt="A glass bottle filling with five colours" style="width:96px;height:96px;object-fit:contain;flex:none">
-    <span style="text-align:left;line-height:1.35">
-      <span style="display:block;font-family:var(--heading-font);font-size:1.15rem;color:#d2a44e">Journey Rewards</span>
-      <span style="display:block;font-size:.9rem;color:#f3e7cf;margin:2px 0 8px">Every journey fills your bottle.</span>
-      <span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#d2a44e;color:#1a130c;font-weight:700;font-size:.8rem">See how it works →</span>
-    </span>
+  <a id="hub-rewards" href="rewards/?utm_source=hub" data-gc="Hub Journey Rewards" style="display:block;max-width:520px;margin:6px auto 14px;padding:16px 16px 18px;border:1px solid rgba(210,164,78,.45);border-radius:16px;background:rgba(20,26,44,.85);text-decoration:none;color:#f3e7cf;text-align:center">
+    <img src="rewards/img/seven-strip.webp" alt="Seven travellers drawn in gold" style="width:100%;max-width:400px;height:auto;display:block;margin:0 auto 10px">
+    <span style="display:block;font-family:var(--heading-font);font-size:1.25rem;color:#d2a44e">Journey Rewards</span>
+    <span style="display:block;font-size:.95rem;color:#f3e7cf;margin:3px 0 11px">A thank-you for tending your journey.</span>
+    <span style="display:inline-block;padding:8px 18px;border-radius:999px;background:#d2a44e;color:#1a130c;font-weight:700;font-size:.85rem">See how it works →</span>
   </a>
   <!-- Gift of Sound (Marcus, Nov 24): gift cards at the bottom of the hub -->
   <a id="hub-gift" href="gift/?utm_source=hub-bottom" data-gc="Hub gift card" style="display:flex;align-items:center;gap:14px;max-width:520px;margin:6px auto 22px;padding:14px 16px;border:1px solid rgba(210,164,78,.45);border-radius:16px;background:rgba(20,26,44,.85);text-decoration:none;color:#f3e7cf">
@@ -823,9 +821,10 @@ let SITE={}, EVENT_TYPES={}, VENUES={}, EVENTS=[], RESOURCES=[], TOP_LINKS=[], S
 
 async function loadConfig(){
   try {
-    const res = await fetch('site-config.json?v='+Date.now());
-    if(!res.ok) throw new Error('HTTP '+res.status);
-    const cfg = await res.json();
+    // Dec 30 2026: one failed read (e.g. while the site is being updated) used to leave the page empty. Try again before giving up.
+    let cfg=null, last;
+    for(let t=0;t<5&&!cfg;t++){ try{ const res = await fetch('site-config.json?v='+Date.now()); if(!res.ok) throw new Error('HTTP '+res.status); cfg = await res.json(); }catch(e){ last=e; await new Promise(r=>setTimeout(r,700*(t+1))); } }
+    if(!cfg) throw last;
     SITE = cfg.site || {};
     EVENT_TYPES = cfg.eventTypes || {};
     VENUES = cfg.venues || {};
@@ -845,7 +844,7 @@ async function loadConfig(){
       applySettings(DESIGN);
     }
     applySiteConfig();
-  } catch(e){ console.error('Config load failed',e); alert('Config load error: '+e.message); }
+  } catch(e){ console.error('Config load failed',e); const v=document.getElementById('view-list'); if(v) v.innerHTML='<p style="text-align:center;padding:26px 16px;font-size:1.05rem">The events did not load. <a href="'+location.pathname+'" style="color:#d2a44e;font-weight:700">Tap to try again</a></p>'; }
 }
 
 const SOCIAL_ICONS = {
