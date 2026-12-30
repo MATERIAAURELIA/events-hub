@@ -95,9 +95,9 @@ html.phone body{display:block;position:fixed;inset:0;height:auto;padding:0;overf
 .ph-v.on{visibility:visible;opacity:1;transition:opacity .38s ease}
 .ph-l{position:relative;flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:12px 16px;gap:calc(7px*var(--s));color:#4a2f12;border-radius:7px;background:#ead9b3 radial-gradient(90% 70% at 50% 45%,#f5e9cb,#e6d3a5 78%,#ccb27b)}
 .wide .ph-l{padding:9px 14px}
-.wide .ph-l.two{border-radius:7px 0 0 7px}.wide .ph-l.two+.ph-l{border-radius:0 7px 7px 0}
+.wide .ph-l.two{border-radius:7px 0 0 7px}.wide .ph-l.twr{border-radius:0 7px 7px 0}
 .wide .ph-l.two{background-image:linear-gradient(270deg,#5b3d1a55,#0000 11%),radial-gradient(90% 70% at 50% 45%,#f5e9cb,#e6d3a5 78%,#ccb27b)}
-.wide .ph-l.two+.ph-l{background-image:linear-gradient(90deg,#5b3d1a66,#0000 11%),radial-gradient(90% 70% at 50% 45%,#f5e9cb,#e6d3a5 78%,#ccb27b)}
+.wide .ph-l.twr{background-image:linear-gradient(90deg,#5b3d1a66,#0000 11%),radial-gradient(90% 70% at 50% 45%,#f5e9cb,#e6d3a5 78%,#ccb27b)}
 .ph-l.row{flex-direction:row;gap:10px;padding:9px 8px 9px 22px}
 .row .ph-h{font-size:max(17.5px,calc(25px*var(--s)))}
 .ph-l.roll{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -167,6 +167,13 @@ button.snd[aria-pressed=false]::after{content:"";position:absolute;left:24%;righ
 .ph-r{fill:#d9a44133;transform-origin:24px 21px;transform-box:view-box}
 .ph-turn{position:absolute;z-index:9;left:50%;top:42%;width:230px;margin-left:-115px;padding:24px 16px 20px;border-radius:18px;background:#1c1108;border:1px solid #d9a441;color:#f3dfae;text-align:center;font:400 20px/1.25 'IM Fell English',serif;pointer-events:none;transform:translateY(-50%);animation:phk .25s both}
 .ph-turn .ph-ic{width:120px;height:120px;stroke-width:1.8}.ph-turn .ph-r{animation:pht 2.4s ease-in-out both}@keyframes pht{0%,18%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+/* page turn */
+.now .ph-v{transition:none!important}
+.ph-fx{position:absolute;inset:0;z-index:5;pointer-events:none;perspective:1500px;perspective-origin:50% 45%}
+.ph-hf,.ph-st{position:absolute;top:0}.ph-hf{overflow:hidden}
+.ph-st{transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.ph-st>.ph-hf{backface-visibility:hidden;-webkit-backface-visibility:hidden}.ph-st>.bk{transform:rotateY(180deg)}
+.ph-sh{position:absolute;inset:0;z-index:3;opacity:0;background:linear-gradient(90deg,#1c0f04cc,#3b230f55 45%,#3b230f22)}.ph-sh.l{background:linear-gradient(270deg,#1c0f04cc,#3b230f55 45%,#3b230f22)}
 
 </style></head><body>
 <main class="stage"><div class="book" id="book"><div class="shade"></div><div class="board"></div><div class="edgeR"></div><div class="edgeB"></div><div class="spine"></div></div></main>
@@ -192,16 +199,19 @@ const P=[
 ];
 const LAY={"4Lspark1": {"x": 4.2297991301557145, "y": 16.760657440676134, "s": 0.794}, "4Lh21": {"x": -4.121050254094968, "y": 6.177377309899642, "s": 1}, "4Rline1": {"x": 0.15029745761088975, "y": 70, "s": 0.857}, "4Rring1": {"x": 0.014078449456405073, "y": -16.64881771028177, "s": 1.307, "q": false}, "4Rwhat1": {"x": 0.15817059384871646, "y": -8.738705261448802, "s": 1}, "4Rwhen1": {"x": 1.6554626209995251, "y": -8.25145429827456, "s": 1}, "11Rwhat1": {"x": 0.9970188401075915, "y": 6.827837995259403, "s": 1}, "11Rsub1": {"x": -0.5154937659908344, "y": 6.4480896511554295, "s": 1}, "11Rimg1": {"x": 0.15283414463773443, "y": -0.6165667612077796, "s": 1.383, "q": false}, "11Rwhen1": {"x": -0.28123152966327114, "y": 6.502207044380509, "s": 1}, "11Rline1": {"x": -1.6223544700631918, "y": -9.641426835897306, "s": 1}, "11Rn1": {"x": -1.139249836083117, "y": 16.21599632537791, "s": 1}, "11Lspark1": {"x": 1.74658299555593, "y": 18.843764287667277, "s": 0.672}, "11Lh21": {"x": -2.992346279050225, "y": 6.171617270516911, "s": 0.8}, "5Rimg1": {"x": 0.07174956795295073, "y": -2.8630225445616393, "s": 1.378, "q": false, "f": false}, "5Rwhen1": {"x": 3.03524075816732, "y": 13.41017952223261, "s": 1}, "5Rwhat1": {"x": -1.871664177766566, "y": 0.011928920229297146, "s": 1}, "5Rn1": {"x": 1.3044109400388324, "y": 5.214422865174105, "s": 1}, "5Lh21": {"x": -4.080166732046352, "y": 4.397535927242713, "s": 1}, "9Rwhat1": {"x": -0.5481189850593458, "y": -4.079755291383178, "s": 1}, "6Rimg1": {"x": 0.007792108264347064, "y": -3, "s": 1.2, "q": false}, "6Rn1": {"x": -0.5474071949660186, "y": 15, "s": 1}, "6Rwhat1": {"x": -2.508146718495866, "y": 1.5378214603310698, "s": 1}, "6Rwhen1": {"x": -3.7897437049249687, "y": 0.9859165637936784, "s": 1}, "7Rimg1": {"x": 0.2847836177297208, "y": -4.864426403199711, "s": 1.268}, "9RTmxjdwzq": {"x": 0, "y": 0, "s": 1, "del": 1}, "9Lspark1": {"x": -0.5407733760693015, "y": 14.710733705639656, "s": 0.644, "i": "cut-fan.webp"}, "9Rline1": {"x": -2.0089418883321817, "y": -4.678263942101071, "s": 1}, "9Lh21": {"x": -3.1891436418976142, "y": -0.37818566551842964, "s": 1}, "6Rline1": {"x": -0.6938444696203704, "y": -7, "s": 1}, "7Rn1": {"x": 1.8237488278806913, "y": 1.6044717800505763, "s": 1}, "7Rwhat1": {"x": 0.7571361697356, "y": 1.2829595873769706, "s": 1}, "8Rimg1": {"x": 0.1528349309337687, "y": -3.2888734368660826, "s": 1.151}, "9Rimg1": {"x": -1.067387956931155, "y": -8.205040733460176, "s": 1.2}, "9Rimg2": {"x": -22.888279241786083, "y": -6.4555825687987305, "s": 1.526}, "10Rimg1": {"x": 0.43123641028451565, "y": 0.4100030995608086, "s": 1.135}, "7Lspark1": {"x": -0.2612327298858942, "y": 19.657655769269088, "s": 0.656, "i": "cut-elfsword.webp"}, "10Rn1": {"x": -1.0780995167513698, "y": 4.304422799873231, "s": 1}, "10Rwhat1": {"x": 0.9519103402486545, "y": 4.5515687543169765, "s": 1}, "7Lh21": {"x": -3.7055179311071824, "y": 6.361000550642646, "s": 1}, "9Rn1": {"x": -0.6158942330014079, "y": 17.251986755035606, "s": 0.664}, "9Rwhen1": {"x": 0.9361917489934717, "y": -5.032945640076397, "s": 1}, "4Rn1": {"x": 0.6, "y": 0, "s": 1}, "5Rline1": {"x": 0.08087103117693867, "y": -3.4465826733267564, "s": 1, "room": 1}, "5Lspark1": {"x": -2.9334664944462134, "y": 18.810285717662623, "s": 0.587, "i": "cut-alchemy.webp", "f": true}, "8Rline1": {"x": 2.330905274725839, "y": -8.007512800094066, "s": 1, "room": 1}, "1Lspark1": {"x": 2.733983672968812, "y": 11.804856853942356, "s": 0.964}, "3Lspark1": {"x": 1.0259337698558437, "y": 6.305183081335056, "s": 1}, "6Lh21": {"x": -4.6307728884124, "y": 2.3352743868438353, "s": 1}, "10Lspark1": {"x": 3.197893498165683, "y": 13.831867937000919, "s": 0.716, "i": "cut-kettle.webp", "f": true}, "10RTehdzlfp": {"x": 0, "y": 0, "s": 1, "del": 1}, "10Lh21": {"x": -1, "y": 3, "s": 0.8}, "3Rb1": {"x": 1.7874932347708188, "y": 8.048165258144145, "s": 1}, "3Rp2": {"x": 1.1080758805348778, "y": 4.790326866654215, "s": 1}, "7Rline1": {"x": 0.8536403923268157, "y": -4.341424073202055, "s": 1, "room": 1}, "10Rline1": {"x": 0.5340108797868406, "y": 0.8228932851458728, "s": 1, "room": 1}, "10Rwhen1": {"x": 0.012849214107345481, "y": 3.4220740471388478, "s": 1}, "12Lh21": {"x": -1, "y": 0, "s": 1}, "12Lspark1": {"x": 3.5841990200743696, "y": 3.507321535136788, "s": 1}, "12Rn1": {"x": -1.3377446493036949, "y": 0.9495114284132371, "s": 1}},BW=window.BOOKWORDS={"s4": "Nurture your spark, so it can become all it will be in this New Year's\nsound attunement.", "w11": "Tending the Home Fire", "s11": "help mend and tend the lineages of where your spark originates from...", "s5": "Your outer vision transforms as you intend for the allowing of inner conflicts to find their resolve.", "i1a": "We each come into this world \ncarrying a spark,\na sacred flame,\na lantern.", "i1b": "A unique purpose that’s ours to discover, and uncover as we bring forth \nour gifts we’re meant to share.", "i2a": "For some of us, it’s painfully clear.\nWe know what it is now,\n but not yet fully how\nto see it come to life.", "i2b": "For others, it’s elusive. \nIt might be right under our noses, but our destiny to \nkeep searching the \nends of the world till we find it.", "i3b": "Its twists and turns \nreveal the unexpected gifts, \nblessings and guides.\n\nA humorous reminder,\nto enjoy the view from \nwherever we are.", "xmxjdwzq": "New text", "t9": "Community Classes:\ni. Singing the Body Electric\nii. The Song Circle ", "w9": "Fan Your Flame", "s9": "Rekindle the flame\nCome explore the freedom found in your voice\nand the vitality through sounding the\nSONIC ANATOMY and \ncommunity sounding practice", "w10": "Harnessing the Flame", "s6": "nurture the Earth element to help contain\nthe passionate spontaneous flames \nthat can lead to burn out...", "t6": "The Primordial Pulse:\nA Didgeridoo & Drum\n Sound Journey", "t7": "Stillness & Release:\nPlanetary Gong Immersion", "s7": "The power of the gongs, \nalso hand-hammered, forged in the fire offer their strength to help release that which no longer serves,\n  becoming the stillness that permeates afterwards", "w7": "Forged in the Fire", "t10": "Clearing & Balancing:\nA Vocal-Led\n Journey through \nthe 7 Chakras", "w8": "Many Flames, One Fire", "t5": "Unifying the Opposites:\nHoly Harmonies ", "w5": "Alchemy of Fire", "t8": "Pulse of Life \nDrum Circle & Rhythm Cradle", "s8": "come remember the warmth, joy and power in spontaneous co-creation through rhythm \nand guided community sound healing practice.", "w4": "Protect Your Fire", "w6": "Ground the Fire", "xehdzlfp": "Harnessing the Flame", "c0": "The Tale of A Divine Spark\n\nJanuary Newsletter", "s10": "Wood, fire, earth, metal, water:\nClear what's stagnant\nLet the elements express  through your life in\n balance and harmony\n", "w12": "Share Your Light"},END="\u003cp>“It takes only one candle to light a thousand candles, yet that candle’s light is not dimmed.”\u003c/p>\u003csmall>Zen Saying\u003c/small>\u003ca class=\"n\" href=\"https://events.earthharmonysoundwellness.com/\" target=\"_blank\" rel=\"noopener\">See all January on one page\u003c/a>\u003csmall class=\"cr\">Music: Opening the Way · Marcus Fung\u003c/small>";
 // MUSIC: starts only from a tap. Streams, loops, fades in over 2 s, stops when the page is hidden.
-const MUSIC=(()=>{let a,gain,ac,tm,lv=0;const TOP=.5,subs=[],M={on:false};
+const MUSIC=(()=>{let a,gain,ac,tm,lv=0;const TOP=.5,subs=[],M={on:false};let quiet=false,tapped=false,ctx;['pointerdown','touchend','keydown','click'].forEach(e=>addEventListener(e,()=>tapped=true,{capture:true,passive:true}));
+const box=()=>ctx=ctx||new(window.AudioContext||webkitAudioContext)();
+// the desktop book's paper brush, shorter and softer. Only after a tap; silent once the reader turned the ♪ off.
+M.paper=()=>{if(!tapped||quiet)return;try{const c=box();c.resume();const n=c.sampleRate*.46|0,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const t=i/n;l=l*.55+(Math.random()*2-1)*.45;d[i]=l*Math.pow(Math.sin(Math.PI*Math.pow(t,.6)),2)*(.55+.45*Math.sin(t*38+Math.random()*.6))}const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(1500,c.currentTime);f.frequency.linearRampToValueAtTime(3400,c.currentTime+.4);g.gain.value=.24;s.connect(f);f.connect(g);g.connect(c.destination);s.start();M.papers=(M.papers||0)+1}catch(e){}};
 const tell=()=>{document.body.classList.toggle('playing',M.on);subs.forEach(f=>f())};
 const level=v=>{lv=v;if(gain)gain.gain.value=v;else a.volume=v};
 const glide=(to,ms,end)=>{clearInterval(tm);const from=lv,t0=performance.now();tm=setInterval(()=>{const q=Math.min(1,(performance.now()-t0)/ms);level(from+(to-from)*q);if(q===1){clearInterval(tm);end&&end()}},40)};
-M.play=()=>{if(M.on)return;if(!a){a=new Audio;a.preload='none';a.loop=true;a.src='snd/opening-the-way.m4a';a.volume=.5;
+M.play=()=>{if(M.on)return;quiet=false;if(!a){a=new Audio;a.preload='none';a.loop=true;a.src='snd/opening-the-way.m4a';a.volume=.5;
  // iPhone ignores volume on <audio>: send the same stream through a gain so the fade works there too
- if(a.volume!==.5)try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=new(window.AudioContext||webkitAudioContext)();gain=ac.createGain();ac.createMediaElementSource(a).connect(gain);gain.connect(ac.destination)}catch(e){gain=null}}
+ if(a.volume!==.5)try{if(navigator.audioSession)navigator.audioSession.type='playback';ac=box();gain=ac.createGain();ac.createMediaElementSource(a).connect(gain);gain.connect(ac.destination)}catch(e){gain=null}}
  if(ac)ac.resume();level(0);M.on=true;tell();const p=a.play();if(p)p.then(()=>M.on&&glide(TOP,2000)).catch(()=>M.on&&M.stop(1))};
 M.stop=now=>{if(!M.on)return;M.on=false;tell();if(now){clearInterval(tm);a.pause()}else glide(0,350,()=>a.pause())};
-M.bind=(b,f)=>{b.classList.add('snd');b.setAttribute('aria-label','Music');b.title='Music on or off';const s=()=>{b.setAttribute('aria-pressed',M.on);f&&f()};subs.push(s);s();b.onclick=()=>M.on?M.stop():M.play()};
+M.bind=(b,f)=>{b.classList.add('snd');b.setAttribute('aria-label','Music');b.title='Music on or off';const s=()=>{b.setAttribute('aria-pressed',M.on);f&&f()};subs.push(s);s();b.onclick=()=>{quiet=M.on;M.on?M.stop():M.play()}};
 document.addEventListener('visibilitychange',()=>document.hidden&&M.stop(1));addEventListener('pagehide',()=>M.stop(1));return M})();
 if(!document.documentElement.classList.contains("phone")){
 const book=document.getElementById('book');const WIDE=matchMedia('(min-width:900px),(min-aspect-ratio:23/20)');
@@ -231,7 +241,7 @@ P.forEach((p,k)=>{if(!p.intro)return;S[k].querySelectorAll('.f:not(.b)>p,.f:not(
 const setText=(e,t)=>{if(e.dataset.ink){inkIn(e,t,!!e.querySelector('.w.in'));inkList(+e.dataset.ink)}else e.textContent=t};
 let ink=0,ti,born=0;function write(k){const L=WORDS[k];if(!L||at!==k||ink>=L.length)return;const [w]=L[ink++];w.classList.add('in');const t=w.textContent;ti=setTimeout(()=>write(k),/[.?!]$/.test(t)?620:/,$/.test(t)?320:125)}
 // page turn: a short brush of paper noise
-let ac,on=false;function paper(){if(!on)return;try{ac=ac||new (window.AudioContext||webkitAudioContext)();ac.resume();const n=ac.sampleRate*.62|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){const t=i/n;l=l*.55+(Math.random()*2-1)*.45;d[i]=l*Math.pow(Math.sin(Math.PI*Math.pow(t,.6)),2)*(.55+.45*Math.sin(t*38+Math.random()*.6))}const s=ac.createBufferSource();s.buffer=b;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=.6;f.frequency.setValueAtTime(1500,ac.currentTime);f.frequency.linearRampToValueAtTime(3600,ac.currentTime+.5);const g=ac.createGain();g.gain.value=.5;s.connect(f);f.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+let ac,on=false;function paper(){MUSIC.paper()}
 // each page has its own air: snd/<page>.mp3 (wind, fire, breath...). Missing file = quiet page.
 const AIR=[],bufs={};let cur=null;
 function hush(t=1.6){if(cur){const c=cur;cur=null;c.g.gain.cancelScheduledValues(ac.currentTime);c.g.gain.setTargetAtTime(0,ac.currentTime,t/4);setTimeout(()=>{try{c.s.stop()}catch(e){}},t*1000+400)}}
@@ -276,7 +286,7 @@ const root=el('div');root.id='ph';const bk=el('main','ph-bk'),nav=el('nav','ph-n
 let tt;bT.onclick=()=>{document.querySelectorAll('.ph-turn').forEach(x=>x.remove());const o=el('div','ph-turn');o.innerHTML=svg('ph-ic');o.append(el('p','','Turn your phone sideways'));o.setAttribute('role','status');root.append(o);clearTimeout(tt);tt=setTimeout(()=>o.remove(),2900);
  // Android: full screen and turned by itself. iPhone does not allow it, so there it only shows how.
  const d=document.documentElement,q=screen.orientation;if(d.requestFullscreen&&q&&q.lock)d.requestFullscreen().then(()=>q.lock('landscape')).then(()=>o.remove()).catch(()=>document.fullscreenElement&&document.exitFullscreen())};
-nav.append(bT,bB,bS,no,bX,bM);MUSIC.bind(bS,()=>root.classList.toggle('playing',MUSIC.on));bM.onclick=()=>{MUSIC.play();show(1,0)};root.append(bk,nav);document.body.append(root);
+nav.append(bT,bB,bS,no,bX,bM);MUSIC.bind(bS,()=>root.classList.toggle('playing',MUSIC.on));bM.onclick=()=>{MUSIC.play();go(1)};root.append(bk,nav);document.body.append(root);
 const wide=()=>innerWidth>innerHeight,l_=m=>LAY[m]||{},LAST=P.length-1;
 const plain=h=>{const d=new DOMParser().parseFromString(h.replace(/<br>/g,'\n'),'text/html');return [...d.body.children].map(e=>[e.tagName,e.textContent,e.getAttribute('href')])};
 const word=(e,d)=>(BW[e]!=null?BW[e]:d||'').replace(/&nbsp;/g,' ').replace(/[ \t]*\n[ \t]*/g,'\n').trim().replace(/(\d) (?=[A-Za-z])/g,'$1\u00a0').replace(/([a-z]) (?=\d)/g,'$1\u00a0').replace(/(\w)-(?=[a-z])/g,'$1\u2060-\u2060').replace(/ (?=\S{1,3}$)/,'\u00a0');
@@ -296,12 +306,12 @@ function build(n,h){const p=P[n],w=wide(),v=el('section','ph-v');v.inert=true;
   if(box.children.length)R.append(box);if(w&&box.children.length)R.classList.add('row');
   if(!gone(n+'Rwhen1'))put(t,'ph-d',word('d'+n,p.n[1]));if(!gone(n+'Rwhat1'))put(t,'ph-h',word('t'+n,p.n[2]),'h2');if(!gone(n+'Rsub1'))put(t,'ph-s',word('u'+n,p.n[4]));added(n,t,'R');
   if(!gone(n+'Rn1')){const a=el('a','ph-m',word('n'+n,'More info')||'More info');a.href=NIGHT(p.n[3],n);t.append(a)}R.append(t);
-  if(w){L.classList.add('two');v.append(L,R)}else v.append(h?R:L);
+  if(w){L.classList.add('two');R.classList.add('twr');v.append(L,R)}else v.append(h?R:L);
  }else{const t=el('div','ph-t');let kids;
   if(p.intro){const c={};kids=plain(p.intro);kids.forEach(([g,x],i)=>{g=g.toLowerCase();c[g]=(c[g]||0)+1;if(!gone(n+'R'+g+c[g]))put(t,g==='b'?'ph-b':'ph-i',word('i'+n+'abcdef'[i],x))});}
   else{if(!w&&p.w&&!gone(n+'Lh21'))put(t,'ph-w',word('w'+n,p.w),'h2');plain(END).forEach(([g,x,u])=>{if(g==='A'){if(gone(n+'Rn1'))return;const a=el('a','ph-m',x);a.href=u;a.target='_blank';a.rel='noopener';t.append(a)}else if(/^Music:/.test(x))put(t,'ph-cr',x);else if(!gone(n+(g==='P'?'Rp1':'Rsmall1')))put(t,g==='P'?'ph-i':'ph-d',x)})}
   added(n,t);
-  if(w){if(f)L.append(f);if(p.w&&!gone(n+'Lh21'))put(L,'ph-w',word('w'+n,p.w),'h2');L.classList.add('two');R.append(t);v.append(L,R)}else{if(f)L.append(f);L.append(t);v.append(L)}}
+  if(w){if(f)L.append(f);if(p.w&&!gone(n+'Lh21'))put(L,'ph-w',word('w'+n,p.w),'h2');L.classList.add('two');R.classList.add('twr');R.append(t);v.append(L,R)}else{if(f)L.append(f);L.append(t);v.append(L)}}
  return v}
 // his line breaks stay when every line fits; when a line has to wrap, only the breaks between sentences or new lines stay
 const soft=t=>t.replace(/([^\n.?!:])\n(?=(\S+))/g,(m,a,b)=>/^[a-z&(]/.test(b)&&!/^\w+\.$/.test(b)||/^[A-Z]{3,}$/.test(b)?a+' ':m);
@@ -339,15 +349,38 @@ function lay(v,n,h){if(P[n].cover)fitCover(v);else{v.querySelectorAll('.ph-l').f
 function ink(v,n){if(!P[n].intro||inked.has(n))return;inked.add(n);let i=0;v.querySelectorAll('.ph-i,.ph-b').forEach(e=>{const t=e.textContent;e.textContent='';t.split(/(\s+)/).forEach(x=>{if(!x.trim()){e.append(x);return}const q=el('span','ph-k',x);q.style.animationDelay=(.25+i++*.07)+'s';e.append(q)})})}
 const step=(n,h,d)=>{if(d>0)return h+1<sides(n)?[n,h+1]:n<LAST?[n+1,0]:null;return h>0?[n,h-1]:n>0?[n-1,sides(n-1)-1]:null};
 
-function show(n,h){k=Math.max(0,Math.min(LAST,n));half=h?1:0;const cov=!k;if(root.classList.contains('cov')!==cov){root.classList.toggle('cov',cov);V.forEach(v=>v.remove());V.clear();size=''}const hh=sides(k)>1?half:0,want=[[k,hh]];
+// ONE sheet turns, everything else stays flat. d = 1 on, -1 back. Copies move; the real page waits underneath and is there when the copies go.
+const CALM=matchMedia('(prefers-reduced-motion:reduce)'),MS=620;let fxT=null,fxN=0,fxS,bkA=null;
+const endTurn=()=>{fxN++;clearTimeout(fxS);if(bkA){bkA.cancel();bkA=null}if(fxT){fxT.remove();fxT=null}bk.classList.remove('now');bk.style.opacity=''};
+const flat=(v,W,H,x)=>{const c=v.cloneNode(true);c.classList.remove('on');c.inert=true;c.style.cssText+=`;visibility:visible;opacity:1;transition:none;inset:auto;margin:0;left:${x}px;top:0;width:${W}px;height:${H}px`;c.querySelectorAll('.ph-k').forEach(e=>e.style.animation='none');return c};
+const halfPage=(v,W,H,right,at)=>{const b=el('div','ph-hf');b.style.cssText=`left:${at}px;width:${W/2}px;height:${H}px`;b.append(flat(v,W,H,right?-W/2:0));return b};
+const shade=(b,c)=>{const s=el('div','ph-sh '+c);b.append(s);return s};
+const EASE='cubic-bezier(.42,.03,.28,1)',move=(e,f)=>e.animate(f,{duration:MS,easing:EASE,fill:'both'});
+function sheet(old,now,d){const W=bk.clientWidth,H=bk.clientHeight,T=el('div','ph-fx'),run=[];T.setAttribute('aria-hidden','true');const rot=a=>`rotateY(${a}deg)`,path=a=>d>0?a:a.reverse().map(x=>x.offset!=null?{...x,offset:1-x.offset}:x);
+ if(wide()){const a=d>0?old:now,b=d>0?now:old,s=el('div','ph-st'),rest=halfPage(old,W,H,d<0,d>0?0:W/2),F=halfPage(a,W,H,true,0),B=halfPage(b,W,H,false,0);s.style.cssText=`left:${W/2}px;width:${W/2}px;height:${H}px`;B.classList.add('bk');s.append(F,B);T.append(rest,s);
+  const f=shade(F,'r'),g=shade(B,'l'),u=shade(rest,d>0?'l':'r');run.push(()=>{move(f,path([{opacity:0},{opacity:.75}]));move(g,path([{opacity:.75},{opacity:0}]));move(u,[{opacity:0},{opacity:.6}]);const flip=[{opacity:1},{opacity:1,offset:.5},{opacity:0,offset:.5},{opacity:0}];move(F,path(flip.map(x=>({...x}))));move(B,path(flip.map(x=>({...x,opacity:1-x.opacity}))));return move(s,path([{transform:rot(0)},{transform:rot(-180)}]))})}
+ else{const s=el('div','ph-st');s.style.cssText=`left:0;width:${W}px;height:${H}px`;s.append(flat(d>0?old:now,W,H,0));const f=shade(s,'r');if(d<0)T.append(flat(old,W,H,0));T.append(s);
+  run.push(()=>{move(f,path([{opacity:0},{opacity:.8}]));return move(s,path([{transform:rot(0)},{transform:rot(-104)}]))})}
+ return[T,run[0]]}
+function coverSheet(c,r,old,d){const T=el('div','ph-fx top'),s=el('div','ph-st'),n=c.cloneNode(true);T.setAttribute('aria-hidden','true');const R=root.getBoundingClientRect();s.style.cssText=`left:${r.left-R.left}px;top:${r.top-R.top}px;width:${r.width}px;height:${r.height}px`;n.style.margin=0;s.append(n);T.append(s);
+ return[T,()=>{if(old)move(old,[{opacity:1},{opacity:0}]);else if(wide())bkA=move(bk,[{opacity:0},{opacity:1,offset:.7},{opacity:1}]);const p=[{transform:'rotateY(0deg)'},{transform:'rotateY(-104deg)'}];return move(s,d>0?p:p.reverse())}]}
+const ready=T=>Promise.race([Promise.all([...T.querySelectorAll('img')].map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,280))]);
+function play(T,go,swap,where){const id=++fxN;fxT=T;T.style.visibility='hidden';where.append(T);ready(T).then(()=>{if(id!==fxN)return;swap();T.style.visibility='';const a=go();const z=()=>{if(id===fxN)endTurn()};a.onfinish=z;fxS=setTimeout(z,MS+250)})}
+function show(n,h,d){endTurn();const was=V.get(k+'.'+(sides(k)>1?half:0)),wasCov=!k,oldC=was&&wasCov&&was.firstChild,oldR=was&&(oldC||was).getBoundingClientRect(),turn=d&&was&&!CALM.matches&&was.animate;k=Math.max(0,Math.min(LAST,n));half=h?1:0;const cov=!k;if(root.classList.contains('cov')!==cov){root.classList.toggle('cov',cov);V.forEach(v=>v.remove());V.clear();size=''}const hh=sides(k)>1?half:0,want=[[k,hh]];
  let a=[k,hh];for(let i=0;i<2;i++){a=a&&step(a[0],a[1],1);if(a)want.push(a)}a=step(k,hh,-1);if(a)want.push(a);
  const keys=want.map(x=>x.join('.'));[...V].forEach(([q,v])=>{if(!keys.includes(q)){v.remove();V.delete(q)}});
- want.forEach((x,i)=>{const q=keys[i];if(!V.has(q)){const v=build(x[0],x[1]);V.set(q,v);bk.append(v);lay(v,x[0],x[1])}});size=bk.clientWidth+'x'+bk.clientHeight+wide();
- V.forEach((v,q)=>{const on=q===keys[0];if(on&&!v.classList.contains('on')){void v.offsetWidth;ink(v,k)}v.classList.toggle('on',on);v.inert=!on});
+ want.forEach((x,i)=>{const q=keys[i];if(!V.has(q)){const v=build(x[0],x[1]);v.dataset.q=q;V.set(q,v);bk.append(v);lay(v,x[0],x[1])}});size=bk.clientWidth+'x'+bk.clientHeight+wide();
+ const now=V.get(keys[0]),swap=()=>V.forEach((v,q)=>{const on=q===keys[0];if(on&&!v.classList.contains('on')){void v.offsetWidth;ink(v,k)}v.classList.toggle('on',on);v.inert=!on});
+ V.forEach(v=>v.querySelectorAll('img').forEach(i=>i.decode&&i.decode().catch(()=>{})));
+ if(d<0)inked.add(k);if(d)MUSIC.paper();
+ if(!turn||now===was)swap();
+ else{bk.classList.add('now');if(wasCov){swap();const[T,g]=coverSheet(oldC,oldR,null,1);play(T,g,()=>{},root);T.style.visibility=''}
+  else if(!k){const c=now.firstChild,R=root.getBoundingClientRect(),o=flat(was,oldR.width,oldR.height,0),[T,g]=coverSheet(c,c.getBoundingClientRect(),o,-1);o.style.left=oldR.left-R.left+'px';o.style.top=oldR.top-R.top+'px';T.prepend(o);T.lastChild.style.transform='rotateY(-104deg)';bk.style.opacity=0;swap();play(T,g,()=>{},root);T.style.visibility=''}
+  else{const[T,g]=sheet(was,now,d);if(!V.has(was.dataset.q)){bk.append(was);was.classList.add('on')}play(T,g,()=>{if(!V.has(was.dataset.q))was.remove();swap()},bk)}}
  bB.disabled=!k;bX.disabled=!step(k,hh,1);bB.classList.toggle('hid',!k);bX.textContent=k?'Turn':'Open';
  no.textContent=k?(wide()?k+'/'+LAST:k+' / '+LAST):'';
  try{history.replaceState(null,'',k?'#'+k+(hh?'n':''):location.pathname+location.search)}catch(e){}}
-const go=d=>{const s=step(k,sides(k)>1?half:0,d);if(s)show(s[0],s[1])};
+const go=d=>{const s=step(k,sides(k)>1?half:0,d);if(s)show(s[0],s[1],d)};
 const fromHash=()=>{const m=/^#(\d+)(n?)/.exec(location.hash);show(m?+m[1]:0,m&&m[2]?1:0)};
 bX.onclick=()=>go(1);bB.onclick=()=>go(-1);addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 // swipe = turn; tap right half = on, left half = back. A tap on or near a button never turns the page.
@@ -359,7 +392,7 @@ bk.addEventListener('touchend',e=>{const s=s0;s0=null;if(!s||fingers>1)return;co
  const near=[...bk.querySelectorAll('.ph-v.on a')].some(a=>{const r=a.getBoundingClientRect();return t.clientX>r.left-26&&t.clientX<r.right+26&&t.clientY>r.top-26&&t.clientY<r.bottom+26});if(near)return;
  e.preventDefault();const r=bk.getBoundingClientRect();go(!k||t.clientX>r.left+r.width*.4?1:-1)},{passive:false});
 bk.addEventListener('touchcancel',()=>s0=null);
-const again=()=>{root.classList.toggle('wide',wide());V.forEach(v=>v.remove());V.clear();show(k,half)};
+const again=()=>{endTurn();root.classList.toggle('wide',wide());V.forEach(v=>v.remove());V.clear();show(k,half)};
 let rt;const sized=()=>{const q=bk.clientWidth+'x'+bk.clientHeight+wide();if(q===size||zoomed())return;const first=!V.size;root.classList.toggle('wide',wide());size=bk.clientWidth+'x'+bk.clientHeight+wide();if(!first)again()};
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(sized,120)});addEventListener('hashchange',fromHash);
 sized();fromHash();document.fonts&&Promise.all(['italic 20px "IM Fell English"','20px "IM Fell English"','20px "IM Fell English SC"'].map(f=>document.fonts.load(f))).then(again,()=>{});
