@@ -1584,11 +1584,11 @@ loadConfig().then(()=>{
 </div>
 <script>
 (function(){
-  var HASH='5994471abb01112afcc18159f6cc74b4f511b99806da59b3caf5a9c173cacfc5', KEY='eh-vol-ok';
+  var HASH='05708bb0fb7c351312fafffeb38ca7c14824fb1a910863c641ab253e660b68d7', KEY='eh-vol-ok';
   var qs=new URLSearchParams(location.search), gate=document.getElementById('vol-gate');
   var row=document.getElementById('vol-portal-row'), hl=document.querySelector('.header .home-link');
   if(hl){row.style.margin='8px 0 0';row.style.display='block';hl.parentNode.insertBefore(row,hl.nextSibling);}
-  function ok(){return true} /* gate OFF Oct 29 (Marcus): Brock locked out after Oct 21 pw change */
+  function ok(){try{return localStorage.getItem(KEY)===HASH}catch(e){return false}} /* gate ON again Dec 30 (Marcus); was off since Oct 29 because Brock got locked out: tell the team before changing it */
   function load(){var s=document.createElement('script');s.src='volunteer-board/volunteer.js?v=37';document.body.appendChild(s);document.getElementById('vol-portal-row').style.display='none';}
   function open(){gate.style.display='flex';document.getElementById('vol-gate-err').textContent='';setTimeout(function(){document.getElementById('vol-gate-pw').focus()},50);}
   function enter(){qs.set('volunteer','');location.search=qs.toString().replace('volunteer=','volunteer');}
