@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>The Tale of a Divine Spark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
+<style>
+/* The More Info page of the book. Facts come live from the events hub; picture and words come from the book. */
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:#141019;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(70% 420px at 50% 300px,#ffb75a2e,#0000 72%),linear-gradient(#0a0c17 0,#141019 200px,#2c1c10 520px,#24160c 100%);color:#3a2a17;font:400 20px/1.5 'IM Fell English',Georgia,serif;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+main{max-width:560px;margin:0 auto}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.back{display:flex;width:fit-content;align-items:center;gap:10px;min-height:48px;padding:6px 22px 7px 16px;color:#f0cf8a;text-decoration:none;font-size:19px;border-radius:8px;background:linear-gradient(#4a2b15,#2a180c);border:1px solid #d9a44188;box-shadow:inset 0 0 0 3px #2a180c,inset 0 0 0 4px #d9a44144,0 4px 14px #0008}
+.back svg{flex:none}
+.back.low{margin:22px auto 0}
+.cover{margin-top:14px;padding:9px;border-radius:12px;background:radial-gradient(90% 60% at 50% 20%,#4f2e17,#22130a);box-shadow:0 0 0 1px #000a,0 22px 50px #000b}
+.sheet{position:relative;border-radius:5px;overflow:hidden;background:#ead9b3 radial-gradient(90% 60% at 50% 30%,#f4e8ca,#e6d3a5 78%,#d3ba85);box-shadow:inset 0 0 46px #8a642f55;padding:20px 22px 30px}
+.walk{position:relative;max-width:360px;margin:0 auto}
+.spark{display:flex;align-items:center;gap:12px;min-height:132px;padding-right:56px}
+.spark img{display:block;width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 3px 2px #3b230f66)}
+.word{font:italic 400 28px/1.12 'IM Fell English',serif;color:#3b2612;white-space:pre-line;text-wrap:balance}
+.trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.trail path{fill:none;stroke:#8a4a1c;stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 11;opacity:.85}
+.ring{position:relative;width:min(272px,82%);aspect-ratio:1;margin:26px auto 30px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #f3e6c6,0 0 0 8px #d9a441,0 0 0 10px #8a5a1c,0 12px 26px #3b230f88}
+.ring.sq{border-radius:8px}.ring img{width:100%;height:100%;object-fit:cover;display:block}.ring:not(.sq) img{transform:scale(1.08)}.ring.flip img{scale:-1 1}
+.top{text-align:center}
+h1{font:400 clamp(29px,8.2vw,38px)/1.12 'IM Fell English SC',serif;color:#4a2f12;text-wrap:balance;overflow-wrap:break-word}
+.sub{font:italic 400 22px/1.3 'IM Fell English',serif;color:#4a2f12;white-space:pre-line;text-wrap:balance;margin-top:7px}
+.line{font:italic 400 21px/1.38 'IM Fell English',serif;color:#5d3a14;white-space:pre-line;text-wrap:balance;margin-top:16px}
+dl{margin:22px 0 0;border-block:1px solid #8a5a1c66;padding:6px 0}
+dl>div{display:grid;grid-template-columns:68px minmax(0,1fr);gap:12px;padding:7px 2px;align-items:baseline}
+dt{font:400 17px/1.4 'IM Fell English SC',serif;color:#7a4a12}dd{white-space:pre-line;font-size:20px;line-height:1.36;overflow-wrap:anywhere}
+.book{display:block;width:100%;margin-top:22px;padding:15px 18px 16px;min-height:56px;border:0;border-radius:999px;text-align:center;text-decoration:none;font:400 23px/1.2 'IM Fell English',serif;color:#2b1c0c;background:linear-gradient(#e7b75a,#cf9634);box-shadow:0 0 0 2px #f3e6c6,0 0 0 4px #8a5a1c,0 8px 18px #3b230f66;cursor:pointer}
+.book:active{transform:translateY(1px)}
+.note{margin-top:22px;padding:14px 18px;text-align:center;border-radius:10px;background:#3b2412;color:#f3dcae;font-size:21px;line-height:1.35}
+.desc{white-space:pre-line;margin-top:24px;font-size:20px;line-height:1.55;overflow-wrap:break-word}
+.check{margin-top:20px}.check h2{font:400 22px/1.2 'IM Fell English SC',serif;color:#4a2f12;margin-bottom:6px}.check ul{padding-left:22px}.check li{margin:5px 0}
+form{margin-top:20px;display:grid;gap:12px}form label{font-size:19px}
+input[type=email]{width:100%;min-height:52px;padding:10px 16px;font:400 19px 'IM Fell English',Georgia,serif;color:#2b1c0c;background:#fff8e6;border:2px solid #8a5a1c;border-radius:10px}
+.msg{font-size:19px;min-height:1.4em}
+.hub{display:block;width:fit-content;margin:22px auto 0;padding:8px 6px;font-size:18px;color:#6b4212;text-underline-offset:4px}
+.wait{padding:90px 10px;text-align:center;font-size:22px}
+/* computer, and a phone on its side: picture on the left, the night on the right */
+@media (min-width:820px),(min-aspect-ratio:23/20) and (min-width:560px){
+ main{max-width:1040px}.sheet.on{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:0 clamp(26px,5vw,62px);padding:clamp(20px,3.4vw,42px) clamp(22px,4vw,54px) clamp(26px,3.6vw,46px)}
+ .sheet.on::before{content:"";position:absolute;inset:0 auto 0 46.2%;width:70px;margin-left:-35px;background:linear-gradient(90deg,#0000,#5b3d1a2b 48%,#5b3d1a3d 50%,#5b3d1a2b 52%,#0000);pointer-events:none}
+ .walk{width:100%;align-self:start}.top,.rest{position:relative;grid-column:2}.walk{grid-column:1;grid-row:1/span 2}.top{align-self:start}.ring{width:min(320px,86%)}
+}
+@media (min-width:820px) and (min-height:561px){.walk{position:sticky;top:26px;max-width:400px}.spark img{width:168px;height:168px}.spark{min-height:168px}.word{font-size:34px}h1{font-size:42px}}
+@media (max-height:560px) and (min-aspect-ratio:23/20){.spark{min-height:96px}.spark img{width:96px;height:96px}.ring{width:min(210px,80%);margin:18px auto 20px}h1{font-size:30px}}
+</style></head><body>
+<main>
+<a class="back" id="b1" href="index.html"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M9 2 3 8l6 6M3 8h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the book</a>
+<div class="cover"><article class="sheet" id="sheet"><p class="wait" id="wait" role="status">Opening the page…</p></article></div>
+<a class="back low" id="b2" href="index.html"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M9 2 3 8l6 6M3 8h17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to the book</a>
+</main>
+<script>
+const HUB='https://events.earthharmonysoundwellness.com/',Q=new URLSearchParams(location.search),ID=(Q.get('e')||'').replace(/[^\w-]/g,''),ONHUB=location.origin+'/'===HUB;
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const get=(u,as='json',ms=9000)=>{const a=new AbortController,t=setTimeout(()=>a.abort(),ms);return fetch(u,{signal:a.signal,cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r[as]()}).finally(()=>clearTimeout(t))};
+// 1. the hub's own live file, never typed here. On the hub: same site. Anywhere else: the live hub, then a local copy.
+async function hub(){for(const u of [ONHUB?'/site-config.json':HUB+'site-config.json'])try{const d=await get(u);if(Array.isArray(d.events))return d}catch(e){}return null}
+const theBook=async()=>({P:[
+ {cover:1},
+ {intro:'<p>We come into this world carrying a spark,<br>a sacred flame,<br>a lantern.</p><p>A purpose that’s ours to&nbsp;discover, and gifts we’re meant to&nbsp;share.</p>',a:'opening',l:'baby'},
+ {intro:'<p>For some of us, it’s painfully clear.<br>We know what it is, but&nbsp;not&nbsp;how.</p><p>For others, it’s elusive. It might be right under our&nbsp;noses, but we keep searching the ends of the world for&nbsp;it.</p>',a:'opening',l:'pool'},
+ {intro:'<p>The great journey is our&nbsp;teacher.</p><p>Its twists and turns reveal unexpected gifts, and&nbsp;guides.</p><b>What does<br>your spark need?</b>',a:'opening',l:'storm'},
+ // THE PATTERN: l = the spark (left page, cut-out) + w = one word · n = the night (right page): picture, date, title, second line, link
+ {l:'refuge',w:'Refuge',a:'protect',fx:'snow',s:'Nurture and protect the spark, so it can be all it can be in the New&nbsp;Year.',n:['n-gong.jpg','Tuesday, January 5 · 7pm','The Galactic Gong Activation','ev-jan5-galactic-gong']},
+ {l:'alchemy',w:'Alchemy by Fire',a:'passed',fx:'spark',n:['n-harmony.jpg','Tuesday, January 12 · 7pm','Unifying the Opposites','ev-jan12-holy-harmonies']},
+ {l:'earth',w:'Earth',a:'hot',fx:'spark',n:['n-didge-b.jpg','Monday, January 18 · 7pm','The Primordial Pulse','ev-jan18-primal-pulse']},
+ {l:'pool',w:'Stillness',a:'alone',fx:'',n:['n-still.jpg','Thursday, January 21 · 7pm','Stillness & Release','ev-jan21-stillness']},
+ {l:'circle',w:'A Circle',a:'alone',fx:'snow',n:['n-pulse.jpg','Friday, January 22 · 7pm','Pulse of Life Drum Circle','ev-jan22-pulseoflife']},
+ {l:'fire',w:'A Voice',a:'home',fx:'spark',n:['n-sing-e2.jpg','Saturday, January 23 · 2pm','Singing & Song','ev-jan23-community-classes']},
+ {l:'fan',w:'Fanning the Flames',a:'low',fx:'',n:['n-chakra.jpg','Tuesday, January 26 · 7pm','Clearing & Balancing','ev-jan26-chakras']},
+ {l:'lineage',w:'Lineage',a:'passed',fx:'spark',n:['n-heart.jpg','Friday, January 29 · 7pm','Healing the Ancestral Heart','ev-jan29-ancestral','Ceremony & Sound Journey']},
+ {l:'lanterns',w:'One Lantern Lights Many',a:'home',fx:'spark',q:1}
+],W:{"s4": "Nurture your spark, so it can become all it will be in this New Year's\nsound attunement.", "w11": "Tending the Home Fire", "s11": "help mend and tend the lineages of where your spark originates from...", "s5": "Your outer vision transforms as you intend for the allowing of inner conflicts to find their resolve.", "i1a": "We each come into this world \ncarrying a spark,\na sacred flame,\na lantern.", "i1b": "A unique purpose that’s ours to discover, and uncover as we bring forth \nour gifts we’re meant to share.", "i2a": "For some of us, it’s painfully clear.\nWe know what it is now,\n but not yet fully how\nto see it come to life.", "i2b": "For others, it’s elusive. \nIt might be right under our noses, but our destiny to \nkeep searching the \nends of the world till we find it.", "i3b": "Its twists and turns \nreveal the unexpected gifts, \nblessings and guides.\n\nA humorous reminder,\nto enjoy the view from \nwherever we are.", "xmxjdwzq": "New text", "t9": "Community Classes:\ni. Singing the Body Electric\nii. The Song Circle ", "w9": "Fan Your Flame", "s9": "Rekindle the flame\nCome explore the freedom found in your voice\nand the vitality through sounding the\nSONIC ANATOMY and \ncommunity sounding practice", "w10": "Harnessing the Flame", "s6": "nurture the Earth element to help contain\nthe passionate spontaneous flames \nthat can lead to burn out...", "t6": "The Primordial Pulse:\nA Didgeridoo & Drum\n Sound Journey", "t7": "Stillness & Release:\nPlanetary Gong Immersion", "s7": "The power of the gongs, \nalso hand-hammered, forged in the fire offer their strength to help release that which no longer serves,\n  becoming the stillness that permeates afterwards", "w7": "Forged in the Fire", "t10": "Clearing & Balancing:\nA Vocal-Led\n Journey through \nthe 7 Chakras", "w8": "Many Flames, One Fire", "t5": "Unifying the Opposites:\nHoly Harmonies ", "w5": "Alchemy of Fire", "t8": "Pulse of Life \nDrum Circle & Rhythm Cradle", "s8": "come remember the warmth, joy and power in spontaneous co-creation through rhythm \nand guided community sound healing practice.", "w4": "Protect Your Fire", "w6": "Ground the Fire", "xehdzlfp": "Harnessing the Flame", "c0": "The Tale of A Divine Spark\n\nJanuary Newsletter", "s10": "Wood, fire, earth, metal, water:\nClear what's stagnant\nLet the elements express  through your life in\n balance and harmony\n", "w12": "One Lantern\nLights Many"},L:{"4Lspark1": {"x": 4.2297991301557145, "y": 16.760657440676134, "s": 0.794}, "4Lh21": {"x": -4.121050254094968, "y": 6.177377309899642, "s": 1}, "4Rline1": {"x": 0.15029745761088975, "y": 70, "s": 0.857}, "4Rring1": {"x": 0.014078449456405073, "y": -16.64881771028177, "s": 1.307, "q": false}, "4Rwhat1": {"x": 0.15817059384871646, "y": -8.738705261448802, "s": 1}, "4Rwhen1": {"x": 1.6554626209995251, "y": -8.25145429827456, "s": 1}, "11Rwhat1": {"x": 0.9970188401075915, "y": 6.827837995259403, "s": 1}, "11Rsub1": {"x": -0.5154937659908344, "y": 6.4480896511554295, "s": 1}, "11Rimg1": {"x": 0.15283414463773443, "y": -0.6165667612077796, "s": 1.383, "q": false}, "11Rwhen1": {"x": -0.28123152966327114, "y": 6.502207044380509, "s": 1}, "11Rline1": {"x": -1.6223544700631918, "y": -9.641426835897306, "s": 1}, "11Rn1": {"x": -1.139249836083117, "y": 16.21599632537791, "s": 1}, "11Lspark1": {"x": 1.3531247409225444, "y": -1.6397555417647904, "s": 0.888}, "11Lh21": {"x": -1, "y": -5.595358535521804, "s": 0.8}, "5Rimg1": {"x": 0.07174956795295073, "y": -2.8630225445616393, "s": 1.378, "q": false, "f": false}, "5Rwhen1": {"x": 3.03524075816732, "y": 13.41017952223261, "s": 1}, "5Rwhat1": {"x": -1.871664177766566, "y": 0.011928920229297146, "s": 1}, "5Rn1": {"x": 1.3044109400388324, "y": 5.214422865174105, "s": 1}, "5Lh21": {"x": -4.080166732046352, "y": 4.397535927242713, "s": 1}, "9Rwhat1": {"x": -0.5481189850593458, "y": -4.079755291383178, "s": 1}, "6Rimg1": {"x": 0.007792108264347064, "y": -3, "s": 1.2, "q": false}, "6Rn1": {"x": -0.5474071949660186, "y": 15, "s": 1}, "6Rwhat1": {"x": -2.508146718495866, "y": 1.5378214603310698, "s": 1}, "6Rwhen1": {"x": -3.7897437049249687, "y": 0.9859165637936784, "s": 1}, "7Rimg1": {"x": 0.2847836177297208, "y": -4.864426403199711, "s": 1.268}, "9RTmxjdwzq": {"x": 0, "y": 0, "s": 1, "del": 1}, "9Lspark1": {"x": -0.5407733760693015, "y": 14.710733705639656, "s": 0.644, "i": "cut-fan.webp"}, "9Rline1": {"x": -2.0089418883321817, "y": -4.678263942101071, "s": 1}, "9Lh21": {"x": -3.1891436418976142, "y": -0.37818566551842964, "s": 1}, "6Rline1": {"x": -0.6938444696203704, "y": -7, "s": 1}, "7Rn1": {"x": 1.8237488278806913, "y": 1.6044717800505763, "s": 1}, "7Rwhat1": {"x": 0.7571361697356, "y": 1.2829595873769706, "s": 1}, "8Rimg1": {"x": 0.1528349309337687, "y": -3.2888734368660826, "s": 1.151}, "9Rimg1": {"x": -1.067387956931155, "y": -8.205040733460176, "s": 1.2}, "9Rimg2": {"x": -22.888279241786083, "y": -6.4555825687987305, "s": 1.526}, "10Rimg1": {"x": 0.43123641028451565, "y": 0.4100030995608086, "s": 1.135}, "7Lspark1": {"x": -0.2612327298858942, "y": 19.657655769269088, "s": 0.656, "i": "cut-elfsword.webp"}, "10Rn1": {"x": -1.0780995167513698, "y": 4.304422799873231, "s": 1}, "10Rwhat1": {"x": 0.9519103402486545, "y": 4.5515687543169765, "s": 1}, "7Lh21": {"x": -3.7055179311071824, "y": 6.361000550642646, "s": 1}, "9Rn1": {"x": -0.6158942330014079, "y": 17.251986755035606, "s": 0.664}, "9Rwhen1": {"x": 0.9361917489934717, "y": -5.032945640076397, "s": 1}, "4Rn1": {"x": 0.6, "y": 0, "s": 1}, "5Rline1": {"x": 0.08087103117693867, "y": -3.4465826733267564, "s": 1, "room": 1}, "5Lspark1": {"x": -2.9334664944462134, "y": 18.810285717662623, "s": 0.587, "i": "cut-alchemy.webp", "f": true}, "8Rline1": {"x": 2.330905274725839, "y": -8.007512800094066, "s": 1, "room": 1}, "1Lspark1": {"x": 2.733983672968812, "y": 11.804856853942356, "s": 0.964}, "3Lspark1": {"x": 1.0259337698558437, "y": 6.305183081335056, "s": 1}, "6Lh21": {"x": -4.6307728884124, "y": 2.3352743868438353, "s": 1}, "10Lspark1": {"x": 3.197893498165683, "y": 13.831867937000919, "s": 0.716, "i": "cut-kettle.webp", "f": true}, "10RTehdzlfp": {"x": 0, "y": 0, "s": 1, "del": 1}, "10Lh21": {"x": -1, "y": 3, "s": 0.8}, "3Rb1": {"x": 1.7874932347708188, "y": 8.048165258144145, "s": 1}, "3Rp2": {"x": 1.1080758805348778, "y": 4.790326866654215, "s": 1}, "7Rline1": {"x": 0.8536403923268157, "y": -4.341424073202055, "s": 1, "room": 1}, "10Rline1": {"x": 0.5340108797868406, "y": 0.8228932851458728, "s": 1, "room": 1}, "10Rwhen1": {"x": 0.012849214107345481, "y": 3.4220740471388478, "s": 1}, "12Lh21": {"x": -1, "y": 0, "s": 0.85}, "8Lh21": {"x": 0, "y": 0, "s": 0.88}}});
+const day=d=>new Date(d+'T00:00:00').toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
+const clock=(t,ap)=>{if(!t)return'';const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(ap?(h<12?' am':' pm'):'')};
+const span=e=>e.timeLabel||(e.time?clock(e.time,!e.endTime||(e.time<'12')!==(e.endTime<'12'))+(e.endTime?' to '+clock(e.endTime,true):''):'');
+const flat=s=>String(s||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim(),clean=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/[ \t]*\n[ \t]*/g,'\n').trim();
+const wide=u=>/^(https:|mailto:|tel:)/i.test(String(u||''));
+const hubPage=HUB+(ID?'?e='+ID:'');
+const track=(p,t)=>{try{window.goatcounter&&goatcounter.count&&goatcounter.count({path:p,title:t,event:true})}catch(e){}};
+function back(k){const n=/^\d{1,3}$/.test(Q.get('p')||'')?Q.get('p'):k>0?k:'';document.querySelectorAll('.back').forEach(a=>a.href='index.html'+(n!==''?'#'+n+'n':''))}
+function hubLink(x){const a=el('a','hub',x);a.href=hubPage;a.target='_blank';a.rel='noopener';return a}
+back(0);
+Promise.all([hub(),theBook()]).then(([D,B])=>{const sheet=document.getElementById('sheet'),ev=D&&D.events.find(e=>e.id===ID),k=B.P.findIndex(p=>p&&p.n&&p.n[3]===ID),p=B.P[k]||null,W=B.W,L=B.L;back(k);
+ if(!ev||ev.inviteOnly){const w=document.getElementById('wait');w.textContent=D?'This page could not find that night.':'The page could not load right now.';w.after(hubLink(ev||D?'See all the nights':'See this night on the events page'));if(D)sheet.querySelector('.hub').href=HUB;return}
+ sheet.textContent='';sheet.classList.add('on');
+ // the flame, the trail, the picture
+ const walk=el('div','walk'),fl=L[k+'Lspark1']||{},wd=L[k+'Lh21']||{},rk=L[k+'Rring1']||L[k+'Rimg1']||{};
+ const cut=p&&!fl.del?(fl.i||'cut-'+p.l+'.webp'):'',word=!wd.del&&clean(W['w'+k]);
+ if(cut){const s=el('div','spark'),i=el('img');i.src='img/'+cut;i.alt='';if(fl.f)i.style.scale='-1 1';s.append(i);if(word)s.append(el('p','word',word));walk.append(s)}
+ const ring=el('div','ring'+(rk.q?' sq':'')+(rk.f?' flip':'')),im=el('img');im.alt='';im.src=p?'img/'+(rk.i||p.n[0]):/^https:/.test(ev.img||'')?ev.img:HUB+(ev.img||'');ring.append(im);walk.append(ring);
+ // his title, then his second line; the hub's second line only when his words don't already carry it
+ const mine=p?clean(W['t'+k]!=null&&W['t'+k]!==''?W['t'+k]:p.n[2]):'',T=(mine||clean(ev.title).replace(/^★\s*/,'')).split('\n').filter(Boolean),h2=clean(ev.title).split('\n').slice(1).join(' ');
+ let sub=T.slice(1).join('\n')||(p?clean(W['u'+k]!=null?W['u'+k]:p.n[4]):'');if(!sub&&h2&&!flat(T[0]).includes(flat(h2).split(' ').slice(0,2).join(' ')))sub=h2;
+ const top=el('div','top');top.append(el('h1','',T[0].replace(/:$/,'')));if(sub)top.append(el('p','sub',sub));document.title=T[0].replace(/:$/,'');
+ const lk=L[k+'Rline1']||{},line=p&&!lk.del?clean(W['s'+k]!=null?W['s'+k]:p.s):'';if(line)top.append(el('p','line',line));
+ // the facts, all from the hub
+ const v=(D.venues||{})[ev.venue]||{},dl=el('dl'),row=(a,b)=>{if(!b)return;const d=el('div');d.append(el('dt','',a),el('dd','',b));dl.append(d)};
+ const off=ev.cancelled||/cancel/i.test(ev.status||''),open=+ev.spots>0&&!ev.full&&!off&&!ev.postponed;row('Date',ev.date&&ev.date<'2090'?day(ev.date):'To be announced');row('Time',span(ev));row('Place',(ev.venueOverride||[v.name,v.area].filter(Boolean).join(' · ')).replace(/ · /g,'\n'));row('Price',ev.price?(/^[0-9.]/.test(ev.price)?'$':'')+ev.price:'');if(open)row('Spots',ev.spots+' open');
+ const rest=el('div','rest');rest.append(dl);
+ // the same doors the hub opens, in the hub's order
+ const door=(x,u)=>{const a=el('a','book',x);a.href=u;if(/^https:/i.test(u)){a.target='_blank';a.rel='noopener'}a.id='bookit';a.onclick=()=>track('book-night-'+ID,'Book now from the storybook');rest.append(a)};
+ if(off||ev.postponed)rest.append(el('p','note',off?'This night is cancelled.':'This night is postponed.'));
+ if(ev.full||off){if(!off)rest.append(el('p','note','This night is full.'));const f=el('form'),lb=el('label','','Leave your email to hear about the next one.'),i=el('input'),t=el('input'),b=el('button','book','Keep me posted'),m=el('p','msg');i.type='email';i.name='email';i.required=true;i.autocomplete='email';i.id='em';lb.htmlFor='em';t.name='_honey';t.hidden=true;t.tabIndex=-1;m.setAttribute('role','status');f.append(lb,i,t,b,m);
+  f.onsubmit=async e=>{e.preventDefault();if(t.value)return;b.disabled=true;m.textContent='Sending…';const n=String(ev.title||'').replace(/\n+/g,' ');try{const r=await fetch('https://formsubmit.co/ajax/68bf44fd6c680760a90740f0fc752510',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:i.value,event:n,_subject:'🌕 Next-One List signup — '+n})});if(!r.ok)throw 0;f.textContent='';f.append(el('p','note','You’re on the list.'));track('list-signup-'+ID,'List signup')}catch(x){b.disabled=false;m.textContent='That did not go through. Please try again'+(ev.contactEmail?', or write to '+ev.contactEmail:'')+'.'}};rest.append(f)}
+ else if(ev.postponed);
+ else if(ev.bookingSoon&&!ev.booking)rest.append(el('p','note','Registration opens soon'));
+ else if(wide(ev.booking))door(/^mailto:/i.test(ev.booking)?'Send a message':'Book now',ev.booking);
+ else if(ev.contactEmail)door('Email to register','mailto:'+ev.contactEmail);
+ else if(ev.contactPhone)door('Call to register','tel:'+ev.contactPhone);
+ if(ev.desc)rest.append(el('div','desc',ev.desc));
+ if(Array.isArray(ev.checklist)&&ev.checklist.length){const c=el('div','check'),u=el('ul');c.append(el('h2','',ev.checklistTitle||'What to look for'));ev.checklist.forEach(x=>u.append(el('li','',x)));c.append(u);rest.append(c)}
+ rest.append(hubLink('See this night on the events page'));
+ sheet.append(walk,top,rest);
+ // the walker's trail: from the flame (or its word) round to the picture
+ const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg'),path=document.createElementNS(NS,'path');svg.setAttribute('class','trail');svg.setAttribute('aria-hidden','true');svg.append(path);walk.prepend(svg);
+ const lay=()=>{const s=walk.querySelector('.spark');if(!s){svg.style.display='none';return}const w=walk.getBoundingClientRect(),q=s.querySelector('.word')||s.querySelector('img'),a=q.getBoundingClientRect();let ax=a.right;if(q.className==='word'){const g=document.createRange();g.selectNodeContents(q);ax=Math.max(...[...g.getClientRects()].map(r=>r.right))}
+  const R=ring.getBoundingClientRect(),r=R.width/2,x0=Math.min(ax-w.left+10,w.width-34),y0=a.top-w.top+a.height*.55,sq=ring.classList.contains('sq'),x1=R.left-w.left+r+(sq?r*.72:r*.62+8),y1=R.top-w.top+(sq?-14:r-r*.78-10),xm=Math.min(w.width+4,Math.max(x0+46,x1+44));
+  path.setAttribute('d',`M${x0} ${y0} C ${x0+26} ${y0-12}, ${xm} ${y0-8}, ${xm-4} ${(y0+y1)/2} S ${x1+16} ${y1-12}, ${x1} ${y1}`)};
+ lay();addEventListener('resize',lay);walk.querySelectorAll('img').forEach(i=>i.addEventListener('load',lay));document.fonts&&document.fonts.ready.then(lay);
+}).catch(()=>{const w=document.getElementById('wait');if(w){w.textContent='The page could not load right now.';w.after(hubLink('See this night on the events page'))}});
+if(ONHUB){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://earthharmony.goatcounter.com/count';document.head.append(g)}
+</script></body></html>
