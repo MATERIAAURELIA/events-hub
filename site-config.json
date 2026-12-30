@@ -1712,7 +1712,7 @@
       "imgCrop": "center top",
       "capacity": 23,
       "full": false,
-      "spots": 19
+      "spots": 18
     },
     {
       "id": "ev-dec19-yogawithin-solstice",
@@ -1839,7 +1839,7 @@
       "id": "ev-jan21-stillness",
       "time": "19:00",
       "endTime": "21:00",
-      "spots": 7,
+      "spots": 5,
       "capacity": 8,
       "booking": "https://EarthHarmony.as.me/?appointmentType=97625755"
     },
