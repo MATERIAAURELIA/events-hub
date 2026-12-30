@@ -160,6 +160,7 @@
   .thumb-tint { display: none; }
   .t-pair { font-weight: 700; }
   .t-name { font-weight: 400; opacity: .95; }
+  .event-info-col .event-title:has(.t-name br) { -webkit-line-clamp: 4; } /* i. / ii. titles need a third line */
   .link-btn.cta-event { margin-top: 48px; background: rgba(210,164,78,0.07); border: 1.5px solid #d2a44e; box-shadow: 0 3px 16px rgba(200,164,78,0.15); }
   .link-btn.cta-event, .link-btn.cta-event .t-pair, .link-btn.cta-event .t-name, .link-btn.cta-event span, .link-btn.cta-event div { color: #e7c877 !important; }
 
@@ -1155,7 +1156,7 @@ function shareEv(t,d,u){const x=`${t} — ${fDay(d)}\n${u}`;if(navigator.share)n
 function fmtTitle(s){
   if(!s || !s.includes('\n')) return s;
   const [first, ...rest] = s.split('\n');
-  return `<span class="t-pair">${first}</span><br><span class="t-name">${rest.join(' ')}</span>`;
+  return `<span class="t-pair">${first}</span><br><span class="t-name">${rest.join(' ').replace(/ (?=i{2,3}\. )/g,'<br>')}</span>`;
 }
 function flatTitle(s){ return String(s||'').replace(/\n+/g,' '); }
 async function capSubmit(e,id){
