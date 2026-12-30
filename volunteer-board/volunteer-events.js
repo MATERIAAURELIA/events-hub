@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-29T18:00:06.023578 from the Events Hub (public events only)
+// Auto-generated 2026-12-29T21:08:55.082618 from the Events Hub (public events only)
 // 10 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -43,13 +43,13 @@ const VOLUNTEER_EVENTS = [
   },
   {
     "id": "ev-jan18-primal-pulse",
-    "title": "The Primordial Pulse A Didgeridoo Sound Journey",
+    "title": "The Primordial Pulse A Didgeridoo & Drum Sound Journey",
     "start": "2027-01-18T19:00:00-06:00",
     "end": "2027-01-18T21:00:00-06:00",
     "description": "Marcus plays a family of didgeridoos, each in its own key, from deep earthy drones to brighter singing tones, rich in overtones and carried through a subwoofer so you feel it in the body. Woven with gongs, singing bowls, drums and rattles.",
     "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
     "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/primal-pulse-marcus-didge.jpg"
+    "img": "https://events.earthharmonysoundwellness.com/photos/primordial-pulse-jan18-mythic.jpg"
   },
   {
     "id": "ev-jan21-stillness",
@@ -73,13 +73,13 @@ const VOLUNTEER_EVENTS = [
   },
   {
     "id": "ev-jan23-community-classes",
-    "title": "Community Class Series \u00b7 Session I The Joy of Sounding, Singing & Song",
+    "title": "Community Class Series i. Singing the Body Electric ii. Song Circle",
     "start": "2027-01-23T14:00:00-06:00",
     "end": "2027-01-23T16:30:00-06:00",
     "description": "Do you long to sing, but hear your own judgement first? Come wake up the vitality, freedom and life force found through your voice.",
     "location": "Roots on Whyte \u00b7 3rd Floor",
     "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/roots-jan23-song-circle-marcus-guitar.jpg"
+    "img": "https://events.earthharmonysoundwellness.com/photos/community-classes-jan23-mythic.jpg"
   },
   {
     "id": "ev-jan26-chakras",
