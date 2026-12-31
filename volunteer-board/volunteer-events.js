@@ -1,16 +1,6 @@
-// Auto-generated 2026-12-30T22:00:07.183010 from the Events Hub (public events only)
-// 10 public events in the next 90 days
+// Auto-generated 2026-12-31T06:00:05.682390 from the Events Hub (public events only)
+// 9 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-dec30-galactic-gong",
-    "title": "\u2605 The Galactic Gong Activation Year-End Reflection",
-    "start": "2026-12-30T19:00:00-06:00",
-    "end": "2026-12-30T21:00:00-06:00",
-    "description": "Close the year in the big waves. An intensified gong journey for reflection and release in the quiet days between the holidays, so you can step into the new year lighter.",
-    "location": "Private Home Studio \u00b7 Terwillegar (address on registration)",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/galactic-gong-grotto.jpg"
-  },
   {
     "id": "ev-jan1-kriyashakti",
     "title": "Kriy\u0101\u015bhakti 2027: The Ascent Kriya Yoga, Breathwork & Live Sound Bath",
