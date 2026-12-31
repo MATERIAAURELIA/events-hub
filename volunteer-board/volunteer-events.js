@@ -1,4 +1,4 @@
-// Auto-generated 2026-12-31T10:00:11.924595 from the Events Hub (public events only)
+// Auto-generated 2026-12-31T14:00:05.374603 from the Events Hub (public events only)
 // 9 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
   {
@@ -66,7 +66,7 @@ const VOLUNTEER_EVENTS = [
     "title": "Community Class Series i. Singing the Body Electric ii. Song Circle",
     "start": "2027-01-23T14:00:00-06:00",
     "end": "2027-01-23T16:30:00-06:00",
-    "description": "Do you long to sing, but hear your own judgement first? Come wake up the vitality, freedom and life force found through your voice.",
+    "description": "Do you long to sing, but hear your own judgement first?\nCome wake up the vitality, freedom and life force found through your very own voice.\nMarcus leads a playful, brave space for people who want to lean in.",
     "location": "Roots on Whyte \u00b7 3rd Floor",
     "source": "hub",
     "img": "https://events.earthharmonysoundwellness.com/photos/community-classes-jan23-mythic.jpg"
