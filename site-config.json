@@ -1764,7 +1764,7 @@
       "venue": "home",
       "venueOverride": "Terwillegar Home Studio",
       "price": "62.50",
-      "spots": 4,
+      "spots": 0,
       "status": "published",
       "contactEmail": "earthharmonysoundhealing@gmail.com",
       "contactPhone": "780-257-6428",
@@ -1774,7 +1774,8 @@
       "capacity": 8,
       "reminderHeader": "photos/galactic-gong-grotto.jpg",
       "repeatable": false,
-      "booking": "https://EarthHarmony.as.me/?appointmentType=99174444"
+      "booking": "https://EarthHarmony.as.me/?appointmentType=99174444",
+      "full": true
     },
     {
       "id": "ev-jan12-holy-harmonies",
