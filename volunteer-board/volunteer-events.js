@@ -1,16 +1,6 @@
-// Auto-generated 2027-01-01T22:00:05.846112 from the Events Hub (public events only)
-// 9 public events in the next 90 days
+// Auto-generated 2027-01-02T06:00:05.873734 from the Events Hub (public events only)
+// 8 public events in the next 90 days
 const VOLUNTEER_EVENTS = [
-  {
-    "id": "ev-jan1-kriyashakti",
-    "title": "Kriy\u0101\u015bhakti 2027: The Ascent Kriya Yoga, Breathwork & Live Sound Bath",
-    "start": "2027-01-01T15:00:00-06:00",
-    "end": "2027-01-01T17:00:00-06:00",
-    "description": "With Noelle Rivet & Marcus Fung.",
-    "location": "Roots on Whyte \u00b7 3rd Floor",
-    "source": "hub",
-    "img": "https://events.earthharmonysoundwellness.com/photos/kriyashakti-2027-ascent.jpg"
-  },
   {
     "id": "ev-jan5-galactic-gong",
     "title": "\u2605 The Galactic Gong Activation New Year Manifestation",
